@@ -225,6 +225,9 @@ const fx=appleTouch?mediaEffects():(()=>{
  }
  function decode(name){
   if(!decoded.has(name)){
+   if(name.startsWith('film')){
+    for(const k of decoded.keys())if(k.startsWith('film'))decoded.delete(k)
+   }
    const bytes=Uint8Array.from(atob(SOUNDS[name]),c=>c.charCodeAt(0));
    decoded.set(name,ac.decodeAudioData(bytes.buffer).catch(()=>null))
   }
