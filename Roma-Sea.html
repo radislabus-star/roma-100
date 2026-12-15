@@ -21,9 +21,98 @@ nav button{width:min(21vw,17vh,118px);height:min(22vw,17vh,118px);line-height:1;
 nav button.active{background:var(--t);color:#0a2941;transform:translateY(-5px);border-color:#ffffffe0}
 @media (max-height:460px){#guide{font-size:12px;bottom:calc(17vh + 22px)}header{padding:8px}#caption{top:7%}h1{font-size:14px}button{min-height:38px}header button{font-size:13px;padding:7px 10px}nav{bottom:9px}}
 @media(max-width:450px){header button{font-size:12px;padding:7px 10px}h1{font-size:15px}header{gap:5px}}
+header{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+#toWords{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:49px;flex-shrink:0;pointer-events:auto;background:linear-gradient(#ffe998,#ffd265);border:2px solid #fff3bd;box-shadow:0 4px 0 #b77c33;text-decoration:none;padding:0 16px 0 11px;border-radius:22px;color:#0b3451;font-size:clamp(16px,2.1vw,21px);font-weight:850;touch-action:manipulation;cursor:pointer}
+#toWords svg{width:1.28em;height:1.28em}#toWords:active{transform:translateY(3px);box-shadow:none}
+#toWords:focus-visible{outline:3px solid white;outline-offset:3px}
+#caption{top:max(15%,calc(64px + env(safe-area-inset-top)))}
+@media(max-width:619px),(max-height:460px){
+ header{padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));gap:5px}
+ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #toWords{min-height:43px;gap:3px;padding:0 10px 0 7px;margin-right:auto;font-size:16px}
+ #caption{top:max(13%,calc(57px + env(safe-area-inset-top)))}
+ header button{padding:7px 10px;min-height:42px}
+}
+@media(max-width:350px){header button{padding:6px 7px}#toWords{padding:0 7px;font-size:15px}}
+@media(max-height:360px) and (min-width:560px){#caption{top:5%;left:25%;width:43%}}
 </style></head>
-<body><canvas aria-label="Коснись моря или веди пальцем, и животное поплывёт за тобой"></canvas><header><h1>Ромино море</h1><button id="theme">☾ Ночь</button><button id="pause">Пауза</button><button id="full" aria-label="На весь экран">⛶</button></header>
+<body><canvas aria-label="Коснись моря или веди пальцем, и животное поплывёт за тобой"></canvas><header><a id="toWords" href="./#words" aria-label="Вернуться к словам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5l-7 7 7 7M5 12h15"/></svg>К словам</a><h1>Ромино море</h1><button id="theme">☾ Ночь</button><button id="pause">Пауза</button><button id="full" aria-label="На весь экран">⛶</button></header>
 <div id="caption" aria-live="polite">РЫБКА</div><div id="guide">Выбери букву. Коснись моря.</div><nav aria-label="Выбери морского друга"><button class="active" style="--t:#ffb061" aria-label="Р — рыбка">Р</button><button style="--t:#ff96a0" aria-label="О — осьминог">О</button><button style="--t:#c4b8ff" aria-label="М — медуза">М</button><button style="--t:#7de8e9" aria-label="А — акула">А</button></nav>
+<script>
+const SOUNDS={
+ "drag":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYyLjMuMTAwAAAAAAAAAAAAAAD/84TAAAAAAAAAAAAAWGluZwAAAA8AAAAJAAAE+ABgYGBgYGBgYGBgYIKCgoKCgoKCgoKCqampqampqampqanKysrKysrKysrKytnZ2dnZ2dnZ2dnZ5+fn5+fn5+fn5+f29vb29vb29vb29vv7+/v7+/v7+/v7//////////////8AAAAATGF2YzYyLjExAAAAAAAAAAAAAAAAJAPCAAAAAAAABPjjnsnGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/86TEAAbYBmI5QAAAFraJOTgYPqB+IIOOL1hjlDhcPw+qH1n4gcCFKnk0MCEEAGNiBY0WAFpZhCY8hEHucm0AAZdZn4iZMmuyoOucBA4PAwEEIqAIJDKlTRWqHPqi0YSfoBC1kRT3RtWmgHbqaoKIHhp05qXpcNEdtQKDYut9ljDQgGlmZqiYsSYlaFFg0STDh6TPWy++9qViwbqvM7ZoUZrV5dsiCLCqgg9pb9skz74cDizTJZLO8bI7bgyuH9WP///////////734bqAA9WUxmHVKQQAUEpbEQCcwCBjCwINRyg6WaTCpeMxjURocyMJyAZGNjiYUJhjMDGCg0Y8G4iSBl0emAwAOl4ErAoDNuROvJALk2iEmNmQPmlWnH/83TE9yjRxoK5m9EF5RSiMULEJMwZMxOoz7c+1sdcGAKAYWZocZh+BRIKsGVDGkKhnMxYgAmDThx02PBDRhDBDkUSqBDAQVLx0QCkP26JNoJIdgpPJONiq53Oh6ekcnljtcqxbO93XP33/lHcua3eKFUrtcqgAAAD/MSS4nxspAaJiRRpDooKNSNNc3PIpOSCPMSMMbMKRLimeKq3Ab+FnQASsEYoiMX/84TE7i6holQZ3NABpzFCU5CE+sUDgQcqDholRMkBCBwIGkxzFMiQZapKgp5f1FUYC2hakwzQ7I9i3SxAFGL5DTVzQOy8s6omjVFIEpodUwiSlr/PVPuhYgukuSrPm7DyJor99cVDEAVx7PNr6heJ9SmkmOpWF+ojCFeIo3LgtWHh8rYUmB1hwWYyNjpZHuousnbgdURQJWZ2IsvUEk8W3q2zkkUYXH+NNX4qpiEBBvG6rYmvgoy6fWOrK1jIIlD/83TE5iKZVmH4frBYfAKuEZ5CWk0xd220aDO80zbtQkaEo1W+ZyaSkrMZ8qjZOJeSJHIsCXFzIUSnAYklVEmJEh5EEJFxMyUCoFz0xpRzX2pVHSqwUdM5IqbF87MHQNjiaZYv1VSTpBZZqv/mhWpMTEFNRTMuMTAxIChiZXRhIDMpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/8zTE9hGJJpKYexKpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/8zTE6g7BOoaYCwwcqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/8zTE6g2RKm74AZAVqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqr/8xTE7gDQAigAAAAAqqqqqqqqqqqqqqr/8xTE9AAAA0gAAAAAqqqqqqqqqqqqqqo=",
+ "bubbles":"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",
+ "seaPick":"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",
+ "click":"SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYyLjMuMTAwAAAAAAAAAAAAAAD/84TAAAAAAAAAAAAAWGluZwAAAA8AAAAHAAADkACGhoaGhoaGhoaGhoaGhsrKysrKysrKysrKysrK5eXl5eXl5eXl5eXl5eXr6+vr6+vr6+vr6+vr6+vy8vLy8vLy8vLy8vLy8vn5+fn5+fn5+fn5+fn5//////////////////8AAAAATGF2YzYyLjExAAAAAAAAAAAAAAAAJAPbAAAAAAAAA5ATlQYZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/86TEAA6Agnn3SUgAkIABLgAfznP+c4KIGFwuCYnKADA23CFkbagJhvVEARPg+D75Q5rDC8SBiD8P1h8Rh/+XB+IHEPn8EKlyaAAAgAwIAyLfgAABAAgQQwdb9MTMJGFyjIBYUAEBiFShuZmV/PmBuR2xxkBoqMDqrJWskUuSvQQLiYIZ4g54hUGjLImxwlAGVJNtWdguO/boph1ltwPDTPYCoGUto8aX6aCt8HK4rO04T+spcF2HRZy2KDWczjtL7Z4zJ+InHaOB4i6sulcWaVXxf7dj3faxIX6ksZn6SrQP9XlUPZXf0+sEy6O91Wu7f6bjeNqtz///empbv59s///9X5UAgQAISZyfgAf///6lUW1lulpZgdAPiUzBUHn/85TE2S9ySnbfm9ABdUu7jz9ZeyKDVC3ArlbM+i438Qnz639t43/m1rf1rWtvmvtCG/CChvRX4/kFBQ0GxBQUFCgrIb+SAAp1C1mrVaZTAqClAKA61PSRVR8Ow3Eqe+kARBCyVSgTAEVzP//ZFEGb9dVMQU1FMy4xMDEgKGJldGEgMylVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80TE/hTpGm7/2XgBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8xTE/QaAiocAAxpEVVVVVVVVVVVVVVX/8xTE7gRIhnZAAUxSVVVVVVVVVVVVVVX/8xTE5wAAA/wAAAAAVVVVVVVVVVVVVVX/8xTE8gAAA0gAAAAAVVVVVVVVVVVVVVU="
+};
+// One short sample per event, scheduled on the Web Audio clock. Keep at most
+// one sound on each channel, including clips which are still being decoded.
+const fx=(()=>{
+ let ac,bus,level=.75;
+ const decoded=new Map(),active=new Map();
+ function stop(channel){
+  const task=active.get(channel);
+  if(!task)return;
+  active.delete(channel);
+  if(task.node){
+   const t=ac.currentTime;
+   task.gain.gain.setTargetAtTime(0,t,.004);
+   task.node.stop(t+.02)
+  }
+ }
+ function clear(){for(const channel of active.keys())stop(channel)}
+ function volume(n){
+  level=Math.max(0,Math.min(1,n/100));
+  if(!level)clear();
+  if(bus)bus.gain.setTargetAtTime(level,ac.currentTime,.01)
+ }
+ function decode(name){
+  if(!decoded.has(name)){
+   const bytes=Uint8Array.from(atob(SOUNDS[name]),c=>c.charCodeAt(0));
+   decoded.set(name,ac.decodeAudioData(bytes.buffer).catch(()=>null))
+  }
+  return decoded.get(name)
+ }
+ function wake(){
+  if(!level||document.hidden||typeof SOUNDS==='undefined')return;
+  try{
+   if(!ac){
+    const Context=window.AudioContext||window.webkitAudioContext;
+    if(!Context)return;
+    ac=new Context({latencyHint:'interactive'});
+    bus=ac.createGain();bus.gain.value=level;bus.connect(ac.destination)
+   }
+   if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().catch(()=>{})
+  }catch{return}
+ }
+ function play(name,channel=name,delay=0,pitch=1,strength=1){
+  stop(channel);
+  if(!level||document.hidden||typeof SOUNDS==='undefined'||!SOUNDS[name])return;
+  wake();if(!ac||!bus)return;
+  const task={};active.set(channel,task);
+  const start=ac.currentTime+delay;
+  decode(name).then(buffer=>{
+   if(active.get(channel)!==task)return;
+   if(!buffer||document.hidden||!level){active.delete(channel);return}
+   const node=task.node=ac.createBufferSource(), gain=task.gain=ac.createGain();
+   node.buffer=buffer;node.playbackRate.value=pitch;gain.gain.value=strength;
+   node.connect(gain);gain.connect(bus);
+   node.onended=()=>{
+    node.disconnect();gain.disconnect();
+    if(active.get(channel)===task)active.delete(channel)
+   };
+   const offset=Math.max(0,(ac.currentTime-start-.035)*pitch);
+   if(offset<buffer.duration)node.start(Math.max(start,ac.currentTime),offset);
+   else {node.disconnect();gain.disconnect();active.delete(channel)}
+  })
+ }
+ for(const evt of ['pointerdown','pointerup','keydown'])window.addEventListener(evt,wake,{capture:true,passive:true});
+ window.addEventListener('pagehide',clear);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+ return {play,stop,clear,volume}
+})();
+
+</script>
 <script>
 const $=q=>document.querySelector(q),screen=$('canvas'),g=screen.getContext('2d'),names=['РЫБКА','ОСЬМИНОГ','МЕДУЗА','АКУЛА'],keys=Array.from(document.querySelectorAll('nav button'));
 const pi=Math.PI,sin=Math.sin,cos=Math.cos,rgba=(c,a)=>'rgba('+c+','+a+')';
@@ -69,13 +158,35 @@ function frame(ms){
 }
 let waiting=false;function next(){if(!waiting){waiting=true;requestAnimationFrame(ms=>{waiting=false;frame(ms)})}}
 function resume(){paused=false;$('#pause').textContent='Пауза';$('#guide').style.opacity=0;next()}
-function select(i){mode=i;$('#caption').textContent=names[i];keys.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j))});resume();burst(x,y,16)}
+function select(i){fx.play('seaPick','water',0,[1,1.122,1.26,1.498][i]);mode=i;$('#caption').textContent=names[i];keys.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j))});resume();burst(x,y,16)}
 keys.forEach((b,i)=>{b.onclick=()=>select(i);b.setAttribute('aria-pressed',String(i===0))});
-function follow(e,down){let m=mode===3?104:90;if(Math.abs(e.clientX-x)>18)dir=e.clientX>x?1:-1;tx=Math.max(k*m,Math.min(W-m*k,e.clientX));ty=Math.max(H*.21+46*k,Math.min(H-keys[0].clientHeight-30-63*k,e.clientY));resume();if(down)burst(e.clientX,e.clientY)}
+const embedded=parent!==window&&location.hash.startsWith('#inside=');
+let waterLevel=75;
+if(embedded)waterLevel=Number(location.hash.slice(8));
+else try{waterLevel=JSON.parse(localStorage.getItem('romas.words.1'))?.fxLevel??75}catch{}
+fx.volume(waterLevel);
+function backToWords(){
+ fx.clear();
+ if(embedded)parent.postMessage('roma:return','*');
+ else location.assign($('#toWords').href)
+}
+$('#toWords').addEventListener('click',e=>{
+ if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+ e.preventDefault();backToWords()
+});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();backToWords()}});
+let lastWater=0;
+function waterSound(down){
+ const now=performance.now();
+ if(!down&&now-lastWater<265)return;
+ lastWater=now;
+ fx.play(down?'bubbles':'drag','water',0,.88+Math.random()*.32)
+}
+function follow(e,down){waterSound(down);let m=mode===3?104:90;if(Math.abs(e.clientX-x)>18)dir=e.clientX>x?1:-1;tx=Math.max(k*m,Math.min(W-m*k,e.clientX));ty=Math.max(H*.21+46*k,Math.min(H-keys[0].clientHeight-30-63*k,e.clientY));resume();if(down)burst(e.clientX,e.clientY)}
 screen.onpointerdown=e=>{drag=true;screen.setPointerCapture(e.pointerId);follow(e,true)};
 screen.onpointermove=e=>{if(drag)follow(e,false)};screen.onpointercancel=screen.onpointerup=screen.onlostpointercapture=()=>drag=false;
-$('#theme').onclick=()=>{night=!night;document.body.classList.toggle('night',night);$('#theme').textContent=night?'☀ День':'☾ Ночь';next()};
-$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Играть':'Пауза';next()};
+$('#theme').onclick=()=>{fx.play('click');night=!night;document.body.classList.toggle('night',night);$('#theme').textContent=night?'☀ День':'☾ Ночь';next()};
+$('#pause').onclick=()=>{fx.clear();paused=!paused;$('#pause').textContent=paused?'Играть':'Пауза';next()};
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
 if(!document.fullscreenEnabled)$('#full').hidden=true;
 addEventListener('keydown',e=>{let i='РОМА'.indexOf(e.key.toUpperCase());if(i<0)i='1234'.indexOf(e.key);if(i>=0)select(i);if(e.key.startsWith('Arrow')){e.preventDefault();follow({clientX:tx+75*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),clientY:ty+66*((e.key==='ArrowDown')-(e.key==='ArrowUp'))},true)}});

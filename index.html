@@ -216,8 +216,64 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 #hero .story *{pointer-events:none}
 #hero .story .blink{animation:none}
 #hero .story .fin,#hero .story .tent{animation-duration:1.6s}
+/* Opening sign. Leave the reef visible, with a single, clear play button. */
+#intro{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:max(9px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 24%,#54fff128,transparent 58%)}
+.welcoming #app{visibility:hidden}
+#sign{position:relative;text-align:center;padding-top:min(18vh,25vw,166px);width:min(90vw,540px)}
+#welcomeBoard{position:relative;border-radius:clamp(28px,6vw,48px);background:linear-gradient(170deg,#147897,#0a4569 60%,#09335b);padding:clamp(28px,5.5vh,52px) clamp(14px,4vw,36px) clamp(17px,3.8vh,30px);box-shadow:0 10px 0 #052b4e,0 24px 40px #001c4055,inset 0 0 0 6px #ffffff10;border:3px solid #a2f5ee}
+#welcomeBoard::before,#welcomeBoard::after{content:"";position:absolute;width:10px;height:10px;top:24px;border-radius:50%;background:#aaf4ea;box-shadow:inset 0 3px 1px #fff9,0 2px 2px #003052aa}
+#welcomeBoard::before{left:25px}#welcomeBoard::after{right:25px}
+#helloWhale{display:block;position:absolute;padding:0;background:none;border:0;width:min(49%,34vh);left:50%;top:0;translate:-50% -11%;filter:drop-shadow(0 7px 4px #062d583b)}
+#helloWhale svg{display:block;width:100%;overflow:visible}
+#helloWhale .spout{display:none}
+#helloWhale .gleams{pointer-events:none;position:absolute;top:0;left:-51%;width:202%;height:100%;overflow:visible}
+#helloTitle{margin:0;color:#fffbdf;font-size:clamp(28px,min(7.7vw,6.6vh),48px);letter-spacing:-.03em;line-height:1.13;text-shadow:0 4px 1px #01234599;font-weight:900}
+#helloTitle span{color:#ffda75}
+#helloTiles{display:flex;justify-content:center;gap:clamp(8px,2.1vw,16px);margin:clamp(17px,3.8vh,34px) 0 clamp(24px,4.7vh,40px)}
+#helloTiles button{transition:none;border:0;min-width:0;min-height:0;padding:0;display:grid;place-items:center;background:linear-gradient(#fff2,transparent),var(--c);box-shadow:0 5px 0 var(--shade),0 9px 10px #00172745,inset 0 2px 1px #ffffff8c;color:#092949;width:1.42em;height:1.52em;border-radius:23%;font:900 clamp(28px,min(8.7vw,6.8vh),52px)/1 "Noto Sans",Arial,sans-serif;transform:rotate(var(--turn))}
+#helloTiles button:nth-child(1){--turn:-8deg}#helloTiles button:nth-child(2){--turn:4deg}#helloTiles button:nth-child(3){--turn:-5deg}#helloTiles button:nth-child(4){--turn:7deg}
+#playNow{gap:12px;width:min(88%,304px);min-height:clamp(52px,9vh,76px);padding:0 16px;box-shadow:0 6px 0 #12868e,0 10px 18px #011b3838,inset 0 3px 0 #e4fff5a8;background:linear-gradient(#a2ffe4,#5ceac4);font-size:clamp(22px,3.9vh,32px);font-weight:900;color:#082e47;border:2px solid #caffef}
+#playNow:active{transform:translateY(4px);box-shadow:0 2px 0 #12868e}
+#playNow svg{width:1em;height:1em;fill:#0b4b62}
+#toWater.link{position:relative;z-index:2;min-height:44px;display:flex;width:fit-content;margin:clamp(13px,2.6vh,21px) auto 0;background:none;color:#d4ffff;border-color:transparent;font-size:clamp(16px,2.6vh,20px)}
+#toWater.link:hover{background:#05335a85;border-color:var(--line)}
+#seaLayer{position:fixed;inset:0;z-index:30;background:#0d3453}
+#seaLayer iframe{display:block;border:0;width:100%;height:100%}
+#settings{width:min(458px,94vw);overflow:auto}
+#settings[open]{gap:11px}
+#settings a.link{flex-shrink:0}
+#mix{display:grid;gap:6px;border:1px solid var(--line);border-radius:19px;padding:8px 14px;background:#082c4560}
+#mix label{display:grid;align-items:center;grid-template-columns:4.7em minmax(45px,1fr) 3.2em;gap:7px;min-height:39px}
+#mix input{width:100%;margin:0;cursor:pointer;height:36px;accent-color:var(--mint);touch-action:pan-y}
+#mix output{text-align:right;font-size:.86em;color:#d5ffff;font-variant-numeric:tabular-nums}
+#mix button{background:transparent;min-height:42px;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 4px;font-size:.96em;text-align:left}
+
+#settings #info{line-height:1.38}
+@media(min-width:851px) and (max-height:700px){#settings{padding:16px 21px}#settings[open]{gap:9px}}
+@media(max-height:540px){
+ #sign{width:min(88vw,475px);padding-top:min(18vh,25vw)}
+ #welcomeBoard{padding:24px 14px 12px}
+ #helloWhale{width:min(27vh,49%)}
+ #helloTiles{margin:14px 0 22px}
+ #toWater.link{margin-top:11px}
+ #playNow{min-height:48px}
+}
+@media(max-height:430px) and (min-width:470px){
+ #sign{padding:0;width:min(95vw,715px)}
+ #welcomeBoard{display:grid;grid-template-columns:39% 61%;align-items:center;padding:clamp(14px,5vh,22px) 8px;grid-template-areas:"whale hello" "whale name" "whale play" "water play"}
+ #helloWhale{z-index:1;left:20.3%;top:37%;width:min(31%,180px);translate:-50% -50%}
+ #helloTitle{grid-area:hello;font-size:clamp(23px,5vw,36px)}
+ #helloTiles{grid-area:name;margin:15px 0 25px}
+ #toWater.link{grid-area:water;font-size:15px;min-height:44px;padding:0 5px;margin:6px auto 0;align-self:end}
+ #playNow{grid-area:play;width:77%;min-height:49px;align-self:center}
+ #helloWhale .gleams{display:none}
+ #welcomeBoard::before,#welcomeBoard::after{top:12px;width:7px;height:7px}
+}
+@media(max-height:360px) and (max-width:469px){
+ #sign{padding-top:0}#helloWhale{display:none}#welcomeBoard{padding:14px 8px 8px}#toWater.link{margin:6px auto 0}
+}
 </style></head>
-<body>
+<body class="welcoming">
 <svg id="paints" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="p4199E6" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#69AEEB"/><stop offset="60%" stop-color="#4199E6"/><stop offset="1" stop-color="#3783C5"/></linearGradient><linearGradient id="p9DECEA" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B2F0EE"/><stop offset="60%" stop-color="#9DECEA"/><stop offset="1" stop-color="#87CAC9"/></linearGradient><linearGradient id="p54AFF7" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#78C0F9"/><stop offset="60%" stop-color="#54AFF7"/><stop offset="1" stop-color="#4896D4"/></linearGradient><linearGradient id="pB4EEE6" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C4F2EB"/><stop offset="60%" stop-color="#B4EEE6"/><stop offset="1" stop-color="#9ACCC5"/></linearGradient><linearGradient id="p2679CC" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5495D7"/><stop offset="60%" stop-color="#2679CC"/><stop offset="1" stop-color="#2068AF"/></linearGradient><linearGradient id="p6DA6AB" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#8CB9BD"/><stop offset="60%" stop-color="#6DA6AB"/><stop offset="1" stop-color="#5D8E93"/></linearGradient><linearGradient id="pFF8F9D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFA6B2"/><stop offset="60%" stop-color="#FF8F9D"/><stop offset="1" stop-color="#DB7A87"/></linearGradient><linearGradient id="pA9EBFB" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#BBEFFC"/><stop offset="60%" stop-color="#A9EBFB"/><stop offset="1" stop-color="#91CAD7"/></linearGradient><linearGradient id="pFF882F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFA15B"/><stop offset="60%" stop-color="#FF882F"/><stop offset="1" stop-color="#DB7428"/></linearGradient><linearGradient id="pE9683C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#EE8865"/><stop offset="60%" stop-color="#E9683C"/><stop offset="1" stop-color="#C85933"/></linearGradient><linearGradient id="pFFD057" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFDA7A"/><stop offset="60%" stop-color="#FFD057"/><stop offset="1" stop-color="#DBB24A"/></linearGradient><linearGradient id="pFF7054" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FF8E78"/><stop offset="60%" stop-color="#FF7054"/><stop offset="1" stop-color="#DB6048"/></linearGradient><linearGradient id="pFF7950" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FF9575"/><stop offset="60%" stop-color="#FF7950"/><stop offset="1" stop-color="#DB6844"/></linearGradient><linearGradient id="pF07673" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F39390"/><stop offset="60%" stop-color="#F07673"/><stop offset="1" stop-color="#CE6562"/></linearGradient><linearGradient id="p5CCAE3" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#7ED5E9"/><stop offset="60%" stop-color="#5CCAE3"/><stop offset="1" stop-color="#4FADC3"/></linearGradient><linearGradient id="pBDF1ED" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#CBF4F1"/><stop offset="60%" stop-color="#BDF1ED"/><stop offset="1" stop-color="#A2CFCB"/></linearGradient><linearGradient id="p448EBD" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6BA6CB"/><stop offset="60%" stop-color="#448EBD"/><stop offset="1" stop-color="#3A7AA2"/></linearGradient><linearGradient id="p3D94C1" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#66AACE"/><stop offset="60%" stop-color="#3D94C1"/><stop offset="1" stop-color="#347FA5"/></linearGradient><linearGradient id="p68C0DF" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#88CDE6"/><stop offset="60%" stop-color="#68C0DF"/><stop offset="1" stop-color="#59A5BF"/></linearGradient><linearGradient id="p418DB6" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#69A5C5"/><stop offset="60%" stop-color="#418DB6"/><stop offset="1" stop-color="#37799C"/></linearGradient><linearGradient id="p91513E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A87566"/><stop offset="60%" stop-color="#91513E"/><stop offset="1" stop-color="#7C4535"/></linearGradient><linearGradient id="pB37150" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C38F75"/><stop offset="60%" stop-color="#B37150"/><stop offset="1" stop-color="#996144"/></linearGradient><linearGradient id="pFFD9A2" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE1B5"/><stop offset="60%" stop-color="#FFD9A2"/><stop offset="1" stop-color="#DBBA8B"/></linearGradient><linearGradient id="p9CBACE" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B1C8D8"/><stop offset="60%" stop-color="#9CBACE"/><stop offset="1" stop-color="#869FB1"/></linearGradient><linearGradient id="pDCEBF2" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E3EFF5"/><stop offset="60%" stop-color="#DCEBF2"/><stop offset="1" stop-color="#BDCAD0"/></linearGradient><linearGradient id="pB5A2FA" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C4B5FB"/><stop offset="60%" stop-color="#B5A2FA"/><stop offset="1" stop-color="#9B8BD7"/></linearGradient><linearGradient id="pDCD4FF" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E3DDFF"/><stop offset="60%" stop-color="#DCD4FF"/><stop offset="1" stop-color="#BDB6DB"/></linearGradient><linearGradient id="p2A90CE" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#57A7D8"/><stop offset="60%" stop-color="#2A90CE"/><stop offset="1" stop-color="#247BB1"/></linearGradient><linearGradient id="p2B8ECD" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#57A6D7"/><stop offset="60%" stop-color="#2B8ECD"/><stop offset="1" stop-color="#247AB0"/></linearGradient><linearGradient id="p43B2EA" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6AC2EE"/><stop offset="60%" stop-color="#43B2EA"/><stop offset="1" stop-color="#3999C9"/></linearGradient><linearGradient id="p318ACC" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5CA3D7"/><stop offset="60%" stop-color="#318ACC"/><stop offset="1" stop-color="#2A76AF"/></linearGradient><linearGradient id="pFFDCCC" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE3D7"/><stop offset="60%" stop-color="#FFDCCC"/><stop offset="1" stop-color="#DBBDAF"/></linearGradient><linearGradient id="pFF8D79" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFA595"/><stop offset="60%" stop-color="#FF8D79"/><stop offset="1" stop-color="#DB7968"/></linearGradient><linearGradient id="pFFA994" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFBBAA"/><stop offset="60%" stop-color="#FFA994"/><stop offset="1" stop-color="#DB917F"/></linearGradient><linearGradient id="pFF9F43" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFB36A"/><stop offset="60%" stop-color="#FF9F43"/><stop offset="1" stop-color="#DB8839"/></linearGradient><linearGradient id="pD86523" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E08551"/><stop offset="60%" stop-color="#D86523"/><stop offset="1" stop-color="#B9561E"/></linearGradient><linearGradient id="pC6525D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D2767F"/><stop offset="60%" stop-color="#C6525D"/><stop offset="1" stop-color="#AA464F"/></linearGradient><linearGradient id="pAC6746" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#BD876D"/><stop offset="60%" stop-color="#AC6746"/><stop offset="1" stop-color="#93583C"/></linearGradient><linearGradient id="pF45954" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F67C78"/><stop offset="60%" stop-color="#F45954"/><stop offset="1" stop-color="#D14C48"/></linearGradient><linearGradient id="p784434" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#946B5F"/><stop offset="60%" stop-color="#784434"/><stop offset="1" stop-color="#673A2C"/></linearGradient><linearGradient id="pD89277" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E0A994"/><stop offset="60%" stop-color="#D89277"/><stop offset="1" stop-color="#B97D66"/></linearGradient><linearGradient id="p93543C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#AA7865"/><stop offset="60%" stop-color="#93543C"/><stop offset="1" stop-color="#7E4833"/></linearGradient><linearGradient id="pE1A377" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E7B694"/><stop offset="60%" stop-color="#E1A377"/><stop offset="1" stop-color="#C18C66"/></linearGradient><linearGradient id="p5E3C38" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#806562"/><stop offset="60%" stop-color="#5E3C38"/><stop offset="1" stop-color="#503330"/></linearGradient><linearGradient id="p936249" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#AA836F"/><stop offset="60%" stop-color="#936249"/><stop offset="1" stop-color="#7E543E"/></linearGradient><linearGradient id="pF6D6AA" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F8DFBC"/><stop offset="60%" stop-color="#F6D6AA"/><stop offset="1" stop-color="#D3B892"/></linearGradient><linearGradient id="pFFD7A1" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFDFB5"/><stop offset="60%" stop-color="#FFD7A1"/><stop offset="1" stop-color="#DBB88A"/></linearGradient><linearGradient id="pFFE1B7" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE7C6"/><stop offset="60%" stop-color="#FFE1B7"/><stop offset="1" stop-color="#DBC19D"/></linearGradient><linearGradient id="pB97F64" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C89A85"/><stop offset="60%" stop-color="#B97F64"/><stop offset="1" stop-color="#9F6D56"/></linearGradient><linearGradient id="pFAAEA1" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FBBFB5"/><stop offset="60%" stop-color="#FAAEA1"/><stop offset="1" stop-color="#D7958A"/></linearGradient><linearGradient id="pC58C70" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D1A48E"/><stop offset="60%" stop-color="#C58C70"/><stop offset="1" stop-color="#A97860"/></linearGradient><linearGradient id="pE6B28A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#EBC2A3"/><stop offset="60%" stop-color="#E6B28A"/><stop offset="1" stop-color="#C59976"/></linearGradient><linearGradient id="pB76239" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C68363"/><stop offset="60%" stop-color="#B76239"/><stop offset="1" stop-color="#9D5431"/></linearGradient><linearGradient id="pF5978E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F7ADA6"/><stop offset="60%" stop-color="#F5978E"/><stop offset="1" stop-color="#D2817A"/></linearGradient><linearGradient id="p623738" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#836162"/><stop offset="60%" stop-color="#623738"/><stop offset="1" stop-color="#542F30"/></linearGradient><linearGradient id="pFC979D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FDADB2"/><stop offset="60%" stop-color="#FC979D"/><stop offset="1" stop-color="#D88187"/></linearGradient><linearGradient id="pDA6068" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E28188"/><stop offset="60%" stop-color="#DA6068"/><stop offset="1" stop-color="#BB5259"/></linearGradient><linearGradient id="pFFA5AC" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFB8BD"/><stop offset="60%" stop-color="#FFA5AC"/><stop offset="1" stop-color="#DB8D93"/></linearGradient><linearGradient id="pF57889" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F794A2"/><stop offset="60%" stop-color="#F57889"/><stop offset="1" stop-color="#D26775"/></linearGradient><linearGradient id="pA73A57" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B9637A"/><stop offset="60%" stop-color="#A73A57"/><stop offset="1" stop-color="#8F314A"/></linearGradient><linearGradient id="pFFA7A0" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFB9B4"/><stop offset="60%" stop-color="#FFA7A0"/><stop offset="1" stop-color="#DB8F89"/></linearGradient><linearGradient id="p314555" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5C6C79"/><stop offset="60%" stop-color="#314555"/><stop offset="1" stop-color="#2A3B49"/></linearGradient><linearGradient id="pFDEADB" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FDEEE3"/><stop offset="60%" stop-color="#FDEADB"/><stop offset="1" stop-color="#D9C9BC"/></linearGradient><linearGradient id="pFEADA9" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FEBEBB"/><stop offset="60%" stop-color="#FEADA9"/><stop offset="1" stop-color="#DA9491"/></linearGradient><linearGradient id="pC85662" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D47983"/><stop offset="60%" stop-color="#C85662"/><stop offset="1" stop-color="#AC4954"/></linearGradient><linearGradient id="p9CA5B4" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B1B8C4"/><stop offset="60%" stop-color="#9CA5B4"/><stop offset="1" stop-color="#868D9A"/></linearGradient><linearGradient id="pF2E0C8" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F5E6D4"/><stop offset="60%" stop-color="#F2E0C8"/><stop offset="1" stop-color="#D0C0AC"/></linearGradient><linearGradient id="p464458" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6D6B7B"/><stop offset="60%" stop-color="#464458"/><stop offset="1" stop-color="#3C3A4B"/></linearGradient><linearGradient id="p90523E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A77666"/><stop offset="60%" stop-color="#90523E"/><stop offset="1" stop-color="#7B4635"/></linearGradient><linearGradient id="pB66F55" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C58D79"/><stop offset="60%" stop-color="#B66F55"/><stop offset="1" stop-color="#9C5F49"/></linearGradient><linearGradient id="pFFE2AF" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE8C0"/><stop offset="60%" stop-color="#FFE2AF"/><stop offset="1" stop-color="#DBC296"/></linearGradient><linearGradient id="p84CF55" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#9ED979"/><stop offset="60%" stop-color="#84CF55"/><stop offset="1" stop-color="#71B249"/></linearGradient><linearGradient id="pF97E32" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FA995D"/><stop offset="60%" stop-color="#F97E32"/><stop offset="1" stop-color="#D66C2B"/></linearGradient><linearGradient id="p833D31" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#9D665C"/><stop offset="60%" stop-color="#833D31"/><stop offset="1" stop-color="#70342A"/></linearGradient><linearGradient id="p8DA7C1" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A5B9CE"/><stop offset="60%" stop-color="#8DA7C1"/><stop offset="1" stop-color="#798FA5"/></linearGradient><linearGradient id="pFAB5AA" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FBC4BC"/><stop offset="60%" stop-color="#FAB5AA"/><stop offset="1" stop-color="#D79B92"/></linearGradient><linearGradient id="pD86B2D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E08A59"/><stop offset="60%" stop-color="#D86B2D"/><stop offset="1" stop-color="#B95C26"/></linearGradient><linearGradient id="pF0802F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F39B5B"/><stop offset="60%" stop-color="#F0802F"/><stop offset="1" stop-color="#CE6E28"/></linearGradient><linearGradient id="p8D4025" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A56853"/><stop offset="60%" stop-color="#8D4025"/><stop offset="1" stop-color="#79371F"/></linearGradient><linearGradient id="pCB5727" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D67A54"/><stop offset="60%" stop-color="#CB5727"/><stop offset="1" stop-color="#AE4A21"/></linearGradient><linearGradient id="pF69337" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F8AA61"/><stop offset="60%" stop-color="#F69337"/><stop offset="1" stop-color="#D37E2F"/></linearGradient><linearGradient id="pAC633C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#BD8465"/><stop offset="60%" stop-color="#AC633C"/><stop offset="1" stop-color="#935533"/></linearGradient><linearGradient id="p743934" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#91635F"/><stop offset="60%" stop-color="#743934"/><stop offset="1" stop-color="#63312C"/></linearGradient><linearGradient id="p945035" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#AA755F"/><stop offset="60%" stop-color="#945035"/><stop offset="1" stop-color="#7F442D"/></linearGradient><linearGradient id="pD28E5C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#DBA67E"/><stop offset="60%" stop-color="#D28E5C"/><stop offset="1" stop-color="#B47A4F"/></linearGradient><linearGradient id="p623D34" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#83665F"/><stop offset="60%" stop-color="#623D34"/><stop offset="1" stop-color="#54342C"/></linearGradient><linearGradient id="p829EB5" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#9CB2C4"/><stop offset="60%" stop-color="#829EB5"/><stop offset="1" stop-color="#6F879B"/></linearGradient><linearGradient id="p294961" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#566F82"/><stop offset="60%" stop-color="#294961"/><stop offset="1" stop-color="#233E53"/></linearGradient><linearGradient id="p4E6985" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#73889F"/><stop offset="60%" stop-color="#4E6985"/><stop offset="1" stop-color="#435A72"/></linearGradient><linearGradient id="p253A4A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#536370"/><stop offset="60%" stop-color="#253A4A"/><stop offset="1" stop-color="#1F313F"/></linearGradient><linearGradient id="pAC704B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#BD8E71"/><stop offset="60%" stop-color="#AC704B"/><stop offset="1" stop-color="#936040"/></linearGradient><linearGradient id="pECC391" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F0D0A8"/><stop offset="60%" stop-color="#ECC391"/><stop offset="1" stop-color="#CAA77C"/></linearGradient><linearGradient id="pBD7648" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#CB936E"/><stop offset="60%" stop-color="#BD7648"/><stop offset="1" stop-color="#A2653D"/></linearGradient><linearGradient id="pD08A54" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#DAA378"/><stop offset="60%" stop-color="#D08A54"/><stop offset="1" stop-color="#B27648"/></linearGradient><linearGradient id="pC6433E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D26A66"/><stop offset="60%" stop-color="#C6433E"/><stop offset="1" stop-color="#AA3935"/></linearGradient><linearGradient id="p754132" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#92695D"/><stop offset="60%" stop-color="#754132"/><stop offset="1" stop-color="#64372B"/></linearGradient><linearGradient id="pCE5A27" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D87D54"/><stop offset="60%" stop-color="#CE5A27"/><stop offset="1" stop-color="#B14D21"/></linearGradient><linearGradient id="pFFC353" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFD077"/><stop offset="60%" stop-color="#FFC353"/><stop offset="1" stop-color="#DBA747"/></linearGradient><linearGradient id="pFFE6B7" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFEBC6"/><stop offset="60%" stop-color="#FFE6B7"/><stop offset="1" stop-color="#DBC59D"/></linearGradient><linearGradient id="p77A3CE" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#94B6D8"/><stop offset="60%" stop-color="#77A3CE"/><stop offset="1" stop-color="#668CB1"/></linearGradient><linearGradient id="pA5CCEE" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B8D7F2"/><stop offset="60%" stop-color="#A5CCEE"/><stop offset="1" stop-color="#8DAFCC"/></linearGradient><linearGradient id="p99C1DF" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#AECEE6"/><stop offset="60%" stop-color="#99C1DF"/><stop offset="1" stop-color="#83A5BF"/></linearGradient><linearGradient id="p375F7D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#618198"/><stop offset="60%" stop-color="#375F7D"/><stop offset="1" stop-color="#2F516B"/></linearGradient><linearGradient id="pFB993F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FCAE67"/><stop offset="60%" stop-color="#FB993F"/><stop offset="1" stop-color="#D78336"/></linearGradient><linearGradient id="pC16B33" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#CE8A5E"/><stop offset="60%" stop-color="#C16B33"/><stop offset="1" stop-color="#A55C2B"/></linearGradient><linearGradient id="p334A60" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5E7081"/><stop offset="60%" stop-color="#334A60"/><stop offset="1" stop-color="#2B3F52"/></linearGradient><linearGradient id="pF8B8AD" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F9C7BE"/><stop offset="60%" stop-color="#F8B8AD"/><stop offset="1" stop-color="#D59E94"/></linearGradient><linearGradient id="pF0AB9E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F3BDB2"/><stop offset="60%" stop-color="#F0AB9E"/><stop offset="1" stop-color="#CE9387"/></linearGradient><linearGradient id="p9CB9C5" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B1C8D1"/><stop offset="60%" stop-color="#9CB9C5"/><stop offset="1" stop-color="#869FA9"/></linearGradient><linearGradient id="p253A48" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#53636E"/><stop offset="60%" stop-color="#253A48"/><stop offset="1" stop-color="#1F313D"/></linearGradient><linearGradient id="p8E86B6" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A69FC5"/><stop offset="60%" stop-color="#8E86B6"/><stop offset="1" stop-color="#7A739C"/></linearGradient><linearGradient id="pABA4D9" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#BDB7E1"/><stop offset="60%" stop-color="#ABA4D9"/><stop offset="1" stop-color="#938DBA"/></linearGradient><linearGradient id="pCBC3E9" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D6D0EE"/><stop offset="60%" stop-color="#CBC3E9"/><stop offset="1" stop-color="#AEA7C8"/></linearGradient><linearGradient id="p665D8A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#867FA3"/><stop offset="60%" stop-color="#665D8A"/><stop offset="1" stop-color="#574F76"/></linearGradient><linearGradient id="p8397B4" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#9DADC4"/><stop offset="60%" stop-color="#8397B4"/><stop offset="1" stop-color="#70819A"/></linearGradient><linearGradient id="p647E9B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#8599B0"/><stop offset="60%" stop-color="#647E9B"/><stop offset="1" stop-color="#566C85"/></linearGradient><linearGradient id="p293E5E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#566680"/><stop offset="60%" stop-color="#293E5E"/><stop offset="1" stop-color="#233550"/></linearGradient><linearGradient id="p275B70" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#547D8E"/><stop offset="60%" stop-color="#275B70"/><stop offset="1" stop-color="#214E60"/></linearGradient><linearGradient id="p277D78" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#549894"/><stop offset="60%" stop-color="#277D78"/><stop offset="1" stop-color="#216B67"/></linearGradient><linearGradient id="pB9E6EE" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C8EBF2"/><stop offset="60%" stop-color="#B9E6EE"/><stop offset="1" stop-color="#9FC5CC"/></linearGradient><linearGradient id="p2C3C52" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#586576"/><stop offset="60%" stop-color="#2C3C52"/><stop offset="1" stop-color="#253346"/></linearGradient><linearGradient id="pD6F4FC" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#DFF6FD"/><stop offset="60%" stop-color="#D6F4FC"/><stop offset="1" stop-color="#B8D1D8"/></linearGradient><linearGradient id="pA497F8" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B7ADF9"/><stop offset="60%" stop-color="#A497F8"/><stop offset="1" stop-color="#8D81D5"/></linearGradient><linearGradient id="p4A54A3" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#7078B6"/><stop offset="60%" stop-color="#4A54A3"/><stop offset="1" stop-color="#3F488C"/></linearGradient><linearGradient id="p493B7B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6F6497"/><stop offset="60%" stop-color="#493B7B"/><stop offset="1" stop-color="#3E3269"/></linearGradient><linearGradient id="pDFEAF4" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E6EEF6"/><stop offset="60%" stop-color="#DFEAF4"/><stop offset="1" stop-color="#BFC9D1"/></linearGradient><linearGradient id="p7A5649" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#96796F"/><stop offset="60%" stop-color="#7A5649"/><stop offset="1" stop-color="#68493E"/></linearGradient><linearGradient id="pCF935C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D9AA7E"/><stop offset="60%" stop-color="#CF935C"/><stop offset="1" stop-color="#B27E4F"/></linearGradient><linearGradient id="p11957A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#43AB96"/><stop offset="60%" stop-color="#11957A"/><stop offset="1" stop-color="#0E8068"/></linearGradient><linearGradient id="p3791C9" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#61A8D4"/><stop offset="60%" stop-color="#3791C9"/><stop offset="1" stop-color="#2F7CAC"/></linearGradient><linearGradient id="p13877A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#45A096"/><stop offset="60%" stop-color="#13877A"/><stop offset="1" stop-color="#107468"/></linearGradient><linearGradient id="pD6E4EF" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#DFEAF2"/><stop offset="60%" stop-color="#D6E4EF"/><stop offset="1" stop-color="#B8C4CD"/></linearGradient><linearGradient id="p5AABFB" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#7DBDFC"/><stop offset="60%" stop-color="#5AABFB"/><stop offset="1" stop-color="#4D93D7"/></linearGradient><linearGradient id="p1775C3" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#4892D0"/><stop offset="60%" stop-color="#1775C3"/><stop offset="1" stop-color="#1364A7"/></linearGradient><linearGradient id="p354567" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5F6C87"/><stop offset="60%" stop-color="#354567"/><stop offset="1" stop-color="#2D3B58"/></linearGradient><linearGradient id="p889DB4" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A1B2C4"/><stop offset="60%" stop-color="#889DB4"/><stop offset="1" stop-color="#74879A"/></linearGradient><linearGradient id="p263957" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#54637A"/><stop offset="60%" stop-color="#263957"/><stop offset="1" stop-color="#20314A"/></linearGradient><linearGradient id="pE99744" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#EEAD6B"/><stop offset="60%" stop-color="#E99744"/><stop offset="1" stop-color="#C8813A"/></linearGradient><linearGradient id="pFF4144" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FF696B"/><stop offset="60%" stop-color="#FF4144"/><stop offset="1" stop-color="#DB373A"/></linearGradient><linearGradient id="p8C4B33" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A4715E"/><stop offset="60%" stop-color="#8C4B33"/><stop offset="1" stop-color="#78402B"/></linearGradient><linearGradient id="p43AA50" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6ABC75"/><stop offset="60%" stop-color="#43AA50"/><stop offset="1" stop-color="#399244"/></linearGradient><linearGradient id="pF84848" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F96E6E"/><stop offset="60%" stop-color="#F84848"/><stop offset="1" stop-color="#D53D3D"/></linearGradient><linearGradient id="pFFA091" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFB4A8"/><stop offset="60%" stop-color="#FFA091"/><stop offset="1" stop-color="#DB897C"/></linearGradient><linearGradient id="pBBDA41" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C9E269"/><stop offset="60%" stop-color="#BBDA41"/><stop offset="1" stop-color="#A0BB37"/></linearGradient><linearGradient id="p809A3C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#9BAF65"/><stop offset="60%" stop-color="#809A3C"/><stop offset="1" stop-color="#6E8433"/></linearGradient><linearGradient id="pFFCF33" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFD95E"/><stop offset="60%" stop-color="#FFCF33"/><stop offset="1" stop-color="#DBB22B"/></linearGradient><linearGradient id="p128854" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#44A178"/><stop offset="60%" stop-color="#128854"/><stop offset="1" stop-color="#0F7448"/></linearGradient><linearGradient id="pB3F25A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C3F57D"/><stop offset="60%" stop-color="#B3F25A"/><stop offset="1" stop-color="#99D04D"/></linearGradient><linearGradient id="pFF5155" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FF7579"/><stop offset="60%" stop-color="#FF5155"/><stop offset="1" stop-color="#DB4549"/></linearGradient><linearGradient id="pDF2343" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E6516A"/><stop offset="60%" stop-color="#DF2343"/><stop offset="1" stop-color="#BF1E39"/></linearGradient><linearGradient id="p9D223D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B25066"/><stop offset="60%" stop-color="#9D223D"/><stop offset="1" stop-color="#871D34"/></linearGradient><linearGradient id="pFFE238" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE862"/><stop offset="60%" stop-color="#FFE238"/><stop offset="1" stop-color="#DBC230"/></linearGradient><linearGradient id="pFFD133" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFDB5E"/><stop offset="60%" stop-color="#FFD133"/><stop offset="1" stop-color="#DBB32B"/></linearGradient><linearGradient id="pE38917" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E9A248"/><stop offset="60%" stop-color="#E38917"/><stop offset="1" stop-color="#C37513"/></linearGradient><linearGradient id="pFFA722" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFB950"/><stop offset="60%" stop-color="#FFA722"/><stop offset="1" stop-color="#DB8F1D"/></linearGradient><linearGradient id="pFFE26B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE88A"/><stop offset="60%" stop-color="#FFE26B"/><stop offset="1" stop-color="#DBC25C"/></linearGradient><linearGradient id="pE29634" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E8AC5F"/><stop offset="60%" stop-color="#E29634"/><stop offset="1" stop-color="#C2812C"/></linearGradient><linearGradient id="pF9B13F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FAC167"/><stop offset="60%" stop-color="#F9B13F"/><stop offset="1" stop-color="#D69836"/></linearGradient><linearGradient id="pDA761D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E2934C"/><stop offset="60%" stop-color="#DA761D"/><stop offset="1" stop-color="#BB6518"/></linearGradient><linearGradient id="pDC821F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E39C4E"/><stop offset="60%" stop-color="#DC821F"/><stop offset="1" stop-color="#BD6F1A"/></linearGradient><linearGradient id="pDF8526" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E69F54"/><stop offset="60%" stop-color="#DF8526"/><stop offset="1" stop-color="#BF7220"/></linearGradient><linearGradient id="pFFBB2E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFC95A"/><stop offset="60%" stop-color="#FFBB2E"/><stop offset="1" stop-color="#DBA027"/></linearGradient><linearGradient id="pF3F3DF" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F5F5E6"/><stop offset="60%" stop-color="#F3F3DF"/><stop offset="1" stop-color="#D0D0BF"/></linearGradient><linearGradient id="pB3DEF0" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C3E5F3"/><stop offset="60%" stop-color="#B3DEF0"/><stop offset="1" stop-color="#99BECE"/></linearGradient><linearGradient id="pA45127" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B77554"/><stop offset="60%" stop-color="#A45127"/><stop offset="1" stop-color="#8D4521"/></linearGradient><linearGradient id="p44D6BC" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6BDFCA"/><stop offset="60%" stop-color="#44D6BC"/><stop offset="1" stop-color="#3AB8A1"/></linearGradient><linearGradient id="pFFAF1F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFC04E"/><stop offset="60%" stop-color="#FFAF1F"/><stop offset="1" stop-color="#DB961A"/></linearGradient><linearGradient id="pBA601D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#C8814C"/><stop offset="60%" stop-color="#BA601D"/><stop offset="1" stop-color="#9F5218"/></linearGradient><linearGradient id="pED923C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F1A965"/><stop offset="60%" stop-color="#ED923C"/><stop offset="1" stop-color="#CB7D33"/></linearGradient><linearGradient id="pEEA834" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F2BA5F"/><stop offset="60%" stop-color="#EEA834"/><stop offset="1" stop-color="#CC902C"/></linearGradient><linearGradient id="pFFDBA7" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE3B9"/><stop offset="60%" stop-color="#FFDBA7"/><stop offset="1" stop-color="#DBBC8F"/></linearGradient><linearGradient id="pC78153" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#D39B77"/><stop offset="60%" stop-color="#C78153"/><stop offset="1" stop-color="#AB6E47"/></linearGradient><linearGradient id="p8FC6F8" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#A6D2F9"/><stop offset="60%" stop-color="#8FC6F8"/><stop offset="1" stop-color="#7AAAD5"/></linearGradient><linearGradient id="p326CB6" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5D8BC5"/><stop offset="60%" stop-color="#326CB6"/><stop offset="1" stop-color="#2B5C9C"/></linearGradient><linearGradient id="p306EBB" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5B8CC9"/><stop offset="60%" stop-color="#306EBB"/><stop offset="1" stop-color="#295EA0"/></linearGradient><linearGradient id="pDC782C" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E39458"/><stop offset="60%" stop-color="#DC782C"/><stop offset="1" stop-color="#BD6725"/></linearGradient><linearGradient id="pD94D27" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E17254"/><stop offset="60%" stop-color="#D94D27"/><stop offset="1" stop-color="#BA4221"/></linearGradient><linearGradient id="pFFD865" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFE085"/><stop offset="60%" stop-color="#FFD865"/><stop offset="1" stop-color="#DBB956"/></linearGradient><linearGradient id="pDB3837" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E36261"/><stop offset="60%" stop-color="#DB3837"/><stop offset="1" stop-color="#BC302F"/></linearGradient><linearGradient id="p41A854" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#69BA78"/><stop offset="60%" stop-color="#41A854"/><stop offset="1" stop-color="#379048"/></linearGradient><linearGradient id="p40AB4D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#68BD72"/><stop offset="60%" stop-color="#40AB4D"/><stop offset="1" stop-color="#379342"/></linearGradient><linearGradient id="p5DB444" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#7FC46B"/><stop offset="60%" stop-color="#5DB444"/><stop offset="1" stop-color="#4F9A3A"/></linearGradient><linearGradient id="p79C548" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#95D16E"/><stop offset="60%" stop-color="#79C548"/><stop offset="1" stop-color="#68A93D"/></linearGradient><linearGradient id="pF3AA4B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F5BC71"/><stop offset="60%" stop-color="#F3AA4B"/><stop offset="1" stop-color="#D09240"/></linearGradient><linearGradient id="pFFE786" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFEC9F"/><stop offset="60%" stop-color="#FFE786"/><stop offset="1" stop-color="#DBC673"/></linearGradient><linearGradient id="p8498C7" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#9EAED3"/><stop offset="60%" stop-color="#8498C7"/><stop offset="1" stop-color="#7182AB"/></linearGradient><linearGradient id="pA6B9E0" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#B9C8E6"/><stop offset="60%" stop-color="#A6B9E0"/><stop offset="1" stop-color="#8E9FC0"/></linearGradient><linearGradient id="pD4E5FA" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#DDEAFB"/><stop offset="60%" stop-color="#D4E5FA"/><stop offset="1" stop-color="#B6C4D7"/></linearGradient><linearGradient id="p19885A" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#49A17D"/><stop offset="60%" stop-color="#19885A"/><stop offset="1" stop-color="#15744D"/></linearGradient><linearGradient id="p55C87B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#79D497"/><stop offset="60%" stop-color="#55C87B"/><stop offset="1" stop-color="#49AC69"/></linearGradient><linearGradient id="p31AA6F" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5CBC8D"/><stop offset="60%" stop-color="#31AA6F"/><stop offset="1" stop-color="#2A925F"/></linearGradient><linearGradient id="pFFB536" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFC460"/><stop offset="60%" stop-color="#FFB536"/><stop offset="1" stop-color="#DB9B2E"/></linearGradient><linearGradient id="p6B729B" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#8A90B0"/><stop offset="60%" stop-color="#6B729B"/><stop offset="1" stop-color="#5C6285"/></linearGradient><linearGradient id="p414E77" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#697394"/><stop offset="60%" stop-color="#414E77"/><stop offset="1" stop-color="#374366"/></linearGradient><linearGradient id="p75A2B0" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#92B5C1"/><stop offset="60%" stop-color="#75A2B0"/><stop offset="1" stop-color="#648B97"/></linearGradient><linearGradient id="pFFE479" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFEA95"/><stop offset="60%" stop-color="#FFE479"/><stop offset="1" stop-color="#DBC468"/></linearGradient><linearGradient id="pFFD387" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FFDCA0"/><stop offset="60%" stop-color="#FFD387"/><stop offset="1" stop-color="#DBB574"/></linearGradient><linearGradient id="pFA4965" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FB6F85"/><stop offset="60%" stop-color="#FA4965"/><stop offset="1" stop-color="#D73E56"/></linearGradient><linearGradient id="pE89824" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#EDAE52"/><stop offset="60%" stop-color="#E89824"/><stop offset="1" stop-color="#C7821E"/></linearGradient><linearGradient id="p2B576D" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#577A8C"/><stop offset="60%" stop-color="#2B576D"/><stop offset="1" stop-color="#244A5D"/></linearGradient><linearGradient id="pF48781" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#F6A09B"/><stop offset="60%" stop-color="#F48781"/><stop offset="1" stop-color="#D1746E"/></linearGradient><linearGradient id="pDC4433" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#E36B5E"/><stop offset="60%" stop-color="#DC4433"/><stop offset="1" stop-color="#BD3A2B"/></linearGradient><linearGradient id="p203346" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#4F5E6D"/><stop offset="60%" stop-color="#203346"/><stop offset="1" stop-color="#1B2B3C"/></linearGradient><linearGradient id="p488AC7" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6EA3D3"/><stop offset="60%" stop-color="#488AC7"/><stop offset="1" stop-color="#3D76AB"/></linearGradient><linearGradient id="p427DC4" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#6A98D0"/><stop offset="60%" stop-color="#427DC4"/><stop offset="1" stop-color="#386BA8"/></linearGradient><linearGradient id="p3D5671" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#66798F"/><stop offset="60%" stop-color="#3D5671"/><stop offset="1" stop-color="#344961"/></linearGradient><linearGradient id="p148B72" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#45A390"/><stop offset="60%" stop-color="#148B72"/><stop offset="1" stop-color="#117762"/></linearGradient><linearGradient id="p56B857" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#79C77A"/><stop offset="60%" stop-color="#56B857"/><stop offset="1" stop-color="#499E4A"/></linearGradient><linearGradient id="p32849E" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5D9EB2"/><stop offset="60%" stop-color="#32849E"/><stop offset="1" stop-color="#2B7187"/></linearGradient><linearGradient id="p314462" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#5C6B83"/><stop offset="60%" stop-color="#314462"/><stop offset="1" stop-color="#2A3A54"/></linearGradient><linearGradient id="p286080" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#55819B"/><stop offset="60%" stop-color="#286080"/><stop offset="1" stop-color="#22526E"/></linearGradient><linearGradient id="p255170" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#53758E"/><stop offset="60%" stop-color="#255170"/><stop offset="1" stop-color="#1F4560"/></linearGradient><linearGradient id="pFF6D88" x1="0%" y1="0%" x2="17%" y2="100%"><stop stop-color="#FF8CA1"/><stop offset="60%" stop-color="#FF6D88"/><stop offset="1" stop-color="#DB5D74"/></linearGradient></defs></svg>
 <div id="scene" aria-hidden="true">
  <div id="rays"></div><div id="water"></div><div id="stars"></div><div id="specks"></div>
@@ -289,6 +345,18 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  </div>
 </main>
 </div>
+<section id="intro" aria-labelledby="helloTitle">
+ <div id="sign">
+  <button id="helloWhale" aria-label="Поздороваться с китом"></button>
+  <div id="welcomeBoard">
+   <h2 id="helloTitle">Привет, <span>Рома!</span></h2>
+   <div id="helloTiles" role="group" aria-label="Музыкальные буквы"><button>Р</button><button>О</button><button>М</button><button>А</button></div>
+   <button id="playNow"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5Q7 1 11 3L28 13.5Q32 16 28 18.5L11 29Q7 31 7 27Z"/></svg>Играть</button>
+   <a class="link" id="toWater" href="Roma-Sea.html"><i data-icon="waves"></i>Ромино море</a>
+  </div>
+ </div>
+</section>
+<div id="seaLayer" hidden></div>
 <div id="effects" aria-hidden="true"></div>
 <dialog id="library" aria-labelledby="galleryTitle">
  <div class="head"><h2 id="galleryTitle">Все слова</h2><button id="own"><i class="optional" data-icon="plus"></i>Своё слово</button><button class="sq close" aria-label="Закрыть"><i data-icon="x"></i></button></div>
@@ -301,10 +369,15 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 </dialog>
 <dialog id="settings" class="small" aria-labelledby="settingsTitle">
  <div class="head"><h2 id="settingsTitle">Настройки</h2><button class="sq close" aria-label="Закрыть"><i data-icon="x"></i></button></div>
+ <div id="mix" role="group" aria-label="Громкость">
+  <label for="voiceLevel">Голос<input id="voiceLevel" type="range" min="0" max="100" step="5"><output for="voiceLevel" id="voiceValue"></output></label>
+  <label for="fxLevel">Звуки<input id="fxLevel" type="range" min="0" max="100" step="5"><output for="fxLevel" id="fxValue"></output></label>
+  <button class="option" id="crowd"><span>Аплодисменты и «Ура!»</span><span class="switch"></span></button>
+ </div>
  <button class="option" id="pairing"><span><i data-icon="team"></i>Вдвоём с папой</span><span class="switch"></span></button>
  <button class="option" id="dark"><span><i data-icon="moon"></i>Ночное море</span><span class="switch"></span></button>
  <button id="expand"><i data-icon="full"></i><span>Во весь экран</span></button>
- <p id="info">Нажимайте или перетаскивайте буквы по порядку. В режиме «Вдвоём» первую ставит Рома, вторую папа. Коснитесь картинки, чтобы она ожила и прозвучала фраза. Для повтора коснитесь ещё раз. Буквы и «Ура!» без звука.</p>
+ <p id="info">Нажимайте или перетаскивайте буквы по порядку. В режиме «Вдвоём» первую ставит Рома, вторую папа. Коснитесь картинки, чтобы она ожила. «Голос» меняет громкость речи, «Звуки» — громкость игры и трибун.</p>
  <p id="storage"></p>
  <a class="link" href="Roma-Sea.html"><i data-icon="waves"></i>Ромино море</a>
 </dialog>
@@ -316,6 +389,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  <p id="warning" role="status" hidden></p>
 </dialog>
 <script src="./voice-ru.js"></script>
+<script src="./sounds.js"></script>
 <script>
 'use strict';
 const GROUPS=["В море", "На ферме", "В лесу", "В зоопарке", "С крыльями", "Урожай", "За столом", "Природа", "Дома", "В пути"];
@@ -350,13 +424,27 @@ let saved={},storageOK=true;
 try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{storageOK=false}
 let seen=new Set(Array.isArray(saved.seen)?saved.seen.filter(w=>words.includes(w)):[]);
 let index=Number.isInteger(saved.index)&&words[saved.index]?saved.index:0;
-// System motion preferences affect extra effects and idle repeats.
+// Respect the device preference for additional visual effects.
 const quietUI=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let team=!!saved.team,night=!!saved.night,outline=saved.outline!==false;
 let custom='',w='',order=[],picked=[],drag=null,mode='all',clue=false;
+const volumeOf=(value,fallback)=>Number.isFinite(value)?Math.min(100,Math.max(0,value)):fallback;
+let voiceLevel=volumeOf(saved.voiceLevel,90),fxLevel=volumeOf(saved.fxLevel,75),crowd=saved.crowd!==false;
+function applyMix(){
+ $('voiceLevel').value=voiceLevel;$('voiceValue').textContent=voiceLevel+'%';
+ $('fxLevel').value=fxLevel;$('fxValue').textContent=fxLevel+'%';
+ toggle('crowd',crowd);
+ fx.volume(fxLevel);
+ voicePlayer.volume=voiceLevel/100;
+ voicePlayer.muted=voiceLevel===0;
+ if(!crowd)fx.stop('crowd')
+}
+$('voiceLevel').oninput=e=>{voiceLevel=e.target.valueAsNumber;applyMix();save()};
+$('fxLevel').oninput=e=>{fxLevel=e.target.valueAsNumber;applyMix();save()};
+$('crowd').onclick=()=>{crowd=!crowd;applyMix();save()};
 let hintTimer,ignoreDragClick=false;
 function save(){
- try{localStorage.setItem(key,JSON.stringify({seen:[...seen],index,team,night,outline}));storageOK=true}catch{storageOK=false}
+ try{localStorage.setItem(key,JSON.stringify({seen:[...seen],index,team,night,outline,voiceLevel,fxLevel,crowd}));storageOK=true}catch{storageOK=false}
  $('storage').textContent=storageOK?'Собрано слов — '+seen.size+' из 100. Отметки хранятся в этом браузере.':'В этом браузере отметки хранятся до закрытия страницы.';
 }
 function toggle(id,on){$(id).setAttribute('aria-pressed',String(!!on))}
@@ -382,6 +470,9 @@ $('config').onclick=()=>$('settings').showModal();
 $('night').onclick=$('dark').onclick=()=>{night=!night;settings();effect($('scene'),[{opacity:.64},{opacity:1}],540);pop($('night'))};
 $('team').onclick=$('pairing').onclick=()=>{team=!team;settings();say();pop($('message'))};
 $('sample').onclick=()=>{outline=!outline;clearClue();settings();update();outlineWave()};
+document.addEventListener('click',e=>{
+ if(e.target.closest('#team,#night,#dark,#full,#expand,#pairing,#short,#sample,.close'))fx.play('click','interface')
+});
 document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
 for(let dialog of document.querySelectorAll('dialog'))dialog.addEventListener('click',e=>{
  if(e.target!==dialog)return;
@@ -493,7 +584,7 @@ document.addEventListener('pointerdown',e=>{
  effect(button,[{scale:'1'},{scale:'.93'},{scale:'1'}],220)
 },{passive:true});
 document.querySelectorAll('dialog').forEach(el=>{
- new MutationObserver(()=>{if(el.open){stopReaction();switchView(el)}}).observe(el,{attributes:true,attributeFilter:['open']})
+ new MutationObserver(()=>{if(el.open){leavePicture();fx.clear();switchView(el);fx.play("click","interface")}}).observe(el,{attributes:true,attributeFilter:['open']})
 });
 
 // Coordinates are the original SVG units. Each cue contains time as a percentage,
@@ -887,12 +978,13 @@ function resetMotion(list){
 // One player for the entire game. Cancelling a scene also cancels pending audio.
 const voicePlayer=new Audio();
 voicePlayer.disableRemotePlayback=true;
-function playVoice(){
- if(typeof VOICES==='undefined')return;
- voicePlayer.src='data:audio/mpeg;base64,'+(VOICES[w]||VOICES['♥']);
+function playVoice(word=w){
+ if(!voiceLevel||typeof VOICES==='undefined')return;
+ voicePlayer.src='data:audio/mpeg;base64,'+(VOICES[word]||VOICES['♥']);
  voicePlayer.play().catch(()=>{}); // A blocked audio device must not interrupt the game.
 }
 function stopReaction(){
+ fx.stop('picture');
  if(voicePlayer.hasAttribute('src')){
   voicePlayer.pause();
   voicePlayer.removeAttribute('src');
@@ -935,6 +1027,7 @@ function react(){
  $('hero').classList.add('performing');
  if(animal)story(svg);else animateItem(svg);
  storyTimer=setTimeout(stopReaction,animal?FILM_MS:ITEM_MS);
+ fx.play(animal?w:'stars','picture',animal?0:.19,1,1);
  playVoice()
 }
 function animateItem(svg){
@@ -950,10 +1043,13 @@ function animateItem(svg){
  }
 }
 function endParty(){
+ fx.stop('crowd');fx.stop('fanfare');
  resetMotion(party);$('party').replaceChildren()
 }
 function celebration(){
  endParty();stopReaction();
+ fx.play('fanfare','fanfare',.25);
+ if(crowd)fx.play('crowd','crowd',.25);
  if(quietUI||!document.body.animate)return;
  const stage=$('party'),r=stage.getBoundingClientRect();
  const colors=['#ffe688','#a1fff1','#ff97a8','#fff8d8','#ffac54','#b5a2ff'];
@@ -998,7 +1094,7 @@ pool.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return;
  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,picture:hitPicture(e)};
  pool.setPointerCapture(e.pointerId);
- if(!gesture.picture)burst(e.clientX,e.clientY)
+ if(!gesture.picture){burst(e.clientX,e.clientY);fx.play('bubbles','water')}
 };
 function isTap(e){
  return Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)<=(e.pointerType==='touch'?18:9)
@@ -1006,7 +1102,7 @@ function isTap(e){
 pool.onpointermove=e=>{
  if(!gesture||e.pointerId!==gesture.id)return;
  if(!isTap(e))gesture.picture=false;
- if(!gesture.picture)touchTrail(e,gesture)
+ if(!gesture.picture){touchTrail(e,gesture);dragSound(e,gesture)}
 };
 pool.onpointerup=e=>{
  if(!gesture||e.pointerId!==gesture.id)return;
@@ -1023,6 +1119,7 @@ pool.onkeydown=e=>{
 window.addEventListener('resize',()=>{gesture=null;cancelDrag()});
 function playList(){return mode==='short'?all.filter(i=>words[i].length<=3):all}
 function move(delta){
+ fx.clear();fx.play('page','turn',0,delta>0?1.03:.91);
  let seq=playList(),pos=seq.indexOf(index);
  if(custom&&delta===1){start(index);return}
  start(seq[(pos+delta+seq.length)%seq.length])
@@ -1084,10 +1181,12 @@ function update(){
 function clearClue(){clearTimeout(hintTimer);clue=false}
 function hint(){
  if(done())return;
+ fx.play('hint','hint');
  clearClue();clue=true;update();guide();hintTimer=setTimeout(()=>{clue=false;update()},4100)
 }
 function undo(){
  if(!picked.length)return;
+ fx.clear();fx.play('return','undo');
  cancelDrag();clearClue();endParty();stopReaction();clearFeedback();
  const k=picked.pop(),rect=$('slots').children[picked.length].getBoundingClientRect();update();
  revertTile($('rack').children[k],rect)
@@ -1099,6 +1198,10 @@ function choose(k,origin=null){
  let originRect=origin||n.getBoundingClientRect();
  const slot=$('slots').children[picked.length];
  clearClue();picked.push(k);
+ fx.stop('hint');fx.stop('aim');
+ const pitch=[1,1.122,1.26,1.335,1.498,1.682,1.888,2][picked.length-1];
+ fx.play('place','place',quietUI ? .01 : .178,pitch);
+ fx.play('stars','stars',quietUI ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86);
  if(done()&&!custom){seen.add(w);save()}
  update();
  if(!quietUI&&slot.animate){
@@ -1115,10 +1218,20 @@ function choose(k,origin=null){
 function beginDrag(e,k){
  if(!e.isPrimary||e.button!==0||drag||done())return;
  let n=e.currentTarget;
+ fx.play('lift','lift',0,.94+(k%4)*.045);
  drag={n,k,id:e.pointerId,x:e.clientX,y:e.clientY,g:null};n.setPointerCapture(e.pointerId)
+}
+// Distance and time thresholds prevent a stationary finger or a stream of
+// touch events from producing continuous sound.
+function dragSound(e,d){
+ const now=performance.now();
+ if(now-(d.lastSound??-200)<98||Math.hypot(e.clientX-(d.sx??d.x),e.clientY-(d.sy??d.y))<26)return;
+ d.lastSound=now;d.sx=e.clientX;d.sy=e.clientY;
+ fx.play('drag','motion',0,.9+Math.random()*.32)
 }
 function cancelDrag(){
  if(!drag)return;
+ fx.stop('motion');
  const d=drag;drag=null;$('slots').classList.remove('aim');d.n.classList.remove('moving');d.g?.remove();
  if(d.n.hasPointerCapture(d.id))d.n.releasePointerCapture(d.id)
 }
@@ -1132,9 +1245,11 @@ window.addEventListener('pointermove',e=>{
   $('effects').append(d.g);d.n.classList.add('moving')
  }
  if(d.g){
-  touchTrail(e,d);
+  touchTrail(e,d);dragSound(e,d);
   const target=$('slots').getBoundingClientRect();
-  $('slots').classList.toggle('aim',e.clientY<target.bottom+50&&e.clientY>target.top-80)
+  const near=e.clientY<target.bottom+50&&e.clientY>target.top-80&&e.clientX>target.left-68&&e.clientX<target.right+68;
+  if(near&&!d.reached){d.reached=true;fx.play('aim','aim')}
+  $('slots').classList.toggle('aim',near)
  }
  if(d.g)d.g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-55%) scale(.96)'
 });
@@ -1151,11 +1266,11 @@ window.addEventListener('pointerup',e=>{
  ignoreDragClick=true;
  let box=$('slots').getBoundingClientRect(),r=n.getBoundingClientRect();
  let drop=(e.clientY<box.bottom+55&&e.clientY>box.top-85&&e.clientX>=box.left-68&&e.clientX<=box.right+68)||(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);
- let origin=g?.getBoundingClientRect();cancelDrag();if(drop)choose(k,origin);else revertTile(n,origin)
+ let origin=g?.getBoundingClientRect();cancelDrag();if(drop)choose(k,origin);else {fx.play("return","undo");revertTile(n,origin)}
 });
 window.addEventListener('pointercancel',cancelDrag);
 window.addEventListener('blur',cancelDrag);
-$('hint').onclick=hint;$('undo').onclick=undo;$('again').onclick=()=>start(index,custom);
+$('hint').onclick=hint;$('undo').onclick=undo;$('again').onclick=()=>{fx.clear();start(index,custom);fx.play('shuffle','turn')};
 $('prev').onclick=()=>move(-1);$('next').onclick=$('forward').onclick=()=>move(1);
 GROUPS.forEach((g,i)=>$('category').add(new Option(g,i)));
 let filtering=false;
@@ -1164,7 +1279,7 @@ function candidates(){
  return all.filter(i=>filtering?words[i].length<=3:group===-1||Math.floor(i/10)===group)
 }
 function jump(i){
- $('library').close();mode=filtering?'short':'all';start(i)
+ $('library').close();mode=filtering?'short':'all';start(i);fx.play('page','turn')
 }
 function gallery(){
  toggle('short',filtering);$('cards').replaceChildren();
@@ -1199,14 +1314,15 @@ function own(value){
   $('warning').textContent='Напиши одно слово из 2–8 русских букв без пробелов.';$('warning').hidden=false;return
  }
  let i=words.indexOf(s);mode='all';$('personal').close();$('ownText').value='';
- if(i>=0)start(i);else start(index,s)
+ if(i>=0)start(i);else start(index,s);
+ fx.play('page','turn')
 }
 $('try').onsubmit=e=>{e.preventDefault();own($('ownText').value)};
 for(let button of $('examples').children)button.onclick=()=>own(button.textContent);
 const codes=['Backquote','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote','KeyZ','KeyX','KeyC','KeyV','KeyB','KeyN','KeyM','Comma','Period'];
 const alphabet='ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ';
 window.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||drag)return;
+ if(!intro.hidden||!seaLayer.hidden||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||drag)return;
  if(e.repeat){if(e.key!=='Tab')e.preventDefault();return}
  if(e.key==='ArrowRight')move(1);
  else if(e.key==='ArrowLeft')move(-1);
@@ -1222,7 +1338,78 @@ window.addEventListener('keydown',e=>{
  }
  e.preventDefault()
 });
-settings();start(index);
+const intro=$('intro'),seaLayer=$('seaLayer');
+$('helloWhale').innerHTML=draw('КИТ')+"<svg viewBox=\"-230 -100 460 200\" class=\"gleams\" stroke-linecap=\"round\" fill=\"none\">\n <defs><linearGradient id=\"helloGold\" x2=\"0\" y2=\"1\"><stop stop-color=\"#fff5a8\"/><stop offset=\".44\" stop-color=\"#ffdc60\"/><stop offset=\"1\" stop-color=\"#ffad3f\"/></linearGradient><g id=\"welcomeStar\">\n      <path d=\"M0 -32Q3 -34 6 -28L13 -12L31 -9Q37 -7 33 -2L20 11L23 29Q23 35 17 32L0 23L-17 32Q-23 35 -23 29L-20 11L-33 -2Q-37 -7 -31 -9L-13 -12L-6 -28Q-3 -34 0 -32Z\" fill=\"url(#helloGold)\" stroke=\"#fffac9\" stroke-width=\"3\"/>\n      <path d=\"M-14 3Q-11 -3 -8 3M8 3Q11 -3 14 3M-5 8Q0 15 5 8\" stroke=\"#633947\" stroke-width=\"3.1\"/>\n      <path d=\"M-16 9h3M13 9h3\" stroke=\"#ff8475\" stroke-width=\"4\"/>\n     </g></defs>\n <use href=\"#welcomeStar\" transform=\"translate(-155 5) rotate(-17) scale(1.16)\"/>\n <use href=\"#welcomeStar\" transform=\"translate(154 9) rotate(17) scale(1.09)\"/>\n <g stroke=\"#c1ffff\" stroke-width=\"2.1\" fill=\"#85f8ff38\">\n  <circle cx=\"-103\" cy=\"-35\" r=\"13\"/><circle cx=\"-124\" cy=\"-52\" r=\"6\"/>\n  <circle cx=\"102\" cy=\"-12\" r=\"10\"/><circle cx=\"127\" cy=\"-46\" r=\"16\"/>\n </g>\n <path stroke=\"#fff\" stroke-width=\"3\" d=\"M-109 -38q1 -4 5 -5m226 -15q2 -5 7 -6M97 -15l2 -2\"/>\n <path stroke=\"#fff4ba\" stroke-width=\"3.5\" d=\"M-192 16v16m-7 -8h14M177 -52v16m-7 -8h14M-58 -71v12m-5 -6h10M56 -72v12m-5 -6h10\"/>\n</svg>";
+Array.from($('helloTiles').children).forEach((el,i)=>{
+ cssColor(el,i);
+ el.onclick=()=>{
+  fx.play('place','name',0,[1,1.26,1.498,2][i]);
+  effect(el,[{translate:'0 0'},{translate:'0 -13%'},{translate:'0 0'}],280)
+ }
+});
+$('helloWhale').onclick=()=>{
+ stopReaction();
+ const whale=$('helloWhale').firstElementChild;
+ if(!whale.animate)return;
+ const rise=quietUI?2:8;
+ replay(whale,[{transform:'none'},{transform:'translateY(-'+rise+'%) rotate(-4deg)'},{transform:'translateY(-2%) rotate(3deg)'},{transform:'none'}],1500);
+ storyTimer=setTimeout(stopReaction,1500);
+ fx.play('bubbles','picture',.03,1,.62);
+ playVoice('РОМА')
+};
+function dismissIntro(){
+ intro.hidden=true;
+ document.body.classList.remove('welcoming')
+}
+$('playNow').onclick=()=>{
+ leavePicture();fx.clear();dismissIntro();fx.play('play');arrive()
+};
+function openWater(push){
+ if(!seaLayer.hidden)return;
+ if($('settings').open)$('settings').close();
+ dismissIntro();leavePicture();cancelDrag();clearClue();update();fx.clear();
+ const frame=document.createElement('iframe');
+ frame.title='Ромино море';frame.allow='fullscreen';
+ frame.src='Roma-Sea.html#inside='+fxLevel;
+ $('app').inert=true;seaLayer.hidden=false;
+ if(push){
+  try{history.pushState({sea:true},'','#sea')}catch{}
+ }
+ seaLayer.append(frame);
+ frame.focus()
+}
+function closeWater(fromButton){
+ if(seaLayer.hidden)return;
+ seaLayer.replaceChildren();seaLayer.hidden=true;$('app').inert=false;
+ if(fromButton&&location.hash==='#sea'){
+  if(history.state?.sea)history.back();
+  else history.replaceState(null,'',location.href.split('#')[0])
+ }
+}
+for(const a of document.querySelectorAll('a[href="Roma-Sea.html"]')){
+ a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||e.button!==0)return;
+  e.preventDefault();openWater(true)
+ })
+}
+window.addEventListener('message',e=>{
+ if(e.source!==seaLayer.firstElementChild?.contentWindow||e.data!=='roma:return')return;
+ closeWater(true)
+});
+window.addEventListener('popstate',()=>{
+ if(location.hash==='#sea')openWater(false);
+ else closeWater(false)
+});
+window.addEventListener('keydown',e=>{
+ if(!seaLayer.hidden&&e.key==='Escape'){e.preventDefault();closeWater(true)}
+ else if(!intro.hidden&&(e.key==='Enter'||e.key===' ')&&!e.repeat&&!e.target.closest('button,a')){
+  e.preventDefault();$('playNow').click()
+ }
+});
+settings();applyMix();start(index);
+if(location.hash==='#words'){
+ dismissIntro();history.replaceState(null,'',location.href.split('#')[0])
+}else if(location.hash==='#sea')openWater(false);
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
