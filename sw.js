@@ -1,10 +1,11 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'d6c58f89b1d7cf';
+const current=prefix+'c587bd36e0c196';
 const root=new URL(self.registration.scope);
 const files=["index.html", "Roma-Sea.html", "manifest.webmanifest", "whale-192.png", "whale-512.png"];
 const local=new Map(files.map(name=>[new URL(name,root).pathname,name]));
 local.set(root.pathname,'index.html');
+local.set(new URL('play.html',root).pathname,'index.html');
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(current);
