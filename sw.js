@@ -1,6 +1,6 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'69c3b65a82c478';
+const current=prefix+'d6c58f89b1d7cf';
 const root=new URL(self.registration.scope);
 const files=["index.html", "Roma-Sea.html", "manifest.webmanifest", "whale-192.png", "whale-512.png"];
 const local=new Map(files.map(name=>[new URL(name,root).pathname,name]));
