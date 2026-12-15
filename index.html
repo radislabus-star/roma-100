@@ -248,6 +248,9 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 #mix output{text-align:right;font-size:.86em;color:#d5ffff;font-variant-numeric:tabular-nums}
 #mix button{background:transparent;min-height:42px;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 4px;font-size:.96em;text-align:left}
 
+#mix #testSounds{color:var(--mint);padding:7px;min-height:44px}
+#testSounds svg{color:var(--sun);fill:currentColor;stroke:none}
+#testSounds:disabled{color:var(--air);opacity:.82}
 #settings #info{line-height:1.38}
 @media(min-width:851px) and (max-height:700px){#settings{padding:16px 21px}#settings[open]{gap:9px}}
 @media(max-height:540px){
@@ -372,6 +375,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  <div id="mix" role="group" aria-label="Громкость">
   <label for="voiceLevel">Голос<input id="voiceLevel" type="range" min="0" max="100" step="5"><output for="voiceLevel" id="voiceValue"></output></label>
   <label for="fxLevel">Звуки<input id="fxLevel" type="range" min="0" max="100" step="5"><output for="fxLevel" id="fxValue"></output></label>
+   <button id="testSounds" type="button"><i data-icon="star"></i><span>Проверить звуки</span></button>
   <button class="option" id="crowd"><span>Аплодисменты и «Ура!»</span><span class="switch"></span></button>
  </div>
  <button class="option" id="pairing"><span><i data-icon="team"></i>Вдвоём с папой</span><span class="switch"></span></button>
@@ -433,6 +437,8 @@ let voiceLevel=volumeOf(saved.voiceLevel,90),fxLevel=volumeOf(saved.fxLevel,75),
 function applyMix(){
  $('voiceLevel').value=voiceLevel;$('voiceValue').textContent=voiceLevel+'%';
  $('fxLevel').value=fxLevel;$('fxValue').textContent=fxLevel+'%';
+ $('testSounds').disabled=!fxLevel;
+ $('testSounds').querySelector('span').textContent=fxLevel?'Проверить звуки':'Звуки выключены';
  toggle('crowd',crowd);
  fx.volume(fxLevel);
  voicePlayer.volume=voiceLevel/100;
@@ -441,6 +447,11 @@ function applyMix(){
 }
 $('voiceLevel').oninput=e=>{voiceLevel=e.target.valueAsNumber;applyMix();save()};
 $('fxLevel').oninput=e=>{fxLevel=e.target.valueAsNumber;applyMix();save()};
+$('testSounds').onclick=()=>{
+ fx.play('stars','test');
+ const star=$('testSounds').querySelector('svg');
+ effect(star,[{scale:1},{scale:1.45,rotate:'18deg'},{scale:1,rotate:'0deg'}],570)
+};
 $('crowd').onclick=()=>{crowd=!crowd;applyMix();save()};
 let hintTimer,ignoreDragClick=false;
 function save(){
@@ -978,9 +989,20 @@ function resetMotion(list){
 // One player for the entire game. Cancelling a scene also cancels pending audio.
 const voicePlayer=new Audio();
 voicePlayer.disableRemotePlayback=true;
+function spoken(word){
+ return typeof VOICES==='undefined'?null:(VOICES[word]||VOICES['♥'])
+}
+function pictureAudio(word,sound,delay=0,strength=1){
+ const speech=spoken(word);
+ if(fx.scene?.(voicePlayer,speech,voiceLevel,sound,delay,strength))return;
+ fx.play(sound,'picture',delay,1,strength);
+ playVoice(word)
+}
 function playVoice(word=w){
  if(!voiceLevel||typeof VOICES==='undefined')return;
- voicePlayer.src='data:audio/mpeg;base64,'+(VOICES[word]||VOICES['♥']);
+ voicePlayer.volume=voiceLevel/100;
+ voicePlayer.muted=false;
+ voicePlayer.src='data:audio/mpeg;base64,'+spoken(word);
  voicePlayer.play().catch(()=>{}); // A blocked audio device must not interrupt the game.
 }
 function stopReaction(){
@@ -1027,8 +1049,7 @@ function react(){
  $('hero').classList.add('performing');
  if(animal)story(svg);else animateItem(svg);
  storyTimer=setTimeout(stopReaction,animal?FILM_MS:ITEM_MS);
- fx.play(animal?w:'stars','picture',animal?0:.19,1,1);
- playVoice()
+ pictureAudio(w,animal?w:'stars',animal?0:.19)
 }
 function animateItem(svg){
  const wheel=['МЯЧ','ЮЛА','РУЛЬ','ПИЦЦА','ЧАСЫ'].includes(w);
@@ -1048,8 +1069,10 @@ function endParty(){
 }
 function celebration(){
  endParty();stopReaction();
- fx.play('fanfare','fanfare',.25);
- if(crowd)fx.play('crowd','crowd',.25);
+ if(!fx.landing){
+  fx.play('fanfare','fanfare',.25);
+  if(crowd)fx.play('crowd','crowd',.25)
+ }
  if(quietUI||!document.body.animate)return;
  const stage=$('party'),r=stage.getBoundingClientRect();
  const colors=['#ffe688','#a1fff1','#ff97a8','#fff8d8','#ffac54','#b5a2ff'];
@@ -1135,6 +1158,7 @@ function shuffle(){
 function start(i,name=''){
  cancelDrag();clearClue();leavePicture();endParty();clearFeedback();
  index=i;custom=name;w=custom||words[i];picked=[];order=shuffle();
+ fx.prepare?.(w,spoken(w));
  let short=mode==='short',seq=playList();
  $('section').textContent=custom?'Своё слово':short?'Короткие слова':GROUPS[Math.floor(i/10)];
  $('where').textContent=custom?'Выбрать другое':short?(seq.indexOf(i)+1)+' из '+seq.length:(i%10+1)+' из 10';
@@ -1200,8 +1224,10 @@ function choose(k,origin=null){
  clearClue();picked.push(k);
  fx.stop('hint');fx.stop('aim');
  const pitch=[1,1.122,1.26,1.335,1.498,1.682,1.888,2][picked.length-1];
- fx.play('place','place',quietUI ? .01 : .178,pitch);
- fx.play('stars','stars',quietUI ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86);
+ if(!fx.landing){
+  fx.play('place','place',quietUI ? .01 : .178,pitch);
+  fx.play('stars','stars',quietUI ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86)
+ }
  if(done()&&!custom){seen.add(w);save()}
  update();
  if(!quietUI&&slot.animate){
@@ -1213,7 +1239,8 @@ function choose(k,origin=null){
     {transform:'translateY(-4px) scale(1.06)',offset:.78},
     {transform:'none'}],305,0,()=>{slot.style.pointerEvents=''})
  }
- if(done())celebration()
+ if(done())celebration();
+ fx.landing?.(pitch,quietUI,done(),crowd)
 }
 function beginDrag(e,k){
  if(!e.isPrimary||e.button!==0||drag||done())return;
@@ -1354,8 +1381,7 @@ $('helloWhale').onclick=()=>{
  const rise=quietUI?2:8;
  replay(whale,[{transform:'none'},{transform:'translateY(-'+rise+'%) rotate(-4deg)'},{transform:'translateY(-2%) rotate(3deg)'},{transform:'none'}],1500);
  storyTimer=setTimeout(stopReaction,1500);
- fx.play('bubbles','picture',.03,1,.62);
- playVoice('РОМА')
+ pictureAudio('РОМА','bubbles',.03,.62)
 };
 function dismissIntro(){
  intro.hidden=true;
@@ -1407,6 +1433,7 @@ window.addEventListener('keydown',e=>{
  }
 });
 settings();applyMix();start(index);
+fx.prepare?.('bubbles',spoken('РОМА'));
 if(location.hash==='#words'){
  dismissIntro();history.replaceState(null,'',location.href.split('#')[0])
 }else if(location.hash==='#sea')openWater(false);
