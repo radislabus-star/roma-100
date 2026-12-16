@@ -499,7 +499,7 @@ const quietUI=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let team=!!saved.team,night=!!saved.night,outline=saved.outline!==false;
 let custom='',w='',order=[],picked=[],drag=null,mode='all',clue=false;
 const volumeOf=(value,fallback)=>Number.isFinite(value)?Math.min(100,Math.max(0,value)):fallback;
-let voiceLevel=volumeOf(saved.voiceLevel,90),fxLevel=volumeOf(saved.fxLevel,75),crowd=saved.crowd!==false;
+let voiceLevel=volumeOf(saved.voiceLevel,100),fxLevel=volumeOf(saved.fxLevel,75),crowd=saved.crowd!==false;
 // Rotate the three recordings for each cue independently. A completed
 // word changes the kind of praise as well, even after reopening the game.
 const mom=(()=>{
@@ -529,12 +529,14 @@ const mom=(()=>{
   }else cursor=(cursor+1)%wins.length;
   return take(group)
  }
- function speak(clip,chime){
+ function speak(clip,chime,won=false){
   if(fx.reply){fx.reply(voicePlayer,clip,voiceLevel,chime);return}
-  if(chime)fx.play(chime,'replySound',0,1,.7);
+  if(chime)fx.play(chime,'replySound',0,1,.7,retryLead);
   voicePlayer.volume=voiceLevel/100;
   voicePlayer.muted=false;
-  voicePlayer.src='data:audio/mpeg;base64,'+clip;
+  const lead=fxLevel?(won?rewardLead:chime?retryLead:0):0;
+  voicePlayer.playbackRate=1;
+  voicePlayer.src=recordingURL(clip,lead);
   voicePlayer.play().catch(()=>{})
  }
  function retry(chime,explicit=false){
@@ -574,7 +576,7 @@ const mom=(()=>{
   })
  };
  $('settings').addEventListener('close',()=>{if(!voicePlayer.paused)stopReaction()});
- return {reward,speak,retry,updateMix}
+ return {active,reward,speak,retry,updateMix}
 })();
 function applyMix(){
  mom.updateMix();
@@ -1213,9 +1215,9 @@ function endParty(){
 function celebration(clip){
  endParty();stopReaction();
  if(!fx.landing){
-  fx.play('fanfare','fanfare',.25,1,clip ? .57 : 1);
-  if(crowd)fx.play('crowd','crowd',.25,1,clip ? .41 : 1);
-  if(clip)mom.speak(clip)
+  fx.play('fanfare','fanfare',.25,1,clip ? .57 : 1,clip?rewardLead:0);
+  if(crowd)fx.play('crowd','crowd',.25,1,clip ? .41 : 1,clip?rewardLead:0);
+  if(clip)mom.speak(clip,null,true)
  }
  if(quietUI||!document.body.animate)return;
  const stage=$('party'),r=stage.getBoundingClientRect();
@@ -1369,8 +1371,9 @@ function choose(k,origin=null){
  fx.stop('hint');fx.stop('aim');
  const pitch=[1,1.122,1.26,1.335,1.498,1.682,1.888,2][picked.length-1];
  if(!fx.landing){
-  fx.play('place','place',quietUI ? .01 : .178,pitch);
-  fx.play('stars','stars',quietUI ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86)
+  const cutoff=done()&&mom.active()?rewardLead:0;
+  fx.play('place','place',quietUI ? .01 : .178,pitch,1,cutoff);
+  fx.play('stars','stars',quietUI ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86,cutoff)
  }
  if(done()&&!custom){seen.add(w);save()}
  update();

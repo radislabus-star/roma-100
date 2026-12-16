@@ -72,6 +72,39 @@ const SOUNDS={
 // On iPhone and iPad use the same media playback path as narration. Decode
 // samples ahead of time, but never start playback until a gesture. A single
 // clip carries the simultaneous parts of a scene or the end of a word.
+// A recording is never sent through the effects decoder. Its PCM stays at
+// 48 kHz, with no change of speed, EQ, or dynamics. Effects end first.
+const rewardLead=.68, retryLead=.19;
+function recordingURL(clip,leadSeconds=0,volume=100,effects=null){
+ const prefix='data:audio/wav;base64,';
+ if(!leadSeconds&&volume===100)return prefix+clip;
+ const raw=atob(clip),samples=Math.round(48000*leadSeconds);
+ const bytes=new Uint8Array(raw.length+samples*2);
+ for(let i=0;i<44;i++)bytes[i]=raw.charCodeAt(i);
+ const view=new DataView(bytes.buffer);
+ view.setUint32(4,bytes.length-8,true);
+ view.setUint32(40,bytes.length-44,true);
+ // The existing iOS effects are 24 kHz. Only the short cue uses that clock.
+ if(effects){
+  for(let i=0;i<samples;i++){
+   const j=i>>1,a=effects[j]||0;
+   const tone=i%2?(a+(effects[j+1]||0))*.5:a;
+   const gain=Math.min(1,(samples-i)/Math.max(1,samples*.30));
+   view.setInt16(44+2*i,Math.round(32767*Math.max(-1,Math.min(1,tone*gain))),true)
+  }
+ }
+ const offset=samples*2;
+ for(let i=44;i<raw.length;i++)bytes[i+offset]=raw.charCodeAt(i);
+ // Media volume is read-only on some devices. Apply the requested slider
+ // level once, after copying. At full volume the bytes are unmodified.
+ if(volume!==100){
+  for(let i=44+offset;i<bytes.length;i+=2)
+   view.setInt16(i,Math.round(view.getInt16(i,true)*volume/100),true)
+ }
+ let binary='';
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return prefix+btoa(binary)
+}
 function mediaEffects(){
  const rate=24000, samples=new Map(), pending=new Set(), core=new Set();
  const player=new Audio(), active=new Map();
@@ -99,17 +132,13 @@ function mediaEffects(){
  for(const [name,data] of Object.entries(SOUNDS)){
   if(/^[a-z]/.test(name)){core.add(data);warm(data)}
  }
- // Keep the short encouragements ready for the first tap on an iPhone.
- if(typeof MAMA_TAKES!=='undefined'){
-  for(const clip of MAMA_TAKES){core.add(clip);warm(clip)}
- }
  function prepare(word,speech){warm(SOUNDS[word]);warm(speech)}
  // Bake timings, pitches and volume into the waveform. The iPhone's media
  // volume property can be read-only. No timer is needed after a tap.
- function wave(parts){
+ function wave(parts,recording){
   const tracks=parts.filter(p=>p[3]>0).map(([data,at,pitch,strength])=>
    ({a:samples.get(data),off:Math.round(at*rate),pitch,strength}));
-  if(!tracks.length||tracks.some(t=>!t.a))return null;
+  if(!tracks.length||tracks.some(t=>!t.a))return recording?recordingURL(recording.clip,0,recording.volume):null;
   const length=Math.max(...tracks.map(t=>t.off+Math.ceil(t.a.length/t.pitch)));
   const sum=new Float32Array(length);
   for(const {a,off,pitch,strength} of tracks){
@@ -118,6 +147,7 @@ function mediaEffects(){
     sum[i]+=strength*(a[p]+(a[p+1]-a[p])*(j-p))
    }
   }
+  if(recording)return recordingURL(recording.clip,recording.lead,recording.volume,sum);
   const bytes=new Uint8Array(44+length*2),view=new DataView(bytes.buffer);
   const tag=(i,s)=>{for(let k=0;k<s.length;k++)bytes[i+k]=s.charCodeAt(k)};
   tag(0,'RIFF');view.setUint32(4,bytes.length-8,true);tag(8,'WAVEfmt ');
@@ -142,16 +172,17 @@ function mediaEffects(){
   level=Math.min(1,Math.max(0,n/100));
   if(!level)clear()
  }
- function send(el,channel,parts,fallback,gain){
+ function send(el,channel,parts,fallback,gain,recording=null){
   if(document.hidden)return;
   // iOS may dispatch pointerdown before it grants permission to play. If
   // needed, retry the same, still-current sound once on this tap's release.
   const item={channel,at:performance.now()};
   active.set(el,item);
-  const mp3='data:audio/mpeg;base64,'+fallback;
-  const wav=wave(parts);
+  const direct=recording?'data:audio/wav;base64,'+fallback:'data:audio/mpeg;base64,'+fallback;
+  const wav=wave(parts,recording);
   el.disableRemotePlayback=true;
-  el.src=wav||mp3;
+  el.playbackRate=1;
+  el.src=wav||direct;
   el.volume=wav?1:Math.min(1,gain);
   el.muted=false;
   el.onended=()=>{if(active.get(el)===item)active.delete(el)};
@@ -159,7 +190,7 @@ function mediaEffects(){
    el.play().catch(err=>{
     if(active.get(el)!==item||document.hidden)return;
     if(err.name==='NotAllowedError'&&!item.retried){item.retry=start;return}
-    if(err.name==='NotSupportedError'&&el.src!==mp3){el.src=mp3;el.volume=Math.min(1,gain);start()}
+    if(err.name==='NotSupportedError'&&el.src!==direct){el.src=direct;el.volume=Math.min(1,gain);start()}
    })
   }
   start()
@@ -178,9 +209,9 @@ function mediaEffects(){
   send(player,channel,[[data,delay,pitch,level*strength]],data,level*strength)
  }
  function reply(el,clip,voice,chime){
-  const tracks=[[clip,0,1,voice/100]];
+  const tracks=[];
   if(chime&&level)tracks.push([SOUNDS[chime],0,1,level*.7]);
-  send(el,'picture',tracks,clip,voice/100)
+  send(el,'picture',tracks,clip,voice/100,{clip,volume:voice,lead:retryLead})
  }
  function landing(pitch,fast,won,cheers,el,clip,voice){
   const speech=won&&clip&&voice;
@@ -192,8 +223,7 @@ function mediaEffects(){
    if(cheers)tracks.push([SOUNDS.crowd,.25,1,level*(speech ? .41 : 1)])
   }
   if(speech){
-   tracks.push([clip,0,1,voice/100]);
-   send(el,'picture',tracks,clip,voice/100)
+   send(el,'picture',tracks,clip,voice/100,{clip,volume:voice,lead:rewardLead})
   }else{
    send(player,won?'fanfare':'place',tracks,won?(cheers?SOUNDS.crowd:SOUNDS.fanfare):SOUNDS.place,level)
   }
@@ -260,17 +290,22 @@ const fx=appleTouch?mediaEffects():(()=>{
    if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().catch(()=>{})
   }catch{return}
  }
- function play(name,channel=name,delay=0,pitch=1,strength=1){
+ function play(name,channel=name,delay=0,pitch=1,strength=1,cutoff=0){
   stop(channel);
   if(!level||document.hidden||typeof SOUNDS==='undefined'||!SOUNDS[name])return;
   wake();if(!ac||!bus)return;
   const task={};active.set(channel,task);
-  const start=ac.currentTime+delay;
+  const start=ac.currentTime+delay,end=cutoff?ac.currentTime+cutoff:0;
   decode(name).then(buffer=>{
    if(active.get(channel)!==task)return;
    if(!buffer||document.hidden||!level){active.delete(channel);return}
+   if(end&&end<=ac.currentTime){active.delete(channel);return}
    const node=task.node=ac.createBufferSource(), gain=task.gain=ac.createGain();
    node.buffer=buffer;node.playbackRate.value=pitch;gain.gain.value=strength;
+   if(end){
+    gain.gain.setValueAtTime(strength,Math.max(ac.currentTime,end-cutoff*.30));
+    gain.gain.linearRampToValueAtTime(0,end)
+   }
    node.connect(gain);gain.connect(bus);
    node.onended=()=>{
     node.disconnect();gain.disconnect();
