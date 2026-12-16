@@ -3,6 +3,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#104a69">
+<link rel="preload" href="./mama.js" as="script">
+<link rel="preload" href="./sounds.js" as="script">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./whale-192.png">
 <link rel="apple-touch-icon" href="./whale-192.png">
@@ -541,10 +543,8 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  <form id="try"><input id="ownText" aria-label="Введите своё слово" placeholder="РОМА" maxlength="24" autocomplete="off" spellcheck="false"><button class="cta" type="submit">Играть</button></form>
  <p id="warning" role="status" hidden></p>
 </dialog>
-<script src="./voice-ru.js"></script>
 <script src="./mama.js"></script>
 <script src="./sounds.js"></script>
-<script src="./tasks-ru.js"></script>
 <script>
 'use strict';
 const GROUPS=["В море", "На ферме", "В лесу", "В зоопарке", "С крыльями", "Урожай", "За столом", "Природа", "Дома", "В пути"];
@@ -607,7 +607,8 @@ const momPlayer=new Audio();
 momPlayer.disableRemotePlayback=true;
 const mom=(()=>{
  const key='roma.replies.1',wins=[4,0,1,3];
- const available=typeof MAMA_TAKES!=='undefined'&&MAMA_TAKES.length===15;
+ const native=!!momPlayer.canPlayType('audio/ogg; codecs="opus"');
+ const available=()=>typeof MAMA_TAKES!=='undefined'&&MAMA_TAKES.length===15&&(native||typeof MAMA_PCM!=='undefined');
  // Take 5 ends mid-sentence. Keep the whole message in the preview only.
  const groups=[[0,1,2],[3,4],[6,7,8],[9,10,11],[14,12,13]];
  const preview=[14,0,1,2,3,4,6,7,8,9,10,11,12,13,5];
@@ -619,7 +620,7 @@ const mom=(()=>{
  const cycle=groups.map((group,i)=>valid(savedReplies.cycle?.[i],group.length));
  let cursor=valid(savedReplies.cursor,wins.length),enabled=savedReplies.enabled!==false;
  let retryAfter=0,sample=0,generation=0,pending=null;
- const active=()=>available&&enabled&&voiceLevel>0&&!document.hidden;
+ const active=()=>available()&&enabled&&voiceLevel>0&&!document.hidden;
  function persist(){
   try{localStorage.setItem(key,JSON.stringify({enabled,cursor,cycle}))}catch{}
  }
@@ -647,6 +648,7 @@ const mom=(()=>{
   pending=null;
   function play(usePCM,retry=true){
    if(tick!==generation||!active())return;
+   if(usePCM&&typeof MAMA_PCM==='undefined')return;
    const source=usePCM?'data:audio/wav;base64,'+MAMA_PCM[n]:'data:audio/ogg;base64,'+MAMA_TAKES[n];
    if(momPlayer.src!==source||retry)momPlayer.src=source;
    momPlayer.defaultPlaybackRate=1;
@@ -662,7 +664,7 @@ const mom=(()=>{
     }
    })
   }
-  play(!momPlayer.canPlayType('audio/ogg; codecs="opus"'))
+  play(!native)
  }
  function release(){const fn=pending;pending=null;fn?.()}
  for(const e of ['touchend','pointerup','click'])window.addEventListener(e,release,{capture:true,passive:true});
@@ -675,11 +677,11 @@ const mom=(()=>{
   stopReaction();fx.play(chime,'replySound',0,1,.7,.62);speak(take(2));return true
  }
  function updateMix(){
-  $('momOptions').hidden=!available;
+  $('momOptions').hidden=!available();
   toggle('momToggle',enabled);
   $('momListen').disabled=!enabled||!voiceLevel;
-  $('hearMama').hidden=!enabled||!available;
-  $('helloWhale').classList.toggle('hasHeart',available&&enabled)
+  $('hearMama').hidden=!enabled||!available();
+  $('helloWhale').classList.toggle('hasHeart',available()&&enabled)
  }
  $('momToggle').onclick=()=>{
   stopReaction();enabled=!enabled;persist();updateMix()
@@ -691,7 +693,7 @@ const mom=(()=>{
   $('momNumber').textContent=(sample||MAMA_TAKES.length)+' / '+MAMA_TAKES.length
  };
  $('hearMama').onclick=()=>{
-  if(!enabled||!available||document.hidden)return;
+  if(!enabled||!available()||document.hidden)return;
   stopReaction();fx.clear();
   love();
   const heart=$('hearMama').querySelector('.love');
@@ -1934,10 +1936,25 @@ if(location.hash==='#words'){
 }else if(location.hash==='#sea')openWater(false);
 </script>
 <script>
+// Only the original recordings and sound effects are needed for the first word.
+// A browser may still have the combined file from the previous visit.
+if(typeof MAMA_PCM==='undefined'){
+ const pcm=document.createElement('script');
+ pcm.src='./mama-pcm.js';
+ pcm.fetchPriority=momPlayer.canPlayType('audio/ogg; codecs="opus"')?'low':'high';
+ pcm.onload=()=>mom.updateMix();
+ document.head.append(pcm)
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(() => {});
+  function prepareOffline(){
+    navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(() => {});
+  }
+  if(navigator.serviceWorker.controller)prepareOffline();
+  else window.addEventListener('load',prepareOffline,{once:true});
 }
 </script>
-<script defer id="cartoonAudio" src="./director-audio.js"></script>
+<script async src="./tasks-ru.js" onload="showTask()"></script>
+<script async fetchpriority="low" src="./voice-ru.js"></script>
+<script defer fetchpriority="low" id="cartoonAudio" src="./director-audio.js"></script>
 <script src="./director.js"></script>
 </body></html>
