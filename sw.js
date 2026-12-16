@@ -1,10 +1,10 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'875e9e79bd1711';
+const current=prefix+'1e5685925555f3';
 const root=new URL(self.registration.scope);
 // SHA-256 of each offline file. Reuse an existing response only when its bytes match.
 const digests={
-  "index.html": "6a8e9a9181961717b5624340f5ba5fe3144a9e5eed43c97afc3f64894d4a8267",
+  "index.html": "d700e4c1d36924c9eb0211dc7bcd9ad79925572983a4c6b67de493931f3248b8",
   "mama.js": "e473debf1366316d16eed69db93b05a2b364cb9e6343e68793963448d6d3b102",
   "mama-pcm.js": "24336bda0012e66f03b027521b24fa1dcafe3af70e31f3ff2b20a3a739f3c13b",
   "tasks-ru.js": "553ff5d06b40f7d31c0c022364fb21aa84fbc133ee68a1d96680d2bb948fe6e7",
@@ -17,7 +17,8 @@ const digests={
   "Roma-Sea.html": "7f8541ae5460c737520aa274e1a9bf9e1cf9b1a1d12a3ac8b1e52f3030e27b18",
   "manifest.webmanifest": "fe7e21b78fffbcd1c9991660f889c9f2f89cf4003f4e523163ff9ba82a3cc7d7",
   "whale-192.png": "e2156f7e4e99919e17eb7409718f133ad760cf3c2e0072d6193eef00f35e4c2c",
-  "whale-512.png": "3274edb638e00e83a68732d0154253d7593d143425a7b49547c1473c35e67dfc"
+  "whale-512.png": "3274edb638e00e83a68732d0154253d7593d143425a7b49547c1473c35e67dfc",
+  "questions-ru.js": "196707ccd5cdc55899d9e2c84ee4098a47c0986dd7c04ad67ab8b15933bc3c12"
 };
 const files=Object.keys(digests);
 async function matches(response,name){

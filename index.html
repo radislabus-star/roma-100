@@ -326,11 +326,66 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 #reward.varied{gap:clamp(7px,1vw,14px)}
 #reward.varied button{padding-inline:clamp(10px,2vw,24px)}
 #reward #another button{background:#145672;color:#adffec;border-color:#66ecc9;white-space:nowrap;box-shadow:0 3px 0 #05223e}
-#quiz{position:absolute;inset:0 max(13%,calc(50% - 35vh));align-items:center;display:flex;gap:clamp(6px,1.3vw,16px);justify-content:center}
-#quiz button{height:min(98%,23vw);width:31%;max-width:26vh;min-width:0;padding:0;background:linear-gradient(152deg,#39aec18c,#0d3d5baa);box-shadow:inset 0 3px 1px #ffffff18,0 6px 0 #09294277;border:2px solid #afe6f378;border-radius:clamp(16px,3vw,28px)}
-#quiz svg{width:100%;height:97%;filter:drop-shadow(0 6px 2px #001c3d31);pointer-events:none}
-#quiz button.lit{background:#136257;outline:4px solid var(--sun)}
-#board.puzzle #message{font-size:clamp(22px,4.1vh,38px);font-weight:850;color:#fff4af}
+/* Picture questions use the same space as the animated illustration. */
+#app.picking{--qgap:clamp(8px,1.35vmin,16px)}
+#app.picking #playground{max-height:54vh}
+#app.picking #prev{left:3%;right:auto}
+#app.picking #next{right:3%;left:auto}
+#app.picking .nudge{top:50%;translate:0 -50%}
+#app.picking #sample,#app.picking #undo{display:none}
+#app.picking footer{justify-content:center}
+#app.picking #cueRow{width:min(97%,820px);gap:clamp(7px,1.7vw,15px)}
+#app.picking #message{font-size:clamp(18px,3.8vmin,33px);font-weight:800;line-height:1.2;color:#fff4b0;text-wrap:balance;min-height:0}
+#app.picking #repeatTask{flex:none;position:static}
+#pickCue{display:flex;align-items:center;justify-content:center;max-width:100%;gap:clamp(8px,2.4vw,25px)}
+#pickCue span{color:#fff3bf;font-weight:900;letter-spacing:.045em;font-size:min(7vh,calc(92vw / var(--length)),63px);line-height:1.13;text-shadow:0 3px 0 #12516f,0 6px 12px #09335370}
+#pickCue.duo span{font-size:min(4.3vh,calc(41vw / var(--length)),35px);background:#09324e9e;border:2px solid #6fced6;border-radius:20px;padding:.26em .52em;color:#ffefb0;display:flex;gap:.32em;align-items:center}
+#pickCue.duo span:before{display:block;content:'';border:2px solid #92dae1;width:.75em;height:.75em;border-radius:50%}
+#pickCue.duo span.found{color:#bdffe2;border-color:#94f9bc;background:#11675e}
+#pickCue.duo span.found:before{background:#a5ffd1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 13 5 5 9-12' fill='none' stroke='%230c5449' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain;border-color:#b3ffdb}
+#app.picking #quiz{position:absolute;inset:0 12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:var(--qgap);height:min(100%,26vw,33vh);max-width:95vh;margin:auto;align-items:stretch}
+#app.picking #quiz button{width:100%;height:100%;min-height:0;max-width:none;min-width:0;position:relative;padding:0;isolation:isolate;border:2px solid #a7e4f595;border-radius:clamp(17px,3vmin,31px);background:linear-gradient(155deg,#56cbd873,#103e61c9);box-shadow:inset 0 4px 1px #e2ffff17,0 7px 0 #09294277}
+#app.picking #quiz svg{width:96%;height:96%;pointer-events:none;filter:drop-shadow(0 5px 2px #001c3d31)}
+#app.picking #quiz[data-kind=duo]{height:min(100%,49vw);max-width:81vh;grid-template-rows:repeat(2,minmax(0,1fr))}
+#app.picking #quiz[data-kind=listen]{height:min(100%,20vw,27vh);max-width:106vh;grid-template-columns:repeat(4,minmax(0,1fr))}
+#app.picking #quiz button.lit{background:linear-gradient(#177574,#0e4b54);outline:4px solid var(--sun);z-index:1}
+#app.picking #quiz button.found{background:linear-gradient(#26b49aaa,#0d6659c9);border-color:#adffcc}
+#quiz button.found:after{content:'✓';position:absolute;right:5%;top:6%;border-radius:50%;background:#a4ffd3;color:#07483e;font-size:clamp(14px,2.9vmin,24px);width:1.45em;height:1.45em;line-height:1.45;font-weight:900;box-shadow:0 2px 6px #08354355}
+#app.picking #quiz[data-kind=reverse]{inset:auto 10% 1%;height:min(21%,10vh);max-width:1120px}
+#app.picking #quiz[data-kind=reverse] button{font-size:min(4.7vh,calc(26vw / var(--longest)),calc(395px / var(--longest)));font-weight:900;letter-spacing:.015em;background:linear-gradient(#fff5d5,#ffdf94);border-color:#fff8cc;color:#0c3851;box-shadow:0 5px 0 #c68235,0 9px 10px #09294255;border-radius:clamp(12px,2.6vmin,23px)}
+#app.picking #quiz[data-kind=reverse] button.lit{background:#b3ffe2;outline-color:var(--mint);box-shadow:0 6px 0 #268c87}
+#app.picking.showPicture #pool{inset:0 10% 26%}
+#app.picking.showPicture #hero{width:min(68vw,61vh)}
+#app.picking.showPicture .nudge{top:36%}
+@media (max-aspect-ratio: 4/5), (max-width:680px) and (min-height:481px){
+ #app.picking #playground{max-height:48vh}
+ #app.picking #quiz{inset:0 1% 59px;height:min(calc(100% - 60px),35vw)}
+ #app.picking .nudge{top:calc(100% - 27px);--size:44px}
+ #app.picking #prev{left:1%}
+ #app.picking #next{right:1%}
+ #app.picking #quiz[data-kind=duo]{height:min(calc(100% - 60px),66vw);max-width:83vh}
+ #app.picking #quiz[data-kind=listen]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:min(calc(100% - 60px),78vw);max-width:73vw}
+ #app.picking #quiz[data-kind=reverse]{inset:auto 16% 2%;height:49%;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));max-width:380px}
+ #app.picking #quiz[data-kind=reverse] button{font-size:min(3.55vh,calc(62vw / var(--longest)),28px)}
+ #app.picking.showPicture #pool{inset:0 15% 54%}
+ #app.picking.showPicture #hero{width:56vw}
+ #app.picking.showPicture .nudge{top:22%}
+ #app.picking #message{font-size:clamp(18px,5.25vw,28px)}
+ #pickCue.duo span{font-size:min(3.55vh,calc(42vw / (var(--length) + 1)),27px);border-radius:14px}
+}
+@media(max-height:480px) and (min-aspect-ratio: 4/5){
+ #app.picking #playground{max-height:55vh}
+ #app.picking #prev{left:1%}
+ #app.picking #next{right:1%}
+ #app.picking #quiz{inset:0 11%}
+ #app.picking #quiz button{border-radius:13px;box-shadow:inset 0 2px #ffffff18,0 3px 0 #09294277}
+ #app.picking #message{font-size:clamp(14px,4.7vh,21px)}
+ #app.picking #repeatTask{width:31px;height:31px}
+ #app.picking #quiz[data-kind=reverse]{height:24%}
+ #app.picking #quiz[data-kind=reverse] button{font-size:min(5.3vh,calc(26vw / var(--longest)))}
+ #app.picking #quiz[data-kind=duo]{max-width:78vh}
+ #pickCue.duo span{font-size:min(5.1vh,calc(42vw / (var(--length) + 1)))}
+}
 #listenShell{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(51vw,35vh,250px);aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:radial-gradient(ellipse at 42% 26%,#3bb9c6,#0b5479 70%);border:3px solid #91e8ef;box-shadow:inset 0 6px 2px #c7ffff42,0 9px 0 #073355,0 0 0 12px #80fbff18;color:#fff4cb}
 #listenShell svg{width:62%;height:62%;fill:currentColor}
 #showABC{font-weight:850;letter-spacing:.08em;color:#94ffe4}
@@ -340,9 +395,6 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 .card mark{background:transparent;color:var(--sun);border-bottom:2px solid}
 #library #filters select{min-width:0}
 @media(max-width:680px){
- #quiz{inset:0 4% 12%}
- #app.picking #prev,#app.picking #next{top:78%}
- #quiz button{height:min(58%,32vw);width:32%;max-width:29vh}
  #reward.varied{gap:7px}
  #reward.varied button{padding-inline:10px;font-size:clamp(13px,3.7vw,17px)}
  #reward.varied svg{display:none}
@@ -373,9 +425,6 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  #abc{grid-template-columns:repeat(11,1fr);max-height:24vh;gap:6px}
  #abc button{height:34px;min-height:32px;font-size:19px}
  #library[open]{padding:10px;gap:7px}
- #quiz{inset:0 17% 8%}
- #app.picking #prev,#app.picking #next{top:50%}
- #quiz button{height:min(90%,21vw)}
  #reward.varied button{font-size:14px}
 }
 .swapTile{position:fixed;transform-style:preserve-3d;pointer-events:none}
@@ -403,6 +452,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 </header>
 <main>
  <button id="topic" title="Выбрать слово"><span id="section"></span><span id="where"></span></button>
+ <div id="pickCue" hidden></div>
  <div id="playground">
   <div id="aurora" aria-hidden="true"></div>
   <div id="party" aria-hidden="true"></div>
@@ -532,7 +582,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  <button class="option" id="pairing"><span><i data-icon="team"></i>Вдвоём с папой</span><span class="switch"></span></button>
  <button class="option" id="dark"><span><i data-icon="moon"></i>Ночное море</span><span class="switch"></span></button>
  <button id="expand"><i data-icon="full"></i><span>Во весь экран</span></button>
- <p id="info">Нажимайте или перетаскивайте буквы по порядку. В режиме «Вдвоём» первую ставит Рома, вторую папа. Коснитесь картинки, чтобы она ожила. «Дальше» меняет задания. Стрелки у картинки открывают слова по порядку. В «Все слова» нажмите «АБВ» и выберите букву. Задания и сценки озвучивает синтетический диктор.</p>
+ <p id="info">Нажимайте или перетаскивайте буквы по порядку. В режиме «Вдвоём» первую ставит Рома, вторую папа. Коснитесь картинки, чтобы она ожила. «Дальше» меняет задания. В заданиях с выбором нажмите картинку или слово, затем соберите слово из букв. Две картинки можно найти в любом порядке. Стрелки у картинки открывают слова по порядку. В «Все слова» нажмите «АБВ» и выберите букву. Задания и сценки озвучивает синтетический диктор.</p>
  <p id="storage"></p>
  <div id="places"><button id="fromWords"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13H32V30Q32 33 29 33H7Q4 33 4 30ZM4 13L2 7 28 1 30 7ZM10 6L15 10M20 3L25 7"/><path d="M15 18V28L24 23Z" fill="currentColor" stroke-width="1"/></svg>Мультики</button><a class="link" href="Roma-Sea.html"><i data-icon="waves"></i>Ромино море</a></div>
 </dialog>
@@ -706,7 +756,7 @@ const mom=(()=>{
   })
  };
  $('settings').addEventListener('close',()=>{if(momPlayer.hasAttribute('src')||!voicePlayer.paused)stopReaction()});
- return {active,reward,speak,retry,love,stop,updateMix,lead:n=>n==null?0:cueLength[n]}
+ return {active,reward,speak,retry,love,stop,updateMix,acknowledge:()=>speak(take(0)),lead:n=>n==null?0:cueLength[n]}
 })();
 function applyMix(){
  mom.updateMix();
@@ -887,7 +937,7 @@ document.querySelectorAll('dialog').forEach(el=>{
 // Layers let an animal carry an object or pass through an arch.
 const PROPS={"star":"<path d=\"M0,-12 3.5,-4.9 11.4,-3.7 5.7,1.9 7.1,9.7 0,6 -7.1,9.7 -5.7,1.9 -11.4,-3.7 -3.5,-4.9Z\" fill=\"#FFD057\"/><path d=\"M-1,-8 1.1,-3.8 5.7,-3.2 2.3,0.1 3.1,4.7 -1,2.5 -5.1,4.7 -4.3,0.1 -7.7,-3.2 -3.1,-3.8Z\" fill=\"#FFF1A2\"/>","glint":"<path d=\"M0,-10 3.5,-3.5 10,-0 3.5,3.5 0,10 -3.5,3.5 -10,0 -3.5,-3.5Z\" fill=\"#FFFDD6\"/>","air":"<g opacity=\"0.27\"><circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#C6FBFF\"/></g><path d=\"M-8 6A10 10 0 1 1 8 6A10 10 0 0 1 -8 6\" fill=\"none\" stroke=\"#9DECEA\" stroke-width=\"1.3\"/><path d=\"M-6 -3Q-4 -7 -1 -7\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.7\"/>","water":"<path d=\"M0 -11Q-14 3 -6 8Q0 13 6 8Q14 3 0 -11\" fill=\"#68E8FF\" stroke=\"#FFFFFF\" stroke-width=\"1\"/><g opacity=\"0.46\"><ellipse cx=\"-3\" cy=\"2\" rx=\"1.8\" ry=\"3\" fill=\"#FFFFFF\" transform=\"rotate(18 -3 2)\"/></g>","note":"<ellipse cx=\"-7\" cy=\"9\" rx=\"7\" ry=\"5\" fill=\"#FFD057\" transform=\"rotate(-18 -7 9)\"/><ellipse cx=\"11\" cy=\"5\" rx=\"7\" ry=\"5\" fill=\"#FFD057\" transform=\"rotate(-18 11 5)\"/><path d=\"M-3 9V-11L15 -15V5H12V-8L0 -5V9Z\" fill=\"#FFD057\"/>","shell":"<path d=\"M-11 13Q-40 -5 -21 -12Q-15 -25 -6 -19Q0 -29 8 -19Q22 -23 23 -10Q41 -3 11 13L16 20L-15 20Z\" fill=\"#FFB9AD\" stroke=\"#FFF9E9\" stroke-width=\"1.5\"/><path d=\"M-20 -9L-8 9M-9 -16L-4 8M2 -17V9M13 -14L6 8M21 -7L9 8\" fill=\"none\" stroke=\"#FF837F\" stroke-width=\"3\"/>","pearl":"<circle cx=\"0\" cy=\"0\" r=\"11\" fill=\"#B3DAEE\"/><circle cx=\"-1\" cy=\"-2\" r=\"9\" fill=\"#F1F7FF\"/><circle cx=\"-4\" cy=\"-5\" r=\"3\" fill=\"#FFFFFF\"/>","sand":"<ellipse cx=\"0\" cy=\"0\" rx=\"111\" ry=\"12\" fill=\"#DFAB62\"/><ellipse cx=\"-8\" cy=\"-3\" rx=\"98\" ry=\"8\" fill=\"#FFE5A6\"/><circle cx=\"-89\" cy=\"0\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"-72\" cy=\"2.5\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"-55\" cy=\"2.7\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"-38\" cy=\"0.4\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"-21\" cy=\"-2.3\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"-4\" cy=\"-2.9\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"13\" cy=\"-0.8\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"30\" cy=\"2\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"47\" cy=\"3\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"64\" cy=\"1.2\" r=\"1.9\" fill=\"#CB853F\"/><circle cx=\"81\" cy=\"-1.6\" r=\"1.9\" fill=\"#CB853F\"/>","seastar":"<path d=\"M3.1,-20.8 7.4,-7.5 20.7,-3.4 9.4,4.7 9.7,18.6 -1.6,10.4 -14.7,15 -10.4,1.7 -18.8,-9.4 -4.8,-9.3Z\" fill=\"#FF8356\"/><g transform=\"translate(5 1) rotate(0) scale(2.2 2.2)\"><g class=\"blink\"><ellipse cx=\"0.1\" cy=\"0\" rx=\"1\" ry=\"1.1\" fill=\"#142D48\"/><circle cx=\"0.3\" cy=\"-0.4\" r=\"0.3\" fill=\"#FFFFFF\"/><circle cx=\"-0.3\" cy=\"0.4\" r=\"0.1\" fill=\"#6DA6AB\"/></g></g><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><g transform=\"translate(5 1) rotate(0) scale(2.2 2.2)\"><g class=\"blink\"><ellipse cx=\"0.1\" cy=\"0\" rx=\"1\" ry=\"1.1\" fill=\"#142D48\"/><circle cx=\"0.3\" cy=\"-0.4\" r=\"0.3\" fill=\"#FFFFFF\"/><circle cx=\"-0.3\" cy=\"0.4\" r=\"0.1\" fill=\"#6DA6AB\"/></g></g></g><g transform=\"translate(0 6) rotate(0) scale(0.3 0.3)\"><path d=\"M-9 -2 Q0 8 9 -2\" fill=\"none\" stroke=\"#142D48\" stroke-width=\"3.8\"/></g>","reef":"<g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 26L0 -25M0 9Q-25 3 -24 -15M1 -1Q22 -6 19 -21\" fill=\"none\" stroke=\"#FD9188\" stroke-width=\"7\"/><path d=\"M-18 5L-28 0M14 -8L25 -10\" fill=\"none\" stroke=\"#FD9188\" stroke-width=\"6\"/></g>","surf":"<path d=\"M-119 1Q-94 -11 -74 1T-27 1T20 1T67 1T114 1Q109 30 0 31Q-109 30 -119 1\" fill=\"#319AC8\"/><path d=\"M-119 1Q-94 -11 -74 1T-27 1T20 1T67 1T114 1\" fill=\"none\" stroke=\"#98F6F5\" stroke-width=\"5\"/><path d=\"M-64 12q14 6 26 1M-7 19q17 4 35 1M39 10q8 6 28 1\" fill=\"none\" stroke=\"#9DECEA\" stroke-width=\"3\"/>","dorsal":"<path d=\"M-32 19Q-1 0 -9 -27Q27 -13 29 18Z\" fill=\"#65B5E5\"/><path d=\"M-33 20Q-3 25 33 18\" fill=\"none\" stroke=\"#9DECEA\" stroke-width=\"5\"/>","ball":"<g transform=\"translate(0 0) rotate(0) scale(0.4 0.4)\"><g transform=\"translate(0 0) rotate(11) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"74\" fill=\"#FFF9E9\"/><path d=\"M-32 -66A74 74 0 0 1 62 -40Q6 -50 -17 -16Q-15 -54 -32 -66\" fill=\"#F45954\"/><path d=\"M-17 -16Q42 -47 73 12Q68 45 39 63Q44 -4 -17 -16\" fill=\"#5AABFB\"/><path d=\"M-17 -16Q28 25 -3 74Q-38 74 -60 43Q-28 43 -17 -16\" fill=\"#FFD057\"/><path d=\"M-17 -16Q-50 13 -74 0Q-73 -36 -45 -58Q-45 -30 -17 -16\" fill=\"#44D6BC\"/><circle cx=\"-17\" cy=\"-16\" r=\"17\" fill=\"#FFF9E9\"/><g opacity=\"0.46\"><ellipse cx=\"-31\" cy=\"-45\" rx=\"15\" ry=\"6\" fill=\"#FFFFFF\" transform=\"rotate(-36 -31 -45)\"/></g></g></g>","hoop":"<path d=\"M-11 46C52 73 67 -42 12 -52Q-33 -60 -40 -11\" fill=\"none\" stroke=\"#FFB851\" stroke-width=\"8\"/>","rim":"<path d=\"M-40 -11Q-47 34 -11 46\" fill=\"none\" stroke=\"#FD6550\" stroke-width=\"8\"/><path d=\"M-39 6L-37 14M-30 29L-24 35\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/>","drum":"<rect x=\"-25\" y=\"-14\" width=\"50\" height=\"33\" rx=\"5\" fill=\"#DC4C68\"/><path d=\"M-21 -10L-12 15L0 -10L11 15L21 -10\" fill=\"none\" stroke=\"#FFD057\" stroke-width=\"3\"/><rect x=\"-26\" y=\"12\" width=\"52\" height=\"6\" rx=\"3\" fill=\"#FFD057\"/><ellipse cx=\"0\" cy=\"-12\" rx=\"26\" ry=\"8\" fill=\"#FFD057\"/><ellipse cx=\"0\" cy=\"-14\" rx=\"23\" ry=\"6\" fill=\"#FFF9E9\"/>","drop":"<circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#F6CB6F\"/><g opacity=\"0.46\"><ellipse cx=\"-1\" cy=\"-1\" rx=\"1\" ry=\"2\" fill=\"#FFFFFF\" transform=\"rotate(-20 -1 -1)\"/></g>","spark":"<circle cx=\"0\" cy=\"0\" r=\"4\" fill=\"#FFD057\"/>","paw":"<rect x=\"-14\" y=\"-18\" width=\"28\" height=\"44\" rx=\"14\" fill=\"#FFA657\"/><ellipse cx=\"0\" cy=\"-9\" rx=\"16\" ry=\"15\" fill=\"#FFD9A2\"/><ellipse cx=\"0\" cy=\"-6\" rx=\"8\" ry=\"6\" fill=\"#EC817A\"/><circle cx=\"-8\" cy=\"-12\" r=\"3\" fill=\"#FA9990\"/><circle cx=\"0\" cy=\"-14\" r=\"3\" fill=\"#FA9990\"/><circle cx=\"8\" cy=\"-12\" r=\"3\" fill=\"#FA9990\"/>","wool":"<circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"#EA5199\"/><path d=\"M-20 1Q-13 -16 2 -20M-19 6Q-10 -12 7 -19M-15 13Q-6 -4 15 -14M-8 18Q0 4 19 -8\" fill=\"none\" stroke=\"#FFB2CD\" stroke-width=\"3\"/><path d=\"M-17 9Q-2 2 17 10M-12 16Q0 10 12 16\" fill=\"none\" stroke=\"#AA3B7A\" stroke-width=\"2.4\"/>","bone":"<rect x=\"-36\" y=\"-7\" width=\"72\" height=\"14\" rx=\"7\" fill=\"#FFF9E9\"/><circle cx=\"30\" cy=\"-7\" r=\"10\" fill=\"#FFF9E9\"/><circle cx=\"30\" cy=\"7\" r=\"10\" fill=\"#FFF9E9\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><circle cx=\"30\" cy=\"-7\" r=\"10\" fill=\"#FFF9E9\"/><circle cx=\"30\" cy=\"7\" r=\"10\" fill=\"#FFF9E9\"/></g><path d=\"M-20 3H20\" fill=\"none\" stroke=\"#F6D6B6\" stroke-width=\"2.5\"/>","daisy":"<g transform=\"translate(0 0) rotate(0) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(45) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(90) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(135) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(180) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(225) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(270) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(315) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#FFD057\"/>","leaf":"<g transform=\"translate(0 0) rotate(0) scale(0.8 0.8)\"><g transform=\"translate(-21 13) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","autumn":"<g transform=\"translate(0 0) rotate(0) scale(0.8 0.8)\"><g transform=\"translate(-21 13) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#FFB437\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","grass":"<path d=\"M-28 14Q-39 -2 -39 -16Q-22 -6 -21 3L-15 -28L-4 0Q-2 -18 13 -25L10 2Q28 -17 32 -14L23 7L42 -2L29 16\" fill=\"#84CF55\"/>","twig":"<path d=\"M-37 27L39 -24\" fill=\"none\" stroke=\"#805638\" stroke-width=\"5\"/><g transform=\"translate(-25 17) rotate(-56) scale(0.6 0.6)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(-3 4) rotate(32) scale(0.7 0.7)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(14 -8) rotate(-42) scale(0.6 0.6)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","cloud":"<g transform=\"translate(0 0) rotate(0) scale(0.4 0.4)\"><rect x=\"-80\" y=\"-10\" width=\"160\" height=\"52\" rx=\"27\" fill=\"#FFFFFF\"/><circle cx=\"-37\" cy=\"0\" r=\"34\" fill=\"#FFFFFF\"/><circle cx=\"0\" cy=\"-9\" r=\"42\" fill=\"#FFFFFF\"/><circle cx=\"40\" cy=\"2\" r=\"30\" fill=\"#FFFFFF\"/></g>","hoof":"<rect x=\"-11\" y=\"-15\" width=\"22\" height=\"32\" rx=\"8\" fill=\"#AC6746\"/><rect x=\"-12\" y=\"5\" width=\"24\" height=\"13\" rx=\"5\" fill=\"#754132\"/>","fence":"<rect x=\"20\" y=\"-19\" width=\"9\" height=\"40\" rx=\"4\" fill=\"#FFD9A2\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><rect x=\"20\" y=\"-19\" width=\"9\" height=\"40\" rx=\"4\" fill=\"#FFD9A2\"/></g><rect x=\"-35\" y=\"-12\" width=\"70\" height=\"7\" rx=\"2\" fill=\"#AC6746\"/><rect x=\"-35\" y=\"3\" width=\"70\" height=\"7\" rx=\"2\" fill=\"#AC6746\"/>","puddle":"<ellipse cx=\"0\" cy=\"0\" rx=\"96\" ry=\"16\" fill=\"#98533D\"/><ellipse cx=\"-8\" cy=\"-4\" rx=\"77\" ry=\"9\" fill=\"#BF7456\"/><g opacity=\"0.46\"><ellipse cx=\"-40\" cy=\"-7\" rx=\"17\" ry=\"2\" fill=\"#FFFFFF\"/></g>","mud":"<circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"#B46947\"/><g opacity=\"0.46\"><ellipse cx=\"-3\" cy=\"-4\" rx=\"2\" ry=\"4\" fill=\"#FFFFFF\" transform=\"rotate(36 -3 -4)\"/></g>","bell":"<circle cx=\"0\" cy=\"17\" r=\"7\" fill=\"#EA6631\"/><rect x=\"-6\" y=\"-24\" width=\"12\" height=\"15\" rx=\"6\" fill=\"#FF882F\"/><path d=\"M-21 17Q-14 5 -14 -6Q-11 -26 6 -19Q15 -16 15 0L21 17Z\" fill=\"#FFD057\"/><rect x=\"-22\" y=\"11\" width=\"44\" height=\"8\" rx=\"3\" fill=\"#FF882F\"/><g opacity=\"0.46\"><ellipse cx=\"-7\" cy=\"-6\" rx=\"3\" ry=\"7\" fill=\"#FFFFFF\" transform=\"rotate(20 -7 -6)\"/></g>","carrot":"<g transform=\"translate(4 3) rotate(0) scale(1 1)\"><path d=\"M-33 0Q-43 -17 -33 -30M-31 -5L-48 -17M-32 -6L-16 -23\" fill=\"none\" stroke=\"#84CF55\" stroke-width=\"8\"/><path d=\"M-36 -14Q-51 0 -38 15Q-22 21 41 -2Q-8 -17 -36 -14Z\" fill=\"#FF882F\"/><path d=\"M-23 -10L-22 -3M-9 10L-10 4M9 -5L9 -1\" fill=\"none\" stroke=\"#C9531F\" stroke-width=\"3\"/></g>","pack":"<rect x=\"-26\" y=\"-13\" width=\"52\" height=\"37\" rx=\"8\" fill=\"#AC6746\"/><rect x=\"-26\" y=\"-16\" width=\"52\" height=\"19\" rx=\"6\" fill=\"#FFD9A2\"/><rect x=\"-6\" y=\"-4\" width=\"12\" height=\"15\" rx=\"4\" fill=\"#FFD057\"/>","log":"<rect x=\"-29\" y=\"-15\" width=\"62\" height=\"31\" rx=\"9\" fill=\"#AC6746\"/><path d=\"M-20 -6H30M-6 7H30\" fill=\"none\" stroke=\"#754132\" stroke-width=\"2\"/><ellipse cx=\"-25\" cy=\"0\" rx=\"10\" ry=\"15\" fill=\"#FFD9A2\"/><ellipse cx=\"-25\" cy=\"0\" rx=\"6\" ry=\"10\" fill=\"#AC6746\"/><ellipse cx=\"-25\" cy=\"0\" rx=\"4\" ry=\"7\" fill=\"#FFD9A2\"/>","nut":"<g transform=\"translate(0 0) rotate(25) scale(1 1)\"><ellipse cx=\"0\" cy=\"4\" rx=\"13\" ry=\"16\" fill=\"#E6913D\"/><rect x=\"-16\" y=\"-11\" width=\"32\" height=\"12\" rx=\"6\" fill=\"#754132\"/><path d=\"M0 -9L4 -16\" fill=\"none\" stroke=\"#754132\" stroke-width=\"4\"/><g opacity=\"0.46\"><ellipse cx=\"-5\" cy=\"9\" rx=\"3\" ry=\"7\" fill=\"#FFFFFF\" transform=\"rotate(-20 -5 9)\"/></g></g>","moon":"<path d=\"M13 -27A29 29 0 1 0 27 16A27 27 0 0 1 13 -27\" fill=\"#FFE680\"/><path d=\"M18,-12 19.8,-8.4 23.7,-7.9 20.9,-5.1 21.5,-1.1 18,-3 14.5,-1.1 15.1,-5.1 12.3,-7.9 16.2,-8.4Z\" fill=\"#FFD057\"/>","mouth":"<ellipse cx=\"0\" cy=\"0\" rx=\"13\" ry=\"16\" fill=\"#612C49\"/><ellipse cx=\"0\" cy=\"7\" rx=\"9\" ry=\"6\" fill=\"#FF8F9D\"/><rect x=\"-6\" y=\"-13\" width=\"12\" height=\"4\" rx=\"2\" fill=\"#FFF9E9\"/>","pool":"<ellipse cx=\"0\" cy=\"0\" rx=\"103\" ry=\"20\" fill=\"#468FB8\"/><ellipse cx=\"-3\" cy=\"-4\" rx=\"92\" ry=\"14\" fill=\"#83E7F5\"/><path d=\"M-76 -7Q-44 -17 17 -13M30 7L74 0\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/>","jar":"<g transform=\"translate(0 0) rotate(0) scale(0.5 0.5)\"><rect x=\"-43\" y=\"-58\" width=\"86\" height=\"41\" rx=\"9\" fill=\"#E7952C\"/><rect x=\"-56\" y=\"-36\" width=\"112\" height=\"105\" rx=\"24\" fill=\"#E7952C\"/><rect x=\"-49\" y=\"-65\" width=\"98\" height=\"22\" rx=\"10\" fill=\"#F45954\"/><rect x=\"-52\" y=\"-12\" width=\"104\" height=\"57\" rx=\"15\" fill=\"#FFF9E9\"/><g opacity=\"0.55\"><path d=\"M-43 47V-8\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"7\"/></g></g><path d=\"M-29 -14Q-22 -30 0 -21Q28 -24 27 -12V-4Q20 11 11 -7Q2 -11 -3 1Q-10 9 -15 -10Z\" fill=\"#FFD057\"/><g transform=\"translate(0 9) rotate(0) scale(0.2 0.2)\"><g transform=\"translate(56 -12) rotate(0) scale(1 1)\"><g class=\"fin\"><ellipse cx=\"0\" cy=\"0\" rx=\"45\" ry=\"21\" fill=\"#9DECEA\" transform=\"rotate(-28 0 0)\"/><path d=\"M-27 9L29 -10\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g></g><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><g transform=\"translate(56 -12) rotate(0) scale(1 1)\"><g class=\"fin\"><ellipse cx=\"0\" cy=\"0\" rx=\"45\" ry=\"21\" fill=\"#9DECEA\" transform=\"rotate(-28 0 0)\"/><path d=\"M-27 9L29 -10\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g></g></g><ellipse cx=\"0\" cy=\"13\" rx=\"39\" ry=\"48\" fill=\"#FFD057\"/><rect x=\"-38\" y=\"-2\" width=\"76\" height=\"15\" rx=\"6\" fill=\"#142D48\"/><rect x=\"-37\" y=\"25\" width=\"74\" height=\"14\" rx=\"6\" fill=\"#142D48\"/><circle cx=\"0\" cy=\"-24\" r=\"25\" fill=\"#754132\"/></g>","crown":"<path d=\"M-32 12L-40 -21L-15 -4L0 -29L15 -4L40 -21L32 12Z\" fill=\"#FFD057\"/><rect x=\"-33\" y=\"7\" width=\"66\" height=\"9\" rx=\"4\" fill=\"#FF882F\"/><circle cx=\"39\" cy=\"-20\" r=\"5\" fill=\"#FFF9E9\"/><circle cx=\"21\" cy=\"3\" r=\"4\" fill=\"#44D6BC\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><circle cx=\"39\" cy=\"-20\" r=\"5\" fill=\"#FFF9E9\"/><circle cx=\"21\" cy=\"3\" r=\"4\" fill=\"#44D6BC\"/></g><path d=\"M0,-13 -7,-4 0,4 7,-4Z\" fill=\"#F45954\"/>","liana":"<path d=\"M-3 -84Q13 -16 -12 32L-23 81\" fill=\"none\" stroke=\"#238B69\" stroke-width=\"6\"/><g transform=\"translate(4 -58) rotate(17) scale(0.8 0.8)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(0 -34) rotate(17) scale(-0.8 0.8)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#58C778\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(-4 -10) rotate(17) scale(0.8 0.8)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(-8 14) rotate(17) scale(-0.8 0.8)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#58C778\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(-12 38) rotate(17) scale(0.8 0.8)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g><g transform=\"translate(-16 62) rotate(17) scale(-0.8 0.8)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#58C778\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","trunk":"<rect x=\"-20\" y=\"-77\" width=\"40\" height=\"154\" rx=\"10\" fill=\"#AC6746\"/><path d=\"M-9 -63L-10 -12M8 -19L7 39M-10 34V62\" fill=\"none\" stroke=\"#754132\" stroke-width=\"4\"/><g transform=\"translate(1 -38) rotate(-2) scale(0.6 0.6)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g><g transform=\"translate(-3 -34) rotate(-108) scale(0.6 0.6)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g>","neck":"<rect x=\"-17\" y=\"-62\" width=\"34\" height=\"124\" rx=\"15\" fill=\"#FFD057\"/><circle cx=\"-7\" cy=\"-50\" r=\"6\" fill=\"#AC6746\"/><circle cx=\"6\" cy=\"-32\" r=\"6\" fill=\"#AC6746\"/><circle cx=\"-7\" cy=\"-14\" r=\"6\" fill=\"#AC6746\"/><circle cx=\"6\" cy=\"4\" r=\"6\" fill=\"#AC6746\"/><circle cx=\"-7\" cy=\"22\" r=\"6\" fill=\"#AC6746\"/><circle cx=\"6\" cy=\"40\" r=\"6\" fill=\"#AC6746\"/>","bamboo":"<rect x=\"-7\" y=\"-74\" width=\"14\" height=\"148\" rx=\"5\" fill=\"#48B965\"/><rect x=\"-9\" y=\"-70\" width=\"18\" height=\"6\" rx=\"3\" fill=\"#BDED66\"/><rect x=\"-9\" y=\"-42\" width=\"18\" height=\"6\" rx=\"3\" fill=\"#BDED66\"/><rect x=\"-9\" y=\"-14\" width=\"18\" height=\"6\" rx=\"3\" fill=\"#BDED66\"/><rect x=\"-9\" y=\"14\" width=\"18\" height=\"6\" rx=\"3\" fill=\"#BDED66\"/><rect x=\"-9\" y=\"42\" width=\"18\" height=\"6\" rx=\"3\" fill=\"#BDED66\"/><rect x=\"-9\" y=\"70\" width=\"18\" height=\"6\" rx=\"3\" fill=\"#BDED66\"/><g transform=\"translate(0 -29) rotate(-6) scale(0.7 0.7)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g><g transform=\"translate(0 -29) rotate(254) scale(0.8 0.8)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g><g transform=\"translate(0 12) rotate(10) scale(0.8 0.8)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g>","scarf":"<path d=\"M14 -2L60 23L52 44L5 12Z\" fill=\"#F45954\"/><rect x=\"-49\" y=\"-14\" width=\"98\" height=\"28\" rx=\"12\" fill=\"#DF3F65\"/><rect x=\"-38\" y=\"-12\" width=\"7\" height=\"24\" rx=\"3\" fill=\"#FFD057\"/><rect x=\"-22\" y=\"-12\" width=\"7\" height=\"24\" rx=\"3\" fill=\"#FFD057\"/><rect x=\"-6\" y=\"-12\" width=\"7\" height=\"24\" rx=\"3\" fill=\"#FFD057\"/><rect x=\"10\" y=\"-12\" width=\"7\" height=\"24\" rx=\"3\" fill=\"#FFD057\"/><rect x=\"26\" y=\"-12\" width=\"7\" height=\"24\" rx=\"3\" fill=\"#FFD057\"/><rect x=\"42\" y=\"-12\" width=\"7\" height=\"24\" rx=\"3\" fill=\"#FFD057\"/><path d=\"M51 40L55 32M43 35L47 28\" fill=\"none\" stroke=\"#FFD057\" stroke-width=\"4\"/>","pad":"<ellipse cx=\"0\" cy=\"0\" rx=\"31\" ry=\"9\" fill=\"#73CB3D\"/><ellipse cx=\"10\" cy=\"-10\" rx=\"6\" ry=\"14\" fill=\"#FF8F9D\" transform=\"rotate(36 10 -10)\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><ellipse cx=\"10\" cy=\"-10\" rx=\"6\" ry=\"14\" fill=\"#FF8F9D\" transform=\"rotate(36 10 -10)\"/></g><ellipse cx=\"0\" cy=\"-13\" rx=\"7\" ry=\"15\" fill=\"#FFD2ED\"/><ellipse cx=\"0\" cy=\"-5\" rx=\"9\" ry=\"5\" fill=\"#FFD057\"/>","ring":"<path d=\"M-34 0A34 10 0 1 0 34 0A34 10 0 1 0 -34 0\" fill=\"none\" stroke=\"#F45954\" stroke-width=\"6\"/>","ringFront":"<path d=\"M-34 0A34 10 0 0 0 34 0\" fill=\"none\" stroke=\"#F45954\" stroke-width=\"6\"/>","honey":"<g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0,16 13.9,8 13.9,-8 0,-16 -13.9,-8 -13.9,8Z\" fill=\"#FFD057\"/></g><path d=\"M0,11 9.5,5.5 9.5,-5.5 0,-11 -9.5,-5.5 -9.5,5.5Z\" fill=\"#FF882F\"/>","egg":"<g transform=\"translate(0 0) rotate(0) scale(0.4 0.4)\"><g transform=\"translate(0 0) rotate(16) scale(1 1)\"><path d=\"M0 -77C56 -77 97 74 0 74C-97 74 -56 -77 0 -77\" fill=\"#FFDBA7\"/><g opacity=\"0.46\"><ellipse cx=\"-27\" cy=\"-27\" rx=\"10\" ry=\"29\" fill=\"#FFFFFF\" transform=\"rotate(25 -27 -27)\"/></g><ellipse cx=\"12\" cy=\"20\" rx=\"2\" ry=\"3\" fill=\"#C78153\"/><ellipse cx=\"19\" cy=\"30\" rx=\"2\" ry=\"3\" fill=\"#C78153\"/><ellipse cx=\"26\" cy=\"20\" rx=\"2\" ry=\"3\" fill=\"#C78153\"/><ellipse cx=\"33\" cy=\"30\" rx=\"2\" ry=\"3\" fill=\"#C78153\"/></g></g>","chick":"<path d=\"M6 17V25H12\" fill=\"none\" stroke=\"#FF882F\" stroke-width=\"3\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><path d=\"M6 17V25H12\" fill=\"none\" stroke=\"#FF882F\" stroke-width=\"3\"/></g><ellipse cx=\"0\" cy=\"2\" rx=\"20\" ry=\"20\" fill=\"#FFD057\"/><circle cx=\"0\" cy=\"-11\" r=\"17\" fill=\"#FFD057\"/><g transform=\"translate(7 -13) rotate(0) scale(3 3)\"><g class=\"blink\"><ellipse cx=\"0.1\" cy=\"0\" rx=\"1\" ry=\"1.1\" fill=\"#142D48\"/><circle cx=\"0.3\" cy=\"-0.4\" r=\"0.3\" fill=\"#FFFFFF\"/><circle cx=\"-0.3\" cy=\"0.4\" r=\"0.1\" fill=\"#6DA6AB\"/></g></g><ellipse cx=\"18\" cy=\"3\" rx=\"6\" ry=\"11\" fill=\"#F9A139\" transform=\"rotate(-26 18 3)\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><g transform=\"translate(7 -13) rotate(0) scale(3 3)\"><g class=\"blink\"><ellipse cx=\"0.1\" cy=\"0\" rx=\"1\" ry=\"1.1\" fill=\"#142D48\"/><circle cx=\"0.3\" cy=\"-0.4\" r=\"0.3\" fill=\"#FFFFFF\"/><circle cx=\"-0.3\" cy=\"0.4\" r=\"0.1\" fill=\"#6DA6AB\"/></g></g><ellipse cx=\"18\" cy=\"3\" rx=\"6\" ry=\"11\" fill=\"#F9A139\" transform=\"rotate(-26 18 3)\"/></g><path d=\"M-6,-6 0,1 6,-6Z\" fill=\"#FF882F\"/><path d=\"M-4 -24L-7 -32M-2 -25L3 -32\" fill=\"none\" stroke=\"#FFD057\" stroke-width=\"3\"/>","crack":"<path d=\"M-24 -7L-12 1L0 -12L12 1L24 -7Q22 21 0 21Q-24 21 -24 -7\" fill=\"#FFF9E9\" stroke=\"#FFD9A2\" stroke-width=\"2\"/>","legs":"<path d=\"M9 -3L19 -15H31\" fill=\"none\" stroke=\"#FF882F\" stroke-width=\"6\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><path d=\"M9 -3L19 -15H31\" fill=\"none\" stroke=\"#FF882F\" stroke-width=\"6\"/></g>","glasses":"<circle cx=\"24\" cy=\"0\" r=\"22\" fill=\"#FFD057\"/><circle cx=\"24\" cy=\"0\" r=\"18\" fill=\"#142D48\"/><g opacity=\"0.46\"><ellipse cx=\"19\" cy=\"-6\" rx=\"9\" ry=\"2\" fill=\"#FFFFFF\" transform=\"rotate(-44 19 -6)\"/></g><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><circle cx=\"24\" cy=\"0\" r=\"22\" fill=\"#FFD057\"/><circle cx=\"24\" cy=\"0\" r=\"18\" fill=\"#142D48\"/><g opacity=\"0.46\"><ellipse cx=\"19\" cy=\"-6\" rx=\"9\" ry=\"2\" fill=\"#FFFFFF\" transform=\"rotate(-44 19 -6)\"/></g></g><rect x=\"-6\" y=\"-4\" width=\"12\" height=\"5\" rx=\"2\" fill=\"#FFD057\"/>","treasure":"<rect x=\"-33\" y=\"-9\" width=\"66\" height=\"34\" rx=\"6\" fill=\"#935736\"/><rect x=\"-33\" y=\"-26\" width=\"66\" height=\"25\" rx=\"9\" fill=\"#D88845\"/><rect x=\"17\" y=\"-26\" width=\"6\" height=\"49\" rx=\"2\" fill=\"#FFD057\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><rect x=\"17\" y=\"-26\" width=\"6\" height=\"49\" rx=\"2\" fill=\"#FFD057\"/></g><rect x=\"-33\" y=\"-6\" width=\"66\" height=\"6\" rx=\"1\" fill=\"#FFD057\"/><rect x=\"-8\" y=\"-9\" width=\"16\" height=\"15\" rx=\"4\" fill=\"#FF882F\"/><circle cx=\"0\" cy=\"-3\" r=\"3\" fill=\"#142D48\"/>","box":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/>","flower":"<path d=\"M-2 51L1 0\" fill=\"none\" stroke=\"#84CF55\" stroke-width=\"5\"/><g transform=\"translate(-1 37) rotate(-12) scale(0.6 0.6)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g><g transform=\"translate(0 0) rotate(0) scale(1.3 1.3)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(45) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(90) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(135) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(180) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(225) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(270) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><g transform=\"translate(0 0) rotate(315) scale(1 1)\"><ellipse cx=\"0\" cy=\"-10\" rx=\"5\" ry=\"9\" fill=\"#FFF9E9\"/></g><circle cx=\"0\" cy=\"0\" r=\"7\" fill=\"#FFD057\"/></g>","miniLeaf":"<g transform=\"translate(0 0) rotate(0) scale(0.7 0.7)\"><g transform=\"translate(-21 13) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","snow":"<g transform=\"translate(0 0) rotate(0) scale(0.1 0.1)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0V-77M-18 -51L0 -34L18 -51M-13 -69L0 -56L13 -69\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/><circle cx=\"0\" cy=\"-74\" r=\"5\" fill=\"#FFFFFF\"/></g><g transform=\"translate(0 0) rotate(60) scale(1 1)\"><path d=\"M0 0V-77M-18 -51L0 -34L18 -51M-13 -69L0 -56L13 -69\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/><circle cx=\"0\" cy=\"-74\" r=\"5\" fill=\"#FFFFFF\"/></g><g transform=\"translate(0 0) rotate(120) scale(1 1)\"><path d=\"M0 0V-77M-18 -51L0 -34L18 -51M-13 -69L0 -56L13 -69\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/><circle cx=\"0\" cy=\"-74\" r=\"5\" fill=\"#FFFFFF\"/></g><g transform=\"translate(0 0) rotate(180) scale(1 1)\"><path d=\"M0 0V-77M-18 -51L0 -34L18 -51M-13 -69L0 -56L13 -69\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/><circle cx=\"0\" cy=\"-74\" r=\"5\" fill=\"#FFFFFF\"/></g><g transform=\"translate(0 0) rotate(240) scale(1 1)\"><path d=\"M0 0V-77M-18 -51L0 -34L18 -51M-13 -69L0 -56L13 -69\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/><circle cx=\"0\" cy=\"-74\" r=\"5\" fill=\"#FFFFFF\"/></g><g transform=\"translate(0 0) rotate(300) scale(1 1)\"><path d=\"M0 0V-77M-18 -51L0 -34L18 -51M-13 -69L0 -56L13 -69\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"7\"/><circle cx=\"0\" cy=\"-74\" r=\"5\" fill=\"#FFFFFF\"/></g></g>","rays":"<g transform=\"translate(0 0) rotate(0) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(40) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(80) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(120) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(160) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(200) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(240) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(280) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g><g transform=\"translate(0 0) rotate(320) scale(1 1)\"><rect x=\"-2\" y=\"-30\" width=\"4\" height=\"10\" rx=\"2\" fill=\"#FFD057\"/></g>","sapling":"<rect x=\"-4\" y=\"-10\" width=\"8\" height=\"66\" rx=\"4\" fill=\"#AC6746\"/><circle cx=\"-16\" cy=\"-9\" r=\"19\" fill=\"#84CF55\"/><circle cx=\"18\" cy=\"-12\" r=\"18\" fill=\"#84CF55\"/><circle cx=\"0\" cy=\"-26\" r=\"24\" fill=\"#45B260\"/>","flag":"<path d=\"M-8 -14V28\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"3\"/><path d=\"M-7 -16L25 -6L-7 4Z\" fill=\"#F45954\"/>","shineStar":"<g transform=\"translate(0 0) rotate(0) scale(1.4 1.4)\"><path d=\"M0,-10 3.5,-3.5 10,-0 3.5,3.5 0,10 -3.5,3.5 -10,0 -3.5,-3.5Z\" fill=\"#FFFDD6\"/></g><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#FFD057\"/>","jam":"<rect x=\"-24\" y=\"-21\" width=\"48\" height=\"47\" rx=\"10\" fill=\"#C62B61\"/><rect x=\"-26\" y=\"-27\" width=\"52\" height=\"12\" rx=\"5\" fill=\"#FF8F9D\"/><rect x=\"-24\" y=\"-7\" width=\"48\" height=\"23\" rx=\"4\" fill=\"#FFF9E9\"/><g transform=\"translate(0 5) rotate(0) scale(0.1 0.1)\"><path d=\"M-44 34Q-1 1 4 -57Q44 -19 44 31\" fill=\"none\" stroke=\"#277D78\" stroke-width=\"6\"/><g transform=\"translate(4 -57) rotate(16) scale(1.3 1.3)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g><g transform=\"translate(3 -56) rotate(205) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g><circle cx=\"42\" cy=\"33\" r=\"36\" fill=\"#DF2343\"/><ellipse cx=\"42\" cy=\"3\" rx=\"12\" ry=\"4\" fill=\"#9D223D\"/><g opacity=\"0.46\"><ellipse cx=\"25\" cy=\"21\" rx=\"5\" ry=\"9\" fill=\"#FFFFFF\" transform=\"rotate(29 25 21)\"/></g><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><circle cx=\"42\" cy=\"33\" r=\"36\" fill=\"#DF2343\"/><ellipse cx=\"42\" cy=\"3\" rx=\"12\" ry=\"4\" fill=\"#9D223D\"/><g opacity=\"0.46\"><ellipse cx=\"25\" cy=\"21\" rx=\"5\" ry=\"9\" fill=\"#FFFFFF\" transform=\"rotate(29 25 21)\"/></g></g></g>","berry":"<circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"#DA3046\"/><g opacity=\"0.46\"><ellipse cx=\"-5\" cy=\"-5\" rx=\"4\" ry=\"2\" fill=\"#FFFFFF\" transform=\"rotate(-20 -5 -5)\"/></g><g transform=\"translate(0 0) rotate(0) scale(0.4 0.4)\"><g transform=\"translate(0 -11) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","feather":"<ellipse cx=\"0\" cy=\"-7\" rx=\"9\" ry=\"23\" fill=\"#FFFFFF\" transform=\"rotate(-20 0 -7)\"/><path d=\"M5 22L-4 -19\" fill=\"none\" stroke=\"#8DA7C1\" stroke-width=\"2\"/>","ripples":"<path d=\"M-35 0A35 9 0 1 0 35 0A35 9 0 1 0 -35 0\" fill=\"none\" stroke=\"#FFF9E9\" stroke-width=\"2\"/>","rainbow":"<path d=\"M-90 0a90 90 0 0 1 180 0\" fill=\"none\" stroke=\"#F45954\" stroke-width=\"7\"/><path d=\"M-83 0a83 83 0 0 1 166 0\" fill=\"none\" stroke=\"#FF882F\" stroke-width=\"7\"/><path d=\"M-76 0a76 76 0 0 1 152 0\" fill=\"none\" stroke=\"#FFD057\" stroke-width=\"7\"/><path d=\"M-69 0a69 69 0 0 1 138 0\" fill=\"none\" stroke=\"#84CF55\" stroke-width=\"7\"/><path d=\"M-62 0a62 62 0 0 1 124 0\" fill=\"none\" stroke=\"#9DECEA\" stroke-width=\"7\"/><path d=\"M-55 0a55 55 0 0 1 110 0\" fill=\"none\" stroke=\"#5AABFB\" stroke-width=\"7\"/><path d=\"M-48 0a48 48 0 0 1 96 0\" fill=\"none\" stroke=\"#A497F8\" stroke-width=\"7\"/>","pollen":"<circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"#FFD057\"/><g transform=\"translate(0 -1) rotate(0) scale(0.5 0.5)\"><path d=\"M0,-10 3.5,-3.5 10,-0 3.5,3.5 0,10 -3.5,3.5 -10,0 -3.5,-3.5Z\" fill=\"#FFFDD6\"/></g>","cheese":"<g transform=\"translate(0 0) rotate(0) scale(0.3 0.3)\"><g transform=\"translate(0 0) rotate(-7) scale(1 1)\"><path d=\"M-80 -15L52 -49Q79 -36 84 -5V48L-80 39Z\" fill=\"#FFA722\"/><path d=\"M-80 -15L52 -49Q79 -36 84 -5L-80 1Z\" fill=\"#FFE26B\"/><ellipse cx=\"33\" cy=\"-22\" rx=\"14\" ry=\"7\" fill=\"#E29634\"/><ellipse cx=\"-6\" cy=\"-12\" rx=\"9\" ry=\"4\" fill=\"#F9B13F\"/><circle cx=\"-48\" cy=\"19\" r=\"10\" fill=\"#DA761D\"/><circle cx=\"-10\" cy=\"36\" r=\"6\" fill=\"#DC821F\"/><circle cx=\"19\" cy=\"15\" r=\"12\" fill=\"#DF8526\"/><circle cx=\"58\" cy=\"25\" r=\"9\" fill=\"#DC821F\"/></g></g>","speed":"<path d=\"M0 0L42 -2M12 12L55 9M-7 -11L30 -12\" fill=\"none\" stroke=\"#9DECEA\" stroke-width=\"4\"/>","earMusic":"<path d=\"M-11 -7Q0 -1 -11 9M-2 -14Q12 0 -1 16M8 -21Q27 0 8 21\" fill=\"none\" stroke=\"#FFD057\" stroke-width=\"4\"/>","wheat":"<path d=\"M-8 22L6 -16\" fill=\"none\" stroke=\"#FFD9A2\" stroke-width=\"3\"/><ellipse cx=\"-6\" cy=\"7\" rx=\"5\" ry=\"9\" fill=\"#FFD057\" transform=\"rotate(39 -6 7)\"/><ellipse cx=\"-3\" cy=\"0\" rx=\"5\" ry=\"9\" fill=\"#FFD057\" transform=\"rotate(-39 -3 0)\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"5\" ry=\"9\" fill=\"#FFD057\" transform=\"rotate(39 0 -7)\"/><ellipse cx=\"3\" cy=\"-14\" rx=\"5\" ry=\"9\" fill=\"#FFD057\" transform=\"rotate(-39 3 -14)\"/>","bulb":"<circle cx=\"0\" cy=\"0\" r=\"9\" fill=\"#FFD057\"/><rect x=\"-3\" y=\"-12\" width=\"6\" height=\"4\" rx=\"1\" fill=\"#277D78\"/><g opacity=\"0.46\"><ellipse cx=\"-3\" cy=\"-3\" rx=\"2\" ry=\"3\" fill=\"#FFFFFF\" transform=\"rotate(-20 -3 -3)\"/></g>","vine":"<path d=\"M-13 -20Q-2 0 -17 22M3 -21Q12 0 -3 21M16 -23Q23 -5 12 20\" fill=\"none\" stroke=\"#84CF55\" stroke-width=\"4\"/>","bricks":"<g transform=\"translate(0 0) rotate(0) scale(0.3 0.3)\"><g transform=\"translate(0 0) rotate(-5) scale(1 1)\"><path d=\"M-68 -39L0 -77L68 -39V39L0 77L-68 39\" fill=\"#FFD057\"/><path d=\"M0 0L68 -39V39L0 77\" fill=\"#F45954\"/><path d=\"M-68 -39L0 0V77L-68 39\" fill=\"#5AABFB\"/><path d=\"M-56 29L-40 -9L-29 -3L-12 45L-23 40L-27 28L-43 20L-47 34ZM-40 12L-30 17L-35 2Z\" fill=\"#FFFFFF\"/><g transform=\"translate(34 17) rotate(12) scale(1 1)\"><path d=\"M0,-24 7.1,-9.7 22.8,-7.4 11.4,3.7 14.1,19.4 0,12 -14.1,19.4 -11.4,3.7 -22.8,-7.4 -7.1,-9.7Z\" fill=\"#FFF9E9\"/></g><ellipse cx=\"0\" cy=\"-39\" rx=\"18\" ry=\"11\" fill=\"#FFFFFF\"/></g></g>","drift":"<g transform=\"translate(0 0) rotate(0) scale(0.4 0.4)\"><g transform=\"translate(0 3) rotate(-9) scale(1 1)\"><path d=\"M32 -8V43\" fill=\"none\" stroke=\"#8DA7C1\" stroke-width=\"9\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><path d=\"M32 -8V43\" fill=\"none\" stroke=\"#8DA7C1\" stroke-width=\"9\"/></g><path d=\"M-81 42H63Q105 41 87 9Q75 -7 69 9\" fill=\"none\" stroke=\"#F45954\" stroke-width=\"10\"/><path d=\"M-66 -2V-46H-36V-7\" fill=\"none\" stroke=\"#F45954\" stroke-width=\"9\"/><rect x=\"-77\" y=\"-41\" width=\"64\" height=\"15\" rx=\"4\" fill=\"#FFD057\"/><rect x=\"-80\" y=\"-18\" width=\"143\" height=\"18\" rx=\"5\" fill=\"#FFD057\"/><rect x=\"-75\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><rect x=\"-55\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><rect x=\"-35\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><rect x=\"-15\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><rect x=\"5\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><rect x=\"25\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><rect x=\"45\" y=\"-17\" width=\"12\" height=\"16\" rx=\"2\" fill=\"#FF882F\"/><path d=\"M82 34Q98 -10 103 -54\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/></g></g>","snowHill":"<ellipse cx=\"0\" cy=\"8\" rx=\"106\" ry=\"13\" fill=\"#BFEEFF\"/><ellipse cx=\"-8\" cy=\"2\" rx=\"97\" ry=\"8\" fill=\"#FFF9E9\"/>","patch":"<path d=\"M-38 0Q-25 12 0 0Q29 -15 38 0\" fill=\"none\" stroke=\"#84CF55\" stroke-width=\"8\"/>","mound":"<ellipse cx=\"0\" cy=\"9\" rx=\"38\" ry=\"12\" fill=\"#418D4F\"/><path d=\"M-28 14Q-39 -2 -39 -16Q-22 -6 -21 3L-15 -28L-4 0Q-2 -18 13 -25L10 2Q28 -17 32 -14L23 7L42 -2L29 16\" fill=\"#84CF55\"/>","А":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">А</text>","Б":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">Б</text>","В":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">В</text>","Р":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">Р</text>","О":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">О</text>","М":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">М</text>","Я":"<rect x=\"-26\" y=\"-23\" width=\"52\" height=\"48\" rx=\"7\" fill=\"#FFE29A\"/><rect x=\"-23\" y=\"-20\" width=\"46\" height=\"42\" rx=\"6\" fill=\"#44D6BC\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#142D48\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"33\">Я</text>","zzz":"<text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#FFF9E9\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"31\">Z</text>","crow":"<rect x=\"-72\" y=\"-15\" width=\"144\" height=\"31\" rx=\"13\" fill=\"#FFF9E9\"/><text x=\"0\" y=\"0\" dy=\".36em\" text-anchor=\"middle\" fill=\"#754132\" font-family=\"Noto Sans,Arial,sans-serif\" font-weight=\"900\" font-size=\"19\">КУ-КА-РЕ-КУ!</text>","green":"<g transform=\"translate(-20 13) rotate(0) scale(1 1)\"><g transform=\"translate(0 0) rotate(0) scale(1 1)\"><path d=\"M0 0Q-7 -38 50 -30Q39 9 0 0\" fill=\"#84CF55\"/><path d=\"M2 -1Q21 -20 36 -21\" fill=\"none\" stroke=\"#30824C\" stroke-width=\"2.6\"/></g></g>","hug":"<rect x=\"-29\" y=\"-9\" width=\"59\" height=\"19\" rx=\"10\" fill=\"#8DA7C1\"/><circle cx=\"23\" cy=\"0\" r=\"11\" fill=\"#ADC1D2\"/><circle cx=\"24\" cy=\"5\" r=\"2\" fill=\"#142D48\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><circle cx=\"24\" cy=\"5\" r=\"2\" fill=\"#142D48\"/></g>","yawn":"<ellipse cx=\"0\" cy=\"0\" rx=\"43\" ry=\"27\" fill=\"#703154\"/><ellipse cx=\"0\" cy=\"11\" rx=\"30\" ry=\"13\" fill=\"#FE8B99\"/><rect x=\"18\" y=\"-21\" width=\"12\" height=\"14\" rx=\"4\" fill=\"#FFF9E9\"/><rect x=\"27\" y=\"4\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#FFF9E9\"/><g transform=\"translate(0 0) rotate(0) scale(-1 1)\"><rect x=\"18\" y=\"-21\" width=\"12\" height=\"14\" rx=\"4\" fill=\"#FFF9E9\"/><rect x=\"27\" y=\"4\" width=\"9\" height=\"10\" rx=\"3\" fill=\"#FFF9E9\"/></g>","wing":"<g opacity=\"0.82\"><ellipse cx=\"0\" cy=\"0\" rx=\"16\" ry=\"42\" fill=\"#9DECEA\"/></g><path d=\"M0 -33V31\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2\"/>","dash":"<path d=\"M-65 -4Q0 -62 35 -24L-31 31L61 13\" fill=\"none\" stroke=\"#E8F7FF\" stroke-width=\"2.4\" stroke-dasharray=\"4 7\"/>","kitten":"<ellipse cx=\"0\" cy=\"0\" rx=\"45\" ry=\"29\" fill=\"#EB8C35\"/><ellipse cx=\"-6\" cy=\"4\" rx=\"22\" ry=\"20\" fill=\"#FFD9A2\"/>","thread":"<path d=\"M-63 -2Q-72 -11 -53 -10Q-39 -8 -57 0Q-71 7 -39 7Q-8 9 -3 -1\" fill=\"none\" stroke=\"#FFA5CA\" stroke-width=\"2.4\"/>","wake":"<ellipse cx=\"0\" cy=\"5\" rx=\"111\" ry=\"25\" fill=\"#17678F\"/><ellipse cx=\"-3\" cy=\"4\" rx=\"98\" ry=\"22\" fill=\"#328EBD\"/><path d=\"M-30 3Q-9 10 18 2M29 -4Q61 2 69 -8\" fill=\"none\" stroke=\"#9DECEA\" stroke-width=\"2\"/>"};
 const FILM_MS=2870, ITEM_MS=1650;
-function story(svg){
+function story(svg,subject=w){
  const animal=svg.querySelector('.actor');
  const layer=(name,parent,first=false)=>{
   const g=document.createElementNS(svgNS,'g');
@@ -943,7 +993,7 @@ function story(svg){
  const sides=[-1,1];
  animal.querySelectorAll('.blink').forEach(el=>replay(el,[{transform:'scaleY(1)'},{transform:'scaleY(.08)'},{transform:'scaleY(1)'}],180,590,1));
  if(animal.querySelector('.ear'))bobble('.ear',14,645,3,200);
- switch(w){
+ switch(subject){
  case 'КИТ':
   body([14,-18,27,.73,8],[28,-10,19,.78,-8],[43,-8,28,.8],[71,-8,22,.8],[87,10,9,.9,-8]);
   bobble('.fin',23,520,5);
@@ -1305,7 +1355,7 @@ function stopReaction(){
  resetMotion(reaction);
  clearTimeout(storyTimer);
  $('hero').querySelector('.gifts')?.remove();
- $('hero').querySelectorAll('.story').forEach(el=>el.remove())
+ document.querySelectorAll('#hero .story,#quiz .story').forEach(el=>el.remove())
 }
 function replay(el,frames,duration,delay=0,repeat=1){
  const a=el.animate(frames,{duration,delay,iterations:repeat,easing:'ease-in-out'});
@@ -1323,7 +1373,7 @@ function leavePicture(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePicture()});
 window.addEventListener('pagehide',leavePicture);
 
-function react(){
+function react(confirmListen=false){
  if(document.hidden||document.querySelector('dialog[open]'))return;
  stopReaction();
  const svg=$('hero').querySelector('svg');
@@ -1338,13 +1388,16 @@ function react(){
  $('hero').classList.add('performing');
  if(animal)story(svg);else animateItem(svg);
  const message=!narrator&&mom.active()&&(w==='МАМА'||w==='РОМА');
- storyTimer=setTimeout(stopReaction,message?4250:animal?FILM_MS:ITEM_MS);
+ storyTimer=setTimeout(()=>{
+  stopReaction();
+  if(confirmListen===true&&!picked.length&&mom.active())mom.acknowledge()
+ },message?4250:animal?FILM_MS:ITEM_MS);
  pictureAudio(w,animal?w:'stars',animal?0:.19)
 }
-function animateItem(svg){
- const wheel=['МЯЧ','ЮЛА','РУЛЬ','ПИЦЦА','ЧАСЫ'].includes(w);
+function animateItem(svg,subject=w){
+ const wheel=['МЯЧ','ЮЛА','РУЛЬ','ПИЦЦА','ЧАСЫ'].includes(subject);
  const motion=wheel?[[0,0,0],[0,-5,90],[0,-7,180],[0,-5,270],[0,0,360]]:
-  !custom&&index>=90?[[0,0,0],[-13,3,-4],[19,-11,-7],[10,-5,2],[0,0,0]]:
+  words.indexOf(subject)>=90?[[0,0,0],[-13,3,-4],[19,-11,-7],[10,-5,2],[0,0,0]]:
   [[0,0,0],[0,4,-3],[0,-8,12],[0,-2,-9],[0,-4,4],[0,0,0]];
  replay(svg.querySelector('.actor'),motion.map(([x,y,d])=>({transform:'translate('+x+'px,'+y+'px) rotate('+d+'deg)'})),ITEM_MS);
  for(let i=0;i<5;i++){
@@ -1433,13 +1486,15 @@ pool.onkeydown=e=>{
 window.addEventListener('resize',()=>{gesture=null;cancelDrag()});
 // Alternate full spelling, listening and short variations on the same board.
 // The picture arrows and the library always lead straight to spelling.
-const sequence=['picture','first','gaps','parts','word','plain','picture','parts','word','gaps','first','plain'];
+const sequence=['picture','first','read','parts','reverse','gaps','duo','word','riddle','plain','listen','parts'];
 let turn=Number.isInteger(saved.turn)&&saved.turn>=0?saved.turn%sequence.length:0;
 let promptsOn=saved.promptsOn!==false;
 let task='plain',targets=[],tiles=[],slots=[],fixed=[],ask='',pairFrom='',example=false,picturePending=false;
 const promptPlayer=new Audio();
 promptPlayer.disableRemotePlayback=true;
-const cueOK=id=>!!(id&&promptsOn&&voiceLevel&&typeof INSTRUCTIONS!=='undefined'&&INSTRUCTIONS[id]);
+const promptClip=id=>(typeof INSTRUCTIONS!=='undefined'&&INSTRUCTIONS[id])||
+ (typeof QUESTIONS!=='undefined'&&QUESTIONS[id]);
+const cueOK=id=>!!(id&&promptsOn&&voiceLevel&&promptClip(id));
 function stopPrompt(){
  if(promptPlayer.hasAttribute('src')){
   promptPlayer.pause();promptPlayer.removeAttribute('src');promptPlayer.load()
@@ -1448,11 +1503,14 @@ function stopPrompt(){
 function playInstruction(id=ask){
  if(!cueOK(id)||document.hidden)return;
  stopReaction();
- const clip=INSTRUCTIONS[id];
+ const clip=promptClip(id);
  promptPlayer.dataset.abc=String(id.startsWith('abc/'));
  promptPlayer.src=(clip.startsWith('T2dnUw')?'data:audio/ogg;base64,':'data:audio/mpeg;base64,')+clip;
  promptPlayer.playbackRate=1;promptPlayer.volume=voiceLevel/100;
  promptPlayer.play().catch(err=>{
+  if(err.name!=='AbortError'&&id===ask&&picturePending&&task==='listen'){
+   listenFailed=true;say()
+  }
   if(err.name!=='AbortError'&&id===ask&&task==='word'&&!done()){
    example=true;update()
   }
@@ -1463,7 +1521,11 @@ function showTask(){
  const hideArt=!done()&&task==='word'&&!example&&cueOK(ask)&&!clue;
  $('listenShell').hidden=!hideArt;
  $('repeatTask').hidden=done()||!cueOK(ask)||hideArt;
- $('app').classList.toggle('picking',picturePending);$('quiz').hidden=!picturePending;pool.hidden=picturePending||hideArt;
+ $('app').classList.toggle('picking',picturePending);
+ $('app').classList.toggle('showPicture',picturePending&&task==='reverse');
+ $('quiz').hidden=!picturePending;pool.hidden=(picturePending&&task!=='reverse')||hideArt;
+ $('pickCue').hidden=!picturePending||(task!=='read'&&task!=='duo');
+ if(revealPair)$('repeatTask').hidden=true;
  $('slots').hidden=picturePending;$('choices').hidden=picturePending;
  $('sample').disabled=picturePending;
  toggle('sample',example);
@@ -1482,7 +1544,8 @@ function move(delta,through=false){
  const i=seq[(pos+delta+seq.length)%seq.length];
  let kind='plain';
  if(through){
-  kind=sequence[turn];turn=(turn+1)%sequence.length;
+  // Offset the next pass so a word can appear in every kind of question.
+  kind=sequence[turn];turn=(turn+(pos===seq.length-1?2:1))%sequence.length;
   if(kind==='parts'&&!parts[words[i]])kind='word'
  }
  start(i,'',kind)
@@ -1497,8 +1560,10 @@ function createTask(kind){
  task=kind==='parts'&&!parts[w]?'plain':kind;
  if(task==='gaps'&&w.length<3)task='first';
  if(task==='word'&&!cueOK('word/'+w))task='plain';
- picturePending=task==='picture';fixed=[];ask='';
- example=outline&&['plain','picture','swap','wordCard'].includes(task);
+ picturePending=!custom&&matching.includes(task);fixed=[];ask='';
+ found=new Set();sought=task==='duo'?duoFor.get(w):[w];
+ listenFailed=task==='listen'&&!cueOK('picture/'+w);
+ example=outline&&(picturePending||['plain','swap','wordCard'].includes(task));
  const letters=Array.from(w);
  slots=letters.map((_,k)=>k);
  targets=letters;
@@ -1511,7 +1576,8 @@ function createTask(kind){
   ask=count===1?'gap':'gaps'
  }else if(task==='parts'){
   targets=parts[w];slots=targets.map((_,k)=>k);ask='parts'
- }else if(task==='word'||task==='picture')ask=task+'/'+w;
+ }else if(picturePending)ask=questionKey();
+ else if(task==='word')ask=task+'/'+w;
  else if(task==='first')ask='first/'+w[0];
  else if(task==='swap'||task==='wordCard')ask='word/'+w;
  tiles=[...targets];
@@ -1522,23 +1588,234 @@ function createTask(kind){
  order=mix(tiles.map((_,i)=>i));
  if(order.length>1&&order.map(i=>tiles[i]).join('')===targets.join(''))order.push(order.shift())
 }
+const riddles={
+ "КИТ":["Кто пускает фонтан в море?",["КОТ","МОРЖ","КРАБ"]],
+ "РЫБА":["У кого есть плавники и чешуя?",["КРАБ","ОСЬМИНОГ","МЕДУЗА"]],
+ "КРАБ":["Кто ходит боком и щёлкает клешнями?",["МОРЖ","АКУЛА","ТЮЛЕНЬ"]],
+ "СКАТ":["Кто похож на плоский ковёр с хвостом?",["КИТ","МЕДУЗА","КРАБ"]],
+ "АКУЛА":["У кого острые зубы в несколько рядов?",["ОСЬМИНОГ","КРАБ","МОРЖ"]],
+ "МОРЖ":["У кого два длинных клыка и ласты?",["ДЕЛЬФИН","КИТ","РЫБА"]],
+ "ТЮЛЕНЬ":["Кто хлопает ластами на льдине?",["ГРИБ","ПЧЕЛА","ОСЁЛ"]],
+ "МЕДУЗА":["Кто похож на прозрачный зонтик в море?",["КРАБ","АКУЛА","ТЮЛЕНЬ"]],
+ "ДЕЛЬФИН":["Кто выпрыгивает из моря и свистит?",["МЕДУЗА","СКАТ","КРАБ"]],
+ "ОСЬМИНОГ":["У кого восемь щупалец?",["КИТ","МОРЖ","КРАБ"]],
+ "КОТ":["Кто мяукает и мурлычет?",["КИТ","КОЗА","ПЁС"]],
+ "ПЁС":["Кто лает и виляет хвостом?",["КОТ","КОНЬ","ОВЦА"]],
+ "БЫК":["Кто мычит и носит рога?",["ОСЁЛ","СВИНЬЯ","ГУСЬ"]],
+ "КОЗА":["Кто блеет и носит бородку?",["КОТ","ПЁС","КОРОВА"]],
+ "ОВЦА":["У кого кудрявая шерсть для тёплых носков?",["КОТ","КОНЬ","ГУСЬ"]],
+ "КОНЬ":["Кто ржёт и скачет галопом?",["КОРОВА","КРОЛИК","КОТ"]],
+ "СВИНЬЯ":["Кто хрюкает и носит пятачок?",["КОЗА","ОВЦА","ОСЁЛ"]],
+ "КОРОВА":["Кто мычит и даёт молоко?",["ЛИСА","СЛОН","ЗЕБРА"]],
+ "КРОЛИК":["У кого длинные уши и короткий хвостик?",["КОНЬ","КОРОВА","КОЗА"]],
+ "ОСЁЛ":["Кто кричит «иа-иа»?",["КРОЛИК","ПЁС","КОТ"]],
+ "ЁЖ":["Кто сворачивается в колючий клубок?",["ВОЛК","ЕНОТ","ЗАЯЦ"]],
+ "ЛИСА":["У кого рыжая шубка и пушистый хвост?",["ЛОСЬ","СОВА","ЗАЯЦ"]],
+ "ЗАЯЦ":["Кто любит морковку и прыгает по лесу?",["СОВА","ВОЛК","ЖУК"]],
+ "БЕЛКА":["Кто прыгает по веткам и прячет орехи?",["ОЛЕНЬ","ЗАЯЦ","ВОЛК"]],
+ "ЛОСЬ":["У кого рога похожи на две лопаты?",["ЁЖ","ЕНОТ","ВОЛК"]],
+ "ВОЛК":["Кто воет на луну?",["СОВА","ЛОСЬ","БЕЛКА"]],
+ "ЕНОТ":["У кого тёмная маска и полосатый хвост?",["МЕДВЕДЬ","ЗАЯЦ","ВОЛК"]],
+ "МЕДВЕДЬ":["Кто зимой спит в берлоге?",["ЁЖ","ЛИСА","ОЛЕНЬ"]],
+ "ОЛЕНЬ":["У кого ветвистые рога и копыта?",["СОВА","БЕЛКА","МЕДВЕДЬ"]],
+ "СОВА":["Кто ухает ночью и летает бесшумно?",["ЛИСА","ЖУК","ЕНОТ"]],
+ "ЛЕВ":["У кого пышная грива и громкий рык?",["ЛАМА","ПАНДА","ЖИРАФ"]],
+ "СЛОН":["У кого длинный хобот?",["ЖИРАФ","ЗЕБРА","НОСОРОГ"]],
+ "ТИГР":["У кого рыжая шубка в чёрную полоску?",["ЛЕВ","ПАНДА","ЖИРАФ"]],
+ "ЗЕБРА":["Кто похож на лошадку в чёрно-белую полоску?",["ТИГР","ПАНДА","ЛАМА"]],
+ "ЖИРАФ":["У кого самая длинная шея?",["БЕГЕМОТ","ЛЕВ","ПАНДА"]],
+ "ПАНДА":["Кто чёрно-белый и ест бамбук?",["СЛОН","ТИГР","ЛАМА"]],
+ "КОАЛА":["Кто живёт на дереве и ест листья эвкалипта?",["ЛЕВ","СЛОН","ЗЕБРА"]],
+ "ЛАМА":["Кто похож на пушистого верблюда без горба?",["ПАНДА","ТИГР","БЕГЕМОТ"]],
+ "БЕГЕМОТ":["У кого огромная пасть и короткие ноги?",["ЖИРАФ","ЛАМА","БАБОЧКА"]],
+ "НОСОРОГ":["У кого рог на носу?",["СЛОН","ЛЕВ","ЛАМА"]],
+ "ЖУК":["У кого шесть лапок и твёрдая спинка?",["МЯЧ","ЁЖ","ПЕТУХ"]],
+ "МУХА":["Кто жужжит и ходит по потолку?",["КОРОВА","ГУСЬ","ЗАЯЦ"]],
+ "ПЧЕЛА":["Кто собирает нектар и делает мёд?",["ЖУК","МУХА","БАБОЧКА"]],
+ "БАБОЧКА":["Кто раньше был гусеницей?",["ПЧЕЛА","ГУСЬ","ЖУК"]],
+ "ГУСЬ":["Кто гогочет «га-га-га»?",["УТКА","КУРИЦА","ВОРОНА"]],
+ "УТКА":["Кто крякает и плавает в пруду?",["ГУСЬ","ПЕТУХ","КУРИЦА"]],
+ "ПЕТУХ":["Кто по утрам кричит «кукареку»?",["ВОРОНА","ПОПУГАЙ","УТКА"]],
+ "КУРИЦА":["Кто кудахчет и высиживает цыплят?",["ВОРОНА","ПЕТУХ","ПОПУГАЙ"]],
+ "ПОПУГАЙ":["Какая яркая птица умеет говорить?",["КУРИЦА","УТКА","ГУСЬ"]],
+ "ВОРОНА":["Кто каркает «кар-кар»?",["ГУСЬ","ПОПУГАЙ","СОВА"]],
+ "ЛУК":["От чего на кухне слезятся глаза?",["МАК","ХЛЕБ","ГРИБ"]],
+ "МАК":["У какого цветка красные лепестки?",["ДУБ","ГРИБ","ЛУК"]],
+ "ГРИБ":["У кого в лесу есть шляпка и ножка?",["ЯБЛОКО","ЖУК","ДУБ"]],
+ "ЯБЛОКО":["Что растёт на яблоне?",["ГРУША","ВИШНЯ","БАНАН"]],
+ "ГРУША":["Какой фрукт похож на лампочку?",["ЯБЛОКО","ЛИМОН","ВИШНЯ"]],
+ "БАНАН":["Какой жёлтый фрукт похож на месяц?",["АРБУЗ","ЛИМОН","ВИШНЯ"]],
+ "АРБУЗ":["Что снаружи полосатое, а внутри красное?",["БАНАН","ДЫНЯ","ЯБЛОКО"]],
+ "ДЫНЯ":["Что похоже на сладкий жёлтый мяч?",["ВИШНЯ","ЛИМОН","ГРУША"]],
+ "ВИШНЯ":["У какой красной ягоды внутри косточка?",["ЛИМОН","ЯБЛОКО","БАНАН"]],
+ "ЛИМОН":["Какой жёлтый фрукт кислый на вкус?",["БАНАН","ДЫНЯ","ГРУША"]],
+ "СЫР":["Что делают из молока и режут ломтиками?",["СОК","ЯЙЦО","ХЛЕБ"]],
+ "СОК":["Что можно выжать из апельсина?",["ЧАЙ","МОЛОКО","МЁД"]],
+ "ЧАЙ":["Что заваривают в чайнике?",["СУП","СОК","МОЛОКО"]],
+ "МЁД":["Что пчёлы хранят в сотах?",["ЧАЙ","СЫР","СОК"]],
+ "ХЛЕБ":["Из чего делают сухарики?",["ЯЙЦО","МЁД","СЫР"]],
+ "СУП":["Что едят ложкой из глубокой тарелки?",["ХЛЕБ","ЯЙЦО","ПИЦЦА"]],
+ "ТОРТ":["На чём зажигают свечи в день рождения?",["СЫР","ПИЦЦА","ХЛЕБ"]],
+ "ЯЙЦО":["Из чего вылупляется цыплёнок?",["ТОРТ","МОЛОКО","СЫР"]],
+ "МОЛОКО":["Какой белый напиток даёт корова?",["СОК","МЁД","ЧАЙ"]],
+ "ПИЦЦА":["Что пекут с сыром и режут на треугольники?",["ЯЙЦО","СУП","ЧАЙ"]],
+ "ДУБ":["На каком дереве растут жёлуди?",["ЁЛКА","МАК","ГРИБ"]],
+ "ЛУНА":["Что на небе бывает то кругом, то месяцем?",["СОЛНЦЕ","ДУБ","ДОЖДЬ"]],
+ "ТУЧА":["Откуда на землю падают капли дождя?",["ЛУНА","СНЕГ","ЗВЕЗДА"]],
+ "ДОЖДЬ":["Что стучит каплями по крыше?",["СНЕГ","РАДУГА","ГОРА"]],
+ "СНЕГ":["Из чего зимой лепят снеговика?",["ДОЖДЬ","СОЛНЦЕ","ТУЧА"]],
+ "ЁЛКА":["Какое дерево украшают к Новому году?",["ДУБ","МАК","ГРИБ"]],
+ "СОЛНЦЕ":["Что встаёт утром и греет днём?",["ЛУНА","РАДУГА","СНЕГ"]],
+ "ГОРА":["У чего вершина бывает в снегу даже летом?",["МЯЧ","ТУЧА","ЛУНА"]],
+ "ЗВЕЗДА":["Что мерцает ночью на небе?",["РАДУГА","СНЕГ","ДУБ"]],
+ "РАДУГА":["Какая разноцветная дуга бывает после дождя?",["ТУЧА","СОЛНЦЕ","ЁЛКА"]],
+ "ДОМ":["У чего есть крыша, окна и дверь?",["ЗОНТ","МЯЧ","КЛЮЧ"]],
+ "МЯЧ":["Что можно подбросить и отбить ногой?",["КЛЮЧ","ШАПКА","ЩЁТКА"]],
+ "ЮЛА":["Какая игрушка крутится на одной ножке?",["МЯЧ","КУБИК","ЗОНТ"]],
+ "ШАР":["Что надувают и держат за ниточку?",["МЯЧ","ЧАСЫ","КУБИК"]],
+ "КУБИК":["У какой игрушки шесть квадратных граней?",["ЮЛА","МЯЧ","ШАР"]],
+ "ЩЁТКА":["Чем чистят зубы?",["КЛЮЧ","ЗОНТ","ШАПКА"]],
+ "ЗОНТ":["Что раскрывают над головой в дождь?",["ШАР","КУБИК","ЧАСЫ"]],
+ "КЛЮЧ":["Чем открывают замок на двери?",["ЩЁТКА","ЮЛА","ШАПКА"]],
+ "ЧАСЫ":["Что тикает и показывает время?",["КЛЮЧ","ЩЁТКА","МЯЧ"]],
+ "ШАПКА":["Что надевают на голову зимой?",["МЯЧ","ЧАСЫ","ЗОНТ"]],
+ "МАШИНА":["У чего четыре колеса и руль?",["РАКЕТА","ЛОДКА","ПОЕЗД"]],
+ "ЛОДКА":["На чём плывут и гребут вёслами?",["РАКЕТА","ПОЕЗД","САНКИ"]],
+ "РАКЕТА":["На чём летят в космос?",["САМОЛЁТ","МАШИНА","ПОЕЗД"]],
+ "ПОЕЗД":["Что едет по рельсам с вагонами?",["АВТОБУС","ТАКСИ","ТРАКТОР"]],
+ "САМОЛЁТ":["Что летит в небе с крыльями и мотором?",["РАКЕТА","АВТОБУС","ЛОДКА"]],
+ "ТРАКТОР":["Какая машина пашет поле?",["ТАКСИ","ПОЕЗД","АВТОБУС"]],
+ "ТАКСИ":["Какую машину вызывают для поездки за деньги?",["РАКЕТА","САНКИ","ЛОДКА"]],
+ "РУЛЬ":["Что поворачивает водитель руками?",["КЛЮЧ","ШАПКА","ЮЛА"]],
+ "САНКИ":["На чём зимой катаются с горки?",["ЛОДКА","ПОЕЗД","РАКЕТА"]],
+ "АВТОБУС":["Что везёт много людей от остановки до остановки?",["ТАКСИ","САНКИ","РАКЕТА"]]
+};
+const duos=[["КИТ","РЫБА"],["КРАБ","СКАТ"],["АКУЛА","МОРЖ"],["ТЮЛЕНЬ","ДЕЛЬФИН"],["МЕДУЗА","ОСЬМИНОГ"],["КОТ","ПЁС"],["БЫК","КОНЬ"],["КОЗА","ОВЦА"],["СВИНЬЯ","КОРОВА"],["КРОЛИК","ОСЁЛ"],["ЁЖ","БЕЛКА"],["ЛИСА","ЗАЯЦ"],["ЛОСЬ","ОЛЕНЬ"],["ВОЛК","МЕДВЕДЬ"],["ЕНОТ","СОВА"],["ЛЕВ","ТИГР"],["СЛОН","ЖИРАФ"],["ЗЕБРА","ЛАМА"],["ПАНДА","КОАЛА"],["БЕГЕМОТ","НОСОРОГ"],["ЖУК","МУХА"],["ПЧЕЛА","БАБОЧКА"],["ГУСЬ","УТКА"],["ПЕТУХ","КУРИЦА"],["ПОПУГАЙ","ВОРОНА"],["ЛУК","ГРИБ"],["МАК","ВИШНЯ"],["ЯБЛОКО","ГРУША"],["БАНАН","ЛИМОН"],["АРБУЗ","ДЫНЯ"],["СЫР","ХЛЕБ"],["СОК","МОЛОКО"],["ЧАЙ","МЁД"],["СУП","ЯЙЦО"],["ТОРТ","ПИЦЦА"],["ДУБ","ЁЛКА"],["ЛУНА","ЗВЕЗДА"],["ТУЧА","ДОЖДЬ"],["СНЕГ","ГОРА"],["СОЛНЦЕ","РАДУГА"],["ДОМ","КЛЮЧ"],["МЯЧ","ШАР"],["ЮЛА","КУБИК"],["ЩЁТКА","ШАПКА"],["ЗОНТ","ЧАСЫ"],["МАШИНА","РУЛЬ"],["ЛОДКА","САНКИ"],["РАКЕТА","САМОЛЁТ"],["ПОЕЗД","ТРАКТОР"],["АВТОБУС","ТАКСИ"]];
+// Matching stays on the word board. Only a completely spelled word earns a star.
+const matching=['picture','read','reverse','duo','riddle','listen'];
+const family=name=>words.filter((_,k)=>Math.floor(k/10)===Math.floor(words.indexOf(name)/10));
+const duoFor=new Map(duos.flatMap(p=>p.map(name=>[name,p])));
+const lastPositions=new Map();
+let sought=[],found=new Set(),typed='',revealPair=0,listenFailed=false;
+function questionKey(){
+ if(task==='duo')return 'duo/'+sought[0];
+ if(task==='riddle')return 'riddle/'+w;
+ if(task==='read'||task==='reverse')return task;
+ return 'picture/'+w
+}
+function questionText(){
+ if(clue)return 'Вот '+sought.find(name=>!found.has(name));
+ switch(task){
+ case 'read':return 'Выбери картинку';
+ case 'reverse':return 'Выбери слово';
+ case 'riddle':return riddles[w][0];
+ case 'listen':if(cueOK(ask)&&!listenFailed)return 'Послушай и выбери';break;
+ case 'duo':return found.size===2?'Нашлись обе!':found.size===1?'Найди вторую картинку':'Найди обе картинки'
+ }
+ return 'Где '+w+'?'
+}
+function optionsForWord(){
+ // Prefer minimal pairs, then other words with the same initial or length.
+ const neighbours=twins.flatMap(([a,b])=>w===a?[b]:w===b?[a]:[]);
+ const first=words.filter(n=>n[0]===w[0]&&n!==w);
+ const sameSize=words.filter(n=>n.length===w.length&&n!==w);
+ const list=task==='reverse'?[...neighbours,...mix(first.filter(n=>n.length===w.length)),...mix(sameSize),...first]:
+   [...neighbours.filter(name=>words.includes(name)),...mix(first),...mix(sameSize)];
+ return [...new Set([w,...list,...mix(family(w))])].slice(0,3)
+}
+function shuffledCards(){
+ let cards;
+ if(task==='read'||task==='reverse')cards=optionsForWord();
+ else if(task==='riddle')cards=[w,...mix([...riddles[w][1]]).slice(0,2)];
+ else{
+  const fillers=mix(family(w).filter(name=>!sought.includes(name)));
+  const count=task==='duo'?6:task==='listen'?4:3;
+  cards=[...sought,...fillers.slice(0,count-sought.length)]
+ }
+ mix(cards);
+ // A replay of this question must not put its answer back in the same spot.
+ const tag=task+'/'+(task==='duo'?sought[0]:w);
+ const positions=()=>cards.map((v,i)=>sought.includes(v)?i:'').join('.');
+ if(positions()===lastPositions.get(tag))cards.push(cards.shift());
+ lastPositions.set(tag,positions());
+ return cards
+}
 function pictureChoices(){
- const quiz=$('quiz');quiz.replaceChildren();
+ const quiz=$('quiz'),banner=$('pickCue');
+ quiz.replaceChildren();banner.replaceChildren();typed='';
  if(!picturePending)return;
- const set=mix(all.filter(k=>k!==index&&Math.floor(k/10)===Math.floor(index/10))).slice(0,2);
- for(const i of mix([index,...set])){
-  const n=document.createElement('button');n.type='button';n.dataset.id=i;n.innerHTML=draw(words[i]);
-  n.setAttribute('aria-label',words[i]);
-  n.onclick=()=>{
-   if(!picturePending)return;
-   if(i!==index){hint(true);return}
-   stopReaction();clearClue();picturePending=false;ask='word/'+w;
-   fx.play('stars','answer',0,1,.65);update();arrive()
-  };
+ const reverse=task==='reverse';
+ quiz.setAttribute('aria-label',reverse?'Выбери слово':task==='duo'?'Найди обе картинки':'Выбери картинку');
+ quiz.dataset.kind=task;
+ if(task==='read'||task==='duo'){
+  for(const name of sought){
+   const el=document.createElement('span');el.dataset.word=name;el.textContent=name;
+   banner.append(el)
+  }
+  banner.className=task;
+  banner.style.setProperty('--length',Math.max(...sought.map(w=>w.length)))
+ }
+ for(const name of shuffledCards()){
+  const n=document.createElement('button');n.type='button';
+  n.dataset.id=words.indexOf(name);n.dataset.word=name;
+  if(reverse)n.textContent=name;
+  else n.innerHTML=BASE+'<g class="actor">'+ART[name]+'</g></svg>';
+  n.setAttribute('aria-label',name);
+  n.onclick=()=>pickCard(n);
   quiz.append(n)
  }
+ quiz.style.setProperty('--longest',Math.max(...[...quiz.children].map(c=>c.dataset.word.length)));
+ for(const [i,n] of [...quiz.children].entries())effect(n,[{opacity:.5,scale:'.93'},{opacity:1,scale:'1'}],195,26*i)
+}
+function moveCard(n,name){
+ const svg=n.querySelector('svg');
+ if(quietUI||!svg?.animate){fx.play('stars','answer',0,1,.65);return}
+ const animal=words.indexOf(name)<50;
+ if(animal)story(svg,name);else animateItem(svg,name);
+ fx.play(animal?name:'stars','picture',0,1,.78);
+ storyTimer=setTimeout(stopReaction,animal?FILM_MS:ITEM_MS)
+}
+function finishMatch(){
+ clearTimeout(revealPair);revealPair=0;
+ stopReaction();clearClue();picturePending=false;ask='word/'+w;
+ update();arrive();
+ if(document.hidden||document.querySelector('dialog[open]')||!$('seaLayer').hidden||!$('cinema').hidden)return;
+ if(task!=='duo'&&!quietUI)react(task==='listen');
+ else{
+  fx.play('stars','answer',0,1,.65);
+  if(task==='listen'&&mom.active())mom.acknowledge()
+ }
+}
+function pickCard(n){
+ const name=n.dataset.word;
+ if(!picturePending||!n.isConnected||found.has(name)||revealPair)return;
+ typed='';stopReaction();clearClue();
+ if(!sought.includes(name)){hint(true);return}
+ found.add(name);
+ if(task!=='duo'){finishMatch();return}
+ n.classList.add('found');n.disabled=true;
+ n.setAttribute('aria-label',name+', найдено');
+ const title=[...$('pickCue').children].find(s=>s.dataset.word===name);
+ title.classList.add('found');pop(title);moveCard(n,name);
+ if(found.size===sought.length){
+  // Let both checkmarks be seen. Navigation cancels this callback.
+  revealPair=setTimeout(finishMatch,quietUI?260:940)
+ }
+ update()
+}
+function cardKey(c){
+ const pool=[...$('quiz').children].filter(n=>!n.disabled);
+ const fromPrefix=p=>pool.filter(n=>n.dataset.word.startsWith(p));
+ let options=fromPrefix(typed+c);
+ if(!options.length){typed='';options=fromPrefix(c)}
+ if(!options.length){hint(true);return}
+ typed+=c;
+ const match=options.find(n=>n.dataset.word===typed);
+ if(match||(typed.length===1&&options.length===1))(match||options[0]).click();
+ else options[0].focus()
 }
 function start(i,name='',kind='plain',from=''){
+ clearTimeout(revealPair);revealPair=0;
  cancelDrag();clearClue();leavePicture();endParty();clearFeedback();
  index=i;custom=name;w=custom||words[i];picked=[];pairFrom=from;
  createTask(kind);
@@ -1578,14 +1855,14 @@ function done(){return !!targets.length&&!picturePending&&picked.length===target
 function say(){
  let text='Собери слово по буквам';
  if(done())text=team?'Ура! Вы собрали слово!':'Ура! Рома, получилось!';
- else if(picturePending)text='Где '+w+'?';
+ else if(picturePending)text=questionText();
  else if(task==='parts')text=picked.length?'Выбери следующий слог':'Собери слово по слогам';
  else if(task==='gaps')text=targets.length===1?'Вставь букву':'Верни пропущенные буквы';
  else if(task==='first'&&!picked.length)text='Найди букву '+w[0];
  else if(task==='word'&&!picked.length)text=cueOK(ask)&&!example?'Собери слово на слух':'Собери слово по картинке';
  else if(task==='swap'&&!picked.length)text=pairFrom+'  →  '+w;
  else if(picked.length)text='Выбери следующую букву';
- if(clue&&!done())text=picturePending?'Вот '+w:task==='parts'?'Нужен слог '+targets[picked.length]:'Нужна буква '+targets[picked.length];
+ if(clue&&!done()&&!picturePending)text=task==='parts'?'Нужен слог '+targets[picked.length]:'Нужна буква '+targets[picked.length];
  if(team&&!done()){
   const who=picked.length%2?'Ход папы':'Ход Ромы';
   text=task==='plain'&&!clue?who:who+' · '+text
@@ -1647,7 +1924,7 @@ function update(){
  });
  $('app').classList.toggle('won',finished);
  $('board').classList.toggle('done',finished);$('rack').hidden=finished;$('reward').hidden=!finished;
- $('hint').disabled=finished;$('undo').disabled=!count;
+ $('hint').disabled=finished||!!revealPair;$('undo').disabled=!count;
  $('tally').textContent=seen.size+' из 100';
  if(finished)winChoices();
  showTask();say()
@@ -1657,12 +1934,13 @@ function clearClue(){
  for(const el of $('quiz').children)el.classList.remove('lit')
 }
 function hint(retry=false){
- if(done())return;
+ if(done()||revealPair)return;
+ typed='';
  if(retry!==true||!mom.retry('hint'))fx.play('hint','hint');
  clearClue();clue=true;update();
  if(picturePending){
-  const n=$('quiz').querySelector('[data-id="'+index+'"]');
-  n.classList.add('lit');pop(n)
+  const n=[...$('quiz').children].find(b=>sought.includes(b.dataset.word)&&!found.has(b.dataset.word));
+  if(n){n.classList.add('lit');pop(n)}
  }else guide();
  hintTimer=setTimeout(()=>{clearClue();update()},4100)
 }
@@ -1679,6 +1957,7 @@ function choose(k,origin=null){
  if(!n||n.textContent!==targets[picked.length]){hint(true);if(origin&&n)revertTile(n,origin);return}
  let originRect=origin||n.getBoundingClientRect();
  const slot=$('slots').children[slots[picked.length]];
+ if(!picked.length&&matching.includes(task))stopReaction();
  clearClue();picked.push(k);
  if(task==='first'&&picked.length===1){ask='';stopPrompt()}
  fx.stop('hint');fx.stop('aim');
@@ -1761,7 +2040,11 @@ window.addEventListener('pointerup',e=>{
 });
 window.addEventListener('pointercancel',cancelDrag);
 window.addEventListener('blur',cancelDrag);
-$('hint').onclick=()=>hint();$('undo').onclick=undo;$('again').onclick=()=>{fx.clear();start(index,custom);if(!mom.retry('shuffle',true))fx.play('shuffle','turn')};
+$('hint').onclick=()=>hint();$('undo').onclick=undo;$('again').onclick=()=>{
+ fx.clear();
+ if(matching.includes(task)){start(index,custom,task);return}
+ start(index,custom);if(!mom.retry('shuffle',true))fx.play('shuffle','turn')
+};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('forward').onclick=()=>move(1,true);
 GROUPS.forEach((g,i)=>$('category').add(new Option(g,i)));
 let filtering=false,letter='';
@@ -1841,7 +2124,9 @@ const alphabet='ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБ
 window.addEventListener('keydown',e=>{
  if(!intro.hidden||!seaLayer.hidden||!$('cinema').hidden||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||drag)return;
  if(e.repeat){if(e.key!=='Tab')e.preventDefault();return}
- if(e.key==='ArrowRight')move(1);
+ if(picturePending&&/^[1-6]$/.test(e.key)){
+  $('quiz').children[Number(e.key)-1]?.click()
+ }else if(e.key==='ArrowRight')move(1);
  else if(e.key==='ArrowLeft')move(-1);
  else if(e.key==='Backspace')undo();
  else if(e.key==='Enter'||e.key===' '){
@@ -1852,8 +2137,7 @@ window.addEventListener('keydown',e=>{
   if(!/^[А-ЯЁ]$/.test(c))c=alphabet[codes.indexOf(e.code)];
   if(!c||done())return;
   if(picturePending){
-   const b=[...$('quiz').children].find(b=>words[+b.dataset.id][0]===c);
-   if(b)b.click();else hint(true)
+   cardKey(c)
   }else{
    const next=targets[picked.length];
    const k=order.findIndex((a,k)=>tiles[a][0]===c&&tiles[a]===next&&!picked.includes(k));
@@ -1953,7 +2237,8 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   else window.addEventListener('load',prepareOffline,{once:true});
 }
 </script>
-<script async src="./tasks-ru.js" onload="showTask()"></script>
+<script async src="./tasks-ru.js" onload="showTask();say()"></script>
+<script async src="./questions-ru.js" onload="showTask();say()"></script>
 <script async fetchpriority="low" src="./voice-ru.js"></script>
 <script defer fetchpriority="low" id="cartoonAudio" src="./director-audio.js"></script>
 <script src="./director.js"></script>
