@@ -760,11 +760,12 @@ function badges(){
  }))
 }
 function audioBadge(){
- const off=muted||noAudio||!(fxLevel||voiceLevel);
+ const hasSound=fxLevel||(narrator&&voiceLevel);
+ const off=muted||noAudio||!hasSound;
  $('movieMute').innerHTML=speakerIcon(off);
  $('movieMute').setAttribute('aria-label',off?'Включить звук мультфильмов':'Выключить звук мультфильмов');
  $('movieMute').title=$('movieMute').getAttribute('aria-label');
- $('movieMute').disabled=!(fxLevel||voiceLevel)||noAudio;
+ $('movieMute').disabled=!hasSound||noAudio;
  if($('movieMute').disabled)$('movieMute').title=noAudio?'Звук не загрузился':'Громкость в настройках игры выключена'
 }
 function label(repeat=false){
@@ -779,12 +780,13 @@ function label(repeat=false){
 function warm(){
  if(!ready||muted)return;
  const key='film'+choice;
- SOUNDS[key]=cartoonScores[choice];fx.prepare?.(key,cartoonVoices[choice])
+ SOUNDS[key]=cartoonScores[choice];fx.prepare?.(key,narrator?cartoonVoices[choice]:null)
 }
 function sound(){
  if(muted||!ready||document.hidden)return;
  const key='film'+choice,data=cartoonVoices[choice];
  warm();
+ if(!narrator){fx.play(key,'picture');return}
  if(fx.scene?.(voicePlayer,data,voiceLevel,key,0,1))return;
  fx.play(key,'picture');
  if(voiceLevel){
