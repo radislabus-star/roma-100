@@ -304,6 +304,81 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 @media(max-height:360px) and (max-width:469px){#hearMama{top:12%;left:89%;width:40px}}
 #hearMama i{bottom:61%;z-index:-1}
 @media(max-height:760px){#settings[open]{gap:7px}#mix{gap:3px;padding-block:5px}}
+/* The word, tile gestures and celebration keep the same places in every task. */
+#cueRow{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;position:relative}
+#cueRow #repeatTask{border-radius:50%;height:clamp(36px,5.4vh,50px);width:clamp(36px,5.4vh,50px);min-height:0;min-width:0;padding:0;color:#a6ffe4;background:#0a415f91}
+#cueRow #repeatTask svg{width:63%;height:63%;fill:currentColor}
+#board[data-task=gaps]{--cols:var(--pieces)}
+#board .box.fixed{background:#154462;border-color:#6292a7;color:#e1fbff}
+#board.done .fixed{background:#0a4553;border-color:#89edda}
+#board .box.flipped{border-color:var(--mint);color:var(--mint)}
+#board.chunks{--unit:min(19.5vh,166px,calc((93vw + var(--space))/var(--n) - var(--space)));--key:min(12vh,95px)}
+#board.chunks .box,#board.chunks .key{width:var(--unit);font-size:min(6vh,calc(var(--unit)*.41));border-radius:min(2.4vh,17px)}
+#board.chunks [data-len="3"]{font-size:min(5.5vh,calc(var(--unit)*.345))}
+#board.chunks [data-len="4"]{font-size:min(5vh,calc(var(--unit)*.29))}
+#board.chunks #rack{grid-template-columns:repeat(var(--n),var(--unit));padding-bottom:10px}
+#board.chunks .key{position:relative;border-radius:min(2.4vh,17px) min(2.4vh,17px) 9px 9px}
+#board.chunks .key:after{content:"";position:absolute;inset:auto 0 -.31em;height:.34em;min-height:10px;background:radial-gradient(circle closest-side,#93bfda 35%,#072942 48% 94%,transparent 100%) left 14% center/28% 100% no-repeat,radial-gradient(circle closest-side,#93bfda 35%,#072942 48% 94%,transparent 100%) right 14% center/28% 100% no-repeat;pointer-events:none}
+#board.chunks #rack{border-bottom:3px solid #8ccde278}
+#another{display:flex;gap:inherit}
+#reward.varied{gap:clamp(7px,1vw,14px)}
+#reward.varied button{padding-inline:clamp(10px,2vw,24px)}
+#reward #another button{background:#145672;color:#adffec;border-color:#66ecc9;white-space:nowrap;box-shadow:0 3px 0 #05223e}
+#quiz{position:absolute;inset:0 max(13%,calc(50% - 35vh));align-items:center;display:flex;gap:clamp(6px,1.3vw,16px);justify-content:center}
+#quiz button{height:min(98%,23vw);width:31%;max-width:26vh;min-width:0;padding:0;background:linear-gradient(152deg,#39aec18c,#0d3d5baa);box-shadow:inset 0 3px 1px #ffffff18,0 6px 0 #09294277;border:2px solid #afe6f378;border-radius:clamp(16px,3vw,28px)}
+#quiz svg{width:100%;height:97%;filter:drop-shadow(0 6px 2px #001c3d31);pointer-events:none}
+#quiz button.lit{background:#136257;outline:4px solid var(--sun)}
+#board.puzzle #message{font-size:clamp(22px,4.1vh,38px);font-weight:850;color:#fff4af}
+#listenShell{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(51vw,35vh,250px);aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:radial-gradient(ellipse at 42% 26%,#3bb9c6,#0b5479 70%);border:3px solid #91e8ef;box-shadow:inset 0 6px 2px #c7ffff42,0 9px 0 #073355,0 0 0 12px #80fbff18;color:#fff4cb}
+#listenShell svg{width:62%;height:62%;fill:currentColor}
+#showABC{font-weight:850;letter-spacing:.08em;color:#94ffe4}
+#abc{display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(4px,.75vw,9px);overflow-y:auto;min-height:45px;flex-shrink:0;max-height:34vh;padding:3px 3px 6px}
+#abc button{min-width:0;min-height:38px;height:clamp(38px,6.1vh,62px);padding:0;background:linear-gradient(#fff3,#fff0),var(--c);box-shadow:0 3px 0 var(--shade);border:0;border-radius:12px;color:var(--ink);font-weight:850;font-size:clamp(18px,3.8vh,29px)}
+#abc button[aria-pressed=true]{background:#053d58;color:#fff5cb;box-shadow:0 0 0 3px #fff3a8}
+.card mark{background:transparent;color:var(--sun);border-bottom:2px solid}
+#library #filters select{min-width:0}
+@media(max-width:680px){
+ #quiz{inset:0 4% 12%}
+ #app.picking #prev,#app.picking #next{top:78%}
+ #quiz button{height:min(58%,32vw);width:32%;max-width:29vh}
+ #reward.varied{gap:7px}
+ #reward.varied button{padding-inline:10px;font-size:clamp(13px,3.7vw,17px)}
+ #reward.varied svg{display:none}
+ #reward.twoSwaps button{font-size:clamp(12px,3.5vw,16px);padding-inline:7px;min-width:0}
+ #abc{grid-template-columns:repeat(8,1fr);gap:6px}
+ #abc button{height:clamp(36px,5.2vh,51px);min-height:34px;border-radius:9px;font-size:21px}
+}
+@media(max-width:520px){
+ #filters select{flex:auto}
+ #abc{grid-template-columns:repeat(7,1fr);max-height:min(34vh,239px)}
+ #library[open]{gap:9px}
+ #reward.varied button{padding-inline:9px}
+ #reward.twoSwaps button{padding-inline:6px}
+ #cueRow #message{font-size:clamp(13px,3.72vw,17px)}
+}
+@media(max-width:355px){
+ #filters select{width:96px}
+ #reward.varied{gap:5px}
+ #reward.varied button{font-size:13px;padding-inline:7px}
+ #reward.twoSwaps button{font-size:12px;padding-inline:5px}
+}
+@media(max-height:480px){
+ #cueRow{position:static}
+ #cueRow #repeatTask{position:absolute;bottom:calc(100% + 1px);right:6%;z-index:2}
+ #board.chunks{--unit:min(23vh,calc((94vw + var(--space))/var(--n) - var(--space)));--key:13vh}
+ #board.chunks #rack{padding-bottom:6px;border-bottom-width:2px}
+ #board.chunks .key:after{bottom:-6px}
+ #abc{grid-template-columns:repeat(11,1fr);max-height:24vh;gap:6px}
+ #abc button{height:34px;min-height:32px;font-size:19px}
+ #library[open]{padding:10px;gap:7px}
+ #quiz{inset:0 17% 8%}
+ #app.picking #prev,#app.picking #next{top:50%}
+ #quiz button{height:min(90%,21vw)}
+ #reward.varied button{font-size:14px}
+}
+.swapTile{position:fixed;transform-style:preserve-3d;pointer-events:none}
+.swapTile span{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border-radius:22%;background:#114f6d;border:2px solid #d5faff;color:#ffde83;font-weight:850}
+.swapTile span+span{background:#75f2da;color:#07394d;transform:rotateY(180deg)}
 </style>
 <link rel="stylesheet" href="./director.css"></head>
 <body class="welcoming">
@@ -354,6 +429,8 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
     <path d="M40 43L19 34M46 28L37 13M440 43L461 34M434 28L443 13" stroke="#ffed94" stroke-width="7"/>
    </svg>
   </div>
+  <div id="quiz" role="group" aria-label="Выбери картинку" hidden></div>
+  <button type="button" id="listenShell" aria-label="Послушать слово ещё раз" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 23H18L34 10V54L18 41H7Z"/><path d="M42 22Q51 32 42 42M50 14Q67 32 50 50" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button>
   <div id="pool" tabindex="0" role="button" aria-label="Оживить картинку со звуком">
    <div id="hero" role="img"></div>
   </div>
@@ -362,11 +439,12 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  </div>
  <div id="board">
   <div id="slots" aria-label="Слово"></div>
-  <div id="message" aria-live="polite" aria-atomic="true"></div>
+  <div id="cueRow"><button id="repeatTask" aria-label="Повторить задание" type="button" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 23H18L34 10V54L18 41H7Z"/><path d="M42 22Q51 32 42 42M50 14Q67 32 50 50" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button><div id="message" aria-live="polite" aria-atomic="true"></div></div>
   <div id="choices">
    <div id="rack" role="group" aria-label="Буквы"></div>
    <div id="reward" hidden>
     <button id="again"><i data-icon="reset"></i>Ещё раз</button>
+    <span id="another" hidden></span>
     <button id="forward" class="cta">Дальше<i data-icon="right"></i></button>
    </div>
   </div>
@@ -424,10 +502,12 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 <dialog id="library" aria-labelledby="galleryTitle">
  <div class="head"><h2 id="galleryTitle">Все слова</h2><button id="own"><i class="optional" data-icon="plus"></i>Своё слово</button><button class="sq close" aria-label="Закрыть"><i data-icon="x"></i></button></div>
  <div id="filters">
+  <button id="showABC" type="button" aria-pressed="false" aria-label="Живой алфавит">АБВ</button>
   <select id="category" aria-label="Тема"><option value="-1">Все темы</option></select>
   <button id="short" aria-pressed="false">2–3 буквы</button>
   <button id="surprise"><i data-icon="dice"></i>Наугад</button>
  </div>
+ <div id="abc" role="group" aria-label="Русский алфавит" hidden></div>
  <div id="cards"></div>
 </dialog>
 <dialog id="settings" class="small" aria-labelledby="settingsTitle">
@@ -443,13 +523,14 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
     <span id="momNumber">Слушать</span>
    </button>
   </div>
+  <button class="option" id="taskVoice" type="button"><span class="switchLabel">Голос заданий<small>Диктор читает задания и буквы</small></span><span class="switch"></span></button>
   <button class="option" id="narrator" type="button"><span class="switchLabel">Голос диктора<small>Картинки и мультики</small></span><span class="switch"></span></button>
   <button class="option" id="crowd"><span>Аплодисменты</span><span class="switch"></span></button>
  </div>
  <button class="option" id="pairing"><span><i data-icon="team"></i>Вдвоём с папой</span><span class="switch"></span></button>
  <button class="option" id="dark"><span><i data-icon="moon"></i>Ночное море</span><span class="switch"></span></button>
  <button id="expand"><i data-icon="full"></i><span>Во весь экран</span></button>
- <p id="info">Нажимайте или перетаскивайте буквы по порядку. В режиме «Вдвоём» первую ставит Рома, вторую папа. Коснитесь картинки, чтобы она ожила. Нажмите «Слушать», чтобы услышать записи мамы. У диктора синтетический голос. Если его включить, к аплодисментам добавится «Ура!».</p>
+ <p id="info">Нажимайте или перетаскивайте буквы по порядку. В режиме «Вдвоём» первую ставит Рома, вторую папа. Коснитесь картинки, чтобы она ожила. «Дальше» меняет задания. Стрелки у картинки открывают слова по порядку. В «Все слова» нажмите «АБВ» и выберите букву. Задания и сценки озвучивает синтетический диктор.</p>
  <p id="storage"></p>
  <div id="places"><button id="fromWords"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13H32V30Q32 33 29 33H7Q4 33 4 30ZM4 13L2 7 28 1 30 7ZM10 6L15 10M20 3L25 7"/><path d="M15 18V28L24 23Z" fill="currentColor" stroke-width="1"/></svg>Мультики</button><a class="link" href="Roma-Sea.html"><i data-icon="waves"></i>Ромино море</a></div>
 </dialog>
@@ -463,6 +544,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 <script src="./voice-ru.js"></script>
 <script src="./mama.js"></script>
 <script src="./sounds.js"></script>
+<script src="./tasks-ru.js"></script>
 <script>
 'use strict';
 const GROUPS=["В море", "На ферме", "В лесу", "В зоопарке", "С крыльями", "Урожай", "За столом", "Природа", "Дома", "В пути"];
@@ -485,6 +567,21 @@ const icons={
 };
 const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon));
+// Bonus pictures used by the alphabet and the one-letter word swaps.
+const dotFace=(x,y)=>'<g class="blink" transform="translate('+x+' '+y+')"><ellipse rx="5" ry="7" fill="#163048"/><circle cx="-1" cy="-2" r="1.7" fill="white"/></g>';
+const smileAt=(x,y)=>'<g transform="translate('+x+' '+y+')">'+dotFace(-18,0)+dotFace(18,0)+'<path d="M-7 7Q0 17 7 7" stroke="#17304C" stroke-width="3.6" fill="none"/></g>';
+const bonusArt={
+ 'СОМ':'<path d="M37 -4Q84 -52 107 -42Q113 -30 96 1Q112 31 105 40Q75 45 37 10" fill="#F4B045"/><path d="M-70 -12Q-27 -82 23 -43L21 -6" fill="#62CBA8"/><path d="M-90 6C-91 -58 8 -55 82 0C11 73 -87 50 -90 6" fill="url(#p4199E6)"/><path d="M-85 21Q-28 37 64 10Q-27 79 -85 21" fill="#ADEBE1"/><path d="M-5 5Q42 -7 33 33Q17 40 -5 5" fill="#F8AF52"/><g fill="#ACE9DD"><circle cx="7" cy="-21" r="5"/><circle cx="22" cy="-13" r="4"/><circle cx="37" cy="-5" r="3"/></g>'+smileAt(-49,-6)+'<path d="M-62 7Q-111 2 -110 39M-36 7Q0 26 -18 60M-58 12Q-98 17 -96 54M-41 13Q-16 29 -33 57" fill="none" stroke="#153B4A" stroke-width="4"/>',
+ 'РАК':'<path d="M-15 51Q-59 86 -35 91Q-9 96 0 79Q20 99 40 86L14 47" fill="#EF5650"/><g fill="none" stroke="#F6865C" stroke-width="8"><path d="M-20 -7L-46 -14L-72 -41M20 -7L46 -14L72 -41M-22 4L-58 14M22 4L58 14M-23 23L-53 34M23 23L53 34M-16 43L-43 57M16 43L43 57"/></g><g fill="#FF684A"><path d="M-64 -16Q-114 -23 -94 -79L-77 -48L-57 -82Q-40 -41 -64 -16"/><path d="M64 -16Q114 -23 94 -79L77 -48L57 -82Q40 -41 64 -16"/></g><ellipse cy="28" rx="26" ry="48" fill="#EA4E43"/><path d="M-19 38Q0 46 19 38M-14 54Q0 61 14 54" fill="none" stroke="#FFBE78" stroke-width="5"/><path d="M-10 -25Q-25 -88 -44 -88M10 -25Q25 -88 44 -88" fill="none" stroke="#FFC478" stroke-width="4"/><ellipse cy="-6" rx="37" ry="34" fill="#FF905B"/>'+smileAt(0,-11),
+ 'ДЫМ':'<path d="M-46 47V2H9V61" fill="#DA6048"/><rect x="-54" y="0" width="70" height="14" rx="5" fill="#FF9B64"/><path d="M-94 72L0 21L94 72" fill="#FFB956"/><path d="M-94 74L0 21L94 74" fill="none" stroke="#EF5E54" stroke-width="18"/><path d="M-21 -10C-70 -70 36 -21 20 -70" stroke="#B8D5E2" stroke-width="16" fill="none"/><g fill="#EAFAFF"><circle cx="-20" cy="-25" r="12"/><circle cx="0" cy="-45" r="16"/><circle cx="32" cy="-65" r="23"/><circle cx="59" cy="-60" r="17"/></g>',
+ 'ЛИПА':'<path d="M0 75L0 -22M0 37L-45 -8M0 11L33 -24" stroke="#965A3E" stroke-width="17" fill="none"/><g fill="#66BE5A"><circle cx="-46" cy="-12" r="39"/><circle cx="46" cy="-17" r="42"/><circle cx="1" cy="-43" r="43"/></g><circle cx="-16" cy="-18" r="39" fill="#A2D964"/><circle cx="22" cy="-20" r="39" fill="#91CE4E"/>'+[[-49,5],[45,3],[0,-55],[9,-4],[-44,-28],[57,-31]].map(([x,y])=>'<g fill="#FFE486" transform="translate('+x+' '+y+')"><circle r="5"/><circle cx="8" r="5"/><circle cy="7" cx="4" r="5"/></g>').join('')+'<ellipse cy="78" rx="57" ry="7" fill="#86D774"/>',
+ 'КОСА':'<path d="M0 51Q-29 86 -14 89Q0 96 15 89Q27 79 0 51" fill="#F8AB39"/>'+[0,1,2,3,4].map(i=>'<g transform="translate(0 '+(-62+25*i)+') scale('+(1-.098*i)+')"><ellipse rx="19" ry="35" transform="translate(-13 0)rotate(-43)" fill="#D6782A"/><ellipse rx="19" ry="35" transform="translate(13 0)rotate(43)" fill="#FFB337"/><path d="M-31 -16L-13 1M9 10L32 -13" stroke="#FFDB6B" stroke-width="6"/></g>').join('')+'<path d="M0 56Q-54 15 -44 71Q-39 89 0 61Q41 89 44 71Q54 15 0 56" fill="url(#pFF6D88)"/><circle cy="57" r="12" fill="#F64966"/>',
+ 'ЭКРАН':'<rect x="-12" y="35" width="24" height="37" rx="6" fill="#8BB2CC"/><rect x="-51" y="68" width="102" height="12" rx="6" fill="#BDDDED"/><rect x="-99" y="-75" width="198" height="126" rx="15" fill="#17344D" stroke="#CEEAF9" stroke-width="5"/><rect x="-88" y="-64" width="176" height="104" rx="6" fill="url(#p4199E6)"/><circle cx="52" cy="-36" r="18" fill="#FFDB69"/><path d="M-88 12L-33 -34L23 22L57 -11L88 18V38H-88Z" fill="#68D8A5"/><path d="M-54 -17L-33 -34L-13 -14L-34 -21" fill="white"/>',
+ 'ПОДЪЕЗД':'<rect x="-81" y="-80" width="162" height="145" rx="9" fill="#FFB185"/><path d="M-80 -49H80M-80 -8H80M-80 32H80M-60 -78V-49M45 -78V-49" stroke="#E4936C" stroke-width="4"/><rect x="-49" y="-35" width="98" height="105" fill="#355979"/><rect x="-39" y="-29" width="78" height="96" fill="#4AB6B7"/><rect x="-29" y="-22" width="58" height="34" rx="4" fill="#BFF2FF"/><path d="M-28 25V41" stroke="#FFE587" stroke-width="7"/><rect x="-65" y="-47" width="130" height="16" rx="5" fill="#EF5759"/><rect x="-13" y="-70" width="26" height="16" rx="5" fill="#FFF8C6"/><path d="M-59 65H59V75H75V85H-75V75H-59" fill="#BDDEE5"/>'
+};
+const twins=[['КИТ','КОТ'],['ЖУК','ЛУК'],['МАК','РАК'],['СОК','СОМ'],['СОМ','ДОМ'],['ДОМ','ДЫМ'],['КОЗА','КОСА'],['ЛИСА','ЛИПА']];
+const abc='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+const parts=Object.fromEntries(('РЫ-БА А-КУ-ЛА ТЮ-ЛЕНЬ МЕ-ДУ-ЗА ДЕЛЬ-ФИН ОСЬ-МИ-НОГ КО-ЗА ОВ-ЦА СВИ-НЬЯ КО-РО-ВА КРО-ЛИК О-СЁЛ ЛИ-СА ЗА-ЯЦ БЕЛ-КА Е-НОТ МЕД-ВЕДЬ О-ЛЕНЬ СО-ВА КО-А-ЛА ЗЕБ-РА ЖИ-РАФ ПАН-ДА ЛА-МА БЕ-ГЕ-МОТ НО-СО-РОГ МУ-ХА ПЧЕ-ЛА БА-БОЧ-КА УТ-КА ПЕ-ТУХ КУ-РИ-ЦА ПО-ПУ-ГАЙ ВО-РО-НА ЯБ-ЛО-КО ГРУ-ША БА-НАН АР-БУЗ ДЫ-НЯ ВИШ-НЯ ЛИ-МОН ЯЙ-ЦО МО-ЛО-КО ПИЦ-ЦА ЛУ-НА ТУ-ЧА ЁЛ-КА СОЛН-ЦЕ ГО-РА ЗВЕЗ-ДА РА-ДУ-ГА Ю-ЛА КУ-БИК ЧА-СЫ ЩЁТ-КА ШАП-КА МА-ШИ-НА ЛОД-КА РА-КЕ-ТА ПО-ЕЗД СА-МО-ЛЁТ ТРАК-ТОР ТАК-СИ САН-КИ АВ-ТО-БУС ЭК-РАН ПОДЪ-ЕЗД ЛИ-ПА КО-СА РО-МА МА-МА ПА-ПА Ю-ЛЯ').split(' ').map(s=>[s.replaceAll('-',''),s.split('-')]));
 const words=Object.keys(ART);
 const all=words.map((_,i)=>i);
 const heart='<path d="M0 74C-173 -37 -46 -113 0 -45C55 -114 172 -34 0 74" fill="url(#pFF6D88)"/><g transform="translate(28 -6) rotate(0) scale(9 9)"><g class="blink"><ellipse cx="0.1" cy="0" rx="1" ry="1.1" fill="#142D48"/><circle cx="0.3" cy="-0.4" r="0.3" fill="#FFFFFF"/><circle cx="-0.3" cy="0.4" r="0.1" fill="url(#p6DA6AB)"/></g></g><g transform="translate(0 0) rotate(0) scale(-1 1)"><g transform="translate(28 -6) rotate(0) scale(9 9)"><g class="blink"><ellipse cx="0.1" cy="0" rx="1" ry="1.1" fill="#142D48"/><circle cx="0.3" cy="-0.4" r="0.3" fill="#FFFFFF"/><circle cx="-0.3" cy="0.4" r="0.1" fill="url(#p6DA6AB)"/></g></g></g><g opacity="0.6"><ellipse cx="33" cy="8" rx="9" ry="4.4" fill="url(#pF07673)" transform="rotate(-9 33 8)"/><g transform="translate(0 0) rotate(0) scale(-1 1)"><ellipse cx="33" cy="8" rx="9" ry="4.4" fill="url(#pF07673)" transform="rotate(-9 33 8)"/></g></g><g transform="translate(0 12) rotate(0) scale(1.3 1.3)"><path d="M-9 -2 Q0 8 9 -2" fill="none" stroke="#142D48" stroke-width="3.8"/></g><g opacity="0.46"><ellipse cx="-44" cy="-43" rx="17" ry="6" fill="#FFFFFF" transform="rotate(-20 -44 -43)"/></g>';
@@ -615,7 +712,7 @@ function applyMix(){
  $('fxLevel').value=fxLevel;$('fxValue').textContent=fxLevel+'%';
  $('testSounds').disabled=!fxLevel;
  $('testSounds').querySelector('span').textContent=fxLevel?'Проверить звуки':'Звуки выключены';
- toggle('narrator',narrator);
+ toggle('narrator',narrator);toggle('taskVoice',promptsOn);
  toggle('crowd',crowd);
  $('crowd').firstElementChild.textContent=narrator?'Аплодисменты и «Ура!»':'Аплодисменты';
  fx.volume(fxLevel);
@@ -623,7 +720,7 @@ function applyMix(){
  voicePlayer.muted=voiceLevel===0;
  if(!crowd)fx.stop('crowd')
 }
-$('voiceLevel').oninput=e=>{stopReaction();voiceLevel=e.target.valueAsNumber;applyMix();save()};
+$('voiceLevel').oninput=e=>{stopReaction();voiceLevel=e.target.valueAsNumber;applyMix();save();showTask();say()};
 $('fxLevel').oninput=e=>{fxLevel=e.target.valueAsNumber;applyMix();save()};
 $('testSounds').onclick=()=>{
  fx.play('stars','test');
@@ -637,14 +734,14 @@ $('narrator').onclick=()=>{
 $('crowd').onclick=()=>{crowd=!crowd;applyMix();save()};
 let hintTimer,ignoreDragClick=false;
 function save(){
- try{localStorage.setItem(key,JSON.stringify({seen:[...seen],index,team,night,outline,voiceLevel,fxLevel,crowd,narrator}));storageOK=true}catch{storageOK=false}
+ try{localStorage.setItem(key,JSON.stringify({seen:[...seen],index,team,night,outline,voiceLevel,fxLevel,crowd,narrator,promptsOn,turn}));storageOK=true}catch{storageOK=false}
  $('storage').textContent=storageOK?'Собрано слов — '+seen.size+' из 100. Отметки хранятся в этом браузере.':'В этом браузере отметки хранятся до закрытия страницы.';
 }
 function toggle(id,on){$(id).setAttribute('aria-pressed',String(!!on))}
 function tool(id,kind,label){let el=$(id);el.innerHTML=icon(kind);el.title=label;el.setAttribute('aria-label',label)}
 function settings(){
  document.body.classList.toggle('night',night);document.body.classList.toggle('quietUI',quietUI);
- toggle('team',team);toggle('pairing',team);toggle('sample',outline);toggle('dark',night);
+ toggle('team',team);toggle('pairing',team);toggle('sample',targets.length?example:outline);toggle('dark',night);
  tool('night',night?'sun':'moon',night?'День':'Ночь');
  save();
 }
@@ -659,10 +756,13 @@ async function full(){
 if(!document.fullscreenEnabled)$('expand').hidden=$('full').hidden=true;
 document.addEventListener('fullscreenchange',updateFull);
 $('expand').onclick=()=>{$('settings').close();full()};$('full').onclick=full;
-$('config').onclick=()=>$('settings').showModal();
+$('config').onclick=()=>{stopPrompt();$('settings').showModal()};
 $('night').onclick=$('dark').onclick=()=>{night=!night;settings();effect($('scene'),[{opacity:.64},{opacity:1}],540);pop($('night'))};
 $('team').onclick=$('pairing').onclick=()=>{team=!team;settings();say();pop($('message'))};
-$('sample').onclick=()=>{outline=!outline;clearClue();settings();update();outlineWave()};
+$('sample').onclick=()=>{
+ example=!example;if(['plain','picture','swap','wordCard'].includes(task))outline=example;
+ clearClue();settings();update();outlineWave()
+};
 document.addEventListener('click',e=>{
  if(e.target.closest('#team,#night,#dark,#full,#expand,#pairing,#short,#sample,.close'))fx.play('click','interface')
 });
@@ -1175,7 +1275,7 @@ function spoken(word){
  return !narrator||typeof VOICES==='undefined'?null:(VOICES[word]||VOICES['♥'])
 }
 function pictureAudio(word,sound,delay=0,strength=1){
- if(!narrator){
+ if(!narrator||bonusArt[word]){
   fx.play(sound,'picture',delay,1,strength);
   if(word==='МАМА'||word==='РОМА')mom.love();
   return
@@ -1193,7 +1293,7 @@ function playVoice(word=w){
  voicePlayer.play().catch(()=>{}); // A blocked audio device must not interrupt the game.
 }
 function stopReaction(){
- mom.stop();fx.stop('picture');fx.stop('replySound');
+ stopPrompt();mom.stop();fx.stop('picture');fx.stop('replySound');
  if(voicePlayer.hasAttribute('src')){
   voicePlayer.pause();
   voicePlayer.removeAttribute('src');
@@ -1329,88 +1429,256 @@ pool.onkeydown=e=>{
 };
 
 window.addEventListener('resize',()=>{gesture=null;cancelDrag()});
-function playList(){return mode==='short'?all.filter(i=>words[i].length<=3):all}
-function move(delta){
- fx.clear();fx.play('page','turn',0,delta>0?1.03:.91);
- let seq=playList(),pos=seq.indexOf(index);
- if(custom&&delta===1){start(index);return}
- start(seq[(pos+delta+seq.length)%seq.length])
-}
-function shuffle(){
- let indices=Array.from(w,(_,i)=>i);
- for(let i=indices.length-1;i>0;i--){
-  let j=rnd(i+1);[indices[i],indices[j]]=[indices[j],indices[i]]
+// Alternate full spelling, listening and short variations on the same board.
+// The picture arrows and the library always lead straight to spelling.
+const sequence=['picture','first','gaps','parts','word','plain','picture','parts','word','gaps','first','plain'];
+let turn=Number.isInteger(saved.turn)&&saved.turn>=0?saved.turn%sequence.length:0;
+let promptsOn=saved.promptsOn!==false;
+let task='plain',targets=[],tiles=[],slots=[],fixed=[],ask='',pairFrom='',example=false,picturePending=false;
+const promptPlayer=new Audio();
+promptPlayer.disableRemotePlayback=true;
+const cueOK=id=>!!(id&&promptsOn&&voiceLevel&&typeof INSTRUCTIONS!=='undefined'&&INSTRUCTIONS[id]);
+function stopPrompt(){
+ if(promptPlayer.hasAttribute('src')){
+  promptPlayer.pause();promptPlayer.removeAttribute('src');promptPlayer.load()
  }
- if(indices.map(i=>w[i]).join('')===w)indices.push(indices.shift());
- return indices
 }
-function start(i,name=''){
+function playInstruction(id=ask){
+ if(!cueOK(id)||document.hidden)return;
+ stopReaction();
+ const clip=INSTRUCTIONS[id];
+ promptPlayer.dataset.abc=String(id.startsWith('abc/'));
+ promptPlayer.src=(clip.startsWith('T2dnUw')?'data:audio/ogg;base64,':'data:audio/mpeg;base64,')+clip;
+ promptPlayer.playbackRate=1;promptPlayer.volume=voiceLevel/100;
+ promptPlayer.play().catch(err=>{
+  if(err.name!=='AbortError'&&id===ask&&task==='word'&&!done()){
+   example=true;update()
+  }
+ })
+}
+function showTask(){
+ if(!targets.length)return;
+ const hideArt=!done()&&task==='word'&&!example&&cueOK(ask)&&!clue;
+ $('listenShell').hidden=!hideArt;
+ $('repeatTask').hidden=done()||!cueOK(ask)||hideArt;
+ $('app').classList.toggle('picking',picturePending);$('quiz').hidden=!picturePending;pool.hidden=picturePending||hideArt;
+ $('slots').hidden=picturePending;$('choices').hidden=picturePending;
+ $('sample').disabled=picturePending;
+ toggle('sample',example);
+ $('board').classList.toggle('puzzle',picturePending);
+}
+function replayTask(){playInstruction();pop($('repeatTask'));pop($('listenShell'))}
+$('repeatTask').onclick=$('listenShell').onclick=replayTask;
+$('taskVoice').onclick=()=>{
+ promptsOn=!promptsOn;stopPrompt();applyMix();save();showTask();say()
+};
+function playList(){return mode==='short'?all.filter(i=>words[i].length<=3):all}
+function move(delta,through=false){
+ fx.clear();fx.play('page','turn',0,delta>0?1.03:.91);
+ const seq=playList(),pos=seq.indexOf(index);
+ if(custom&&!bonusArt[custom]&&delta===1){start(index);return}
+ const i=seq[(pos+delta+seq.length)%seq.length];
+ let kind='plain';
+ if(through){
+  kind=sequence[turn];turn=(turn+1)%sequence.length;
+  if(kind==='parts'&&!parts[words[i]])kind='word'
+ }
+ start(i,'',kind)
+}
+function mix(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function createTask(kind){
+ task=kind==='parts'&&!parts[w]?'plain':kind;
+ if(task==='gaps'&&w.length<3)task='first';
+ if(task==='word'&&!cueOK('word/'+w))task='plain';
+ picturePending=task==='picture';fixed=[];ask='';
+ example=outline&&['plain','picture','swap','wordCard'].includes(task);
+ const letters=Array.from(w);
+ slots=letters.map((_,k)=>k);
+ targets=letters;
+ if(task==='gaps'){
+  // Keep the remaining letters in place while the gaps are filled left to right.
+  const count=Math.max(1,Math.floor(w.length/2));
+  slots=mix([...slots]).slice(0,count).sort((a,b)=>a-b);
+  fixed=letters.map((_,k)=>!slots.includes(k));
+  targets=slots.map(k=>w[k]);
+  ask=count===1?'gap':'gaps'
+ }else if(task==='parts'){
+  targets=parts[w];slots=targets.map((_,k)=>k);ask='parts'
+ }else if(task==='word'||task==='picture')ask=task+'/'+w;
+ else if(task==='first')ask='first/'+w[0];
+ else if(task==='swap'||task==='wordCard')ask='word/'+w;
+ tiles=[...targets];
+ if(task==='gaps'){
+  const other=mix(Array.from('АОИУЕКЛСНТМРДВПЗБЫЯЁЖШ').filter(c=>!w.includes(c)));
+  while(tiles.length<Math.max(3,targets.length+1)&&other.length)tiles.push(other.pop())
+ }
+ order=mix(tiles.map((_,i)=>i));
+ if(order.length>1&&order.map(i=>tiles[i]).join('')===targets.join(''))order.push(order.shift())
+}
+function pictureChoices(){
+ const quiz=$('quiz');quiz.replaceChildren();
+ if(!picturePending)return;
+ const set=mix(all.filter(k=>k!==index&&Math.floor(k/10)===Math.floor(index/10))).slice(0,2);
+ for(const i of mix([index,...set])){
+  const n=document.createElement('button');n.type='button';n.dataset.id=i;n.innerHTML=draw(words[i]);
+  n.setAttribute('aria-label',words[i]);
+  n.onclick=()=>{
+   if(!picturePending)return;
+   if(i!==index){hint(true);return}
+   stopReaction();clearClue();picturePending=false;ask='word/'+w;
+   fx.play('stars','answer',0,1,.65);update();arrive()
+  };
+  quiz.append(n)
+ }
+}
+function start(i,name='',kind='plain',from=''){
  cancelDrag();clearClue();leavePicture();endParty();clearFeedback();
- index=i;custom=name;w=custom||words[i];picked=[];order=shuffle();
+ index=i;custom=name;w=custom||words[i];picked=[];pairFrom=from;
+ createTask(kind);
  fx.prepare?.(w,spoken(w));
  let short=mode==='short',seq=playList();
- $('section').textContent=custom?'Своё слово':short?'Короткие слова':GROUPS[Math.floor(i/10)];
+ $('section').textContent=custom?(bonusArt[w]?'Бонус':'Своё слово'):short?'Короткие слова':GROUPS[Math.floor(i/10)];
  $('where').textContent=custom?'Выбрать другое':short?(seq.indexOf(i)+1)+' из '+seq.length:(i%10+1)+' из 10';
- $('hero').innerHTML=BASE+'<g class="actor">'+(ART[w]||heart)+'</g></svg>';
+ $('hero').innerHTML=BASE+'<g class="actor">'+(ART[w]||bonusArt[w]||heart)+'</g></svg>';
  $('hero').setAttribute('aria-label',w);pool.setAttribute('aria-label',w+'. Оживить картинку со звуком');
- let board=$('board');board.style.setProperty('--n',w.length);board.style.setProperty('--half',Math.ceil(w.length/2));
- board.classList.toggle('long',w.length>5);
+ const board=$('board'),chunks=task==='parts',size=chunks?targets.length:w.length;
+ board.dataset.task=task;board.style.setProperty('--n',size);board.style.setProperty('--half',Math.ceil(tiles.length/2));
+ board.style.setProperty('--pieces',tiles.length);
+ board.classList.toggle('long',tiles.length>5);
+ board.classList.toggle('chunks',chunks);
  $('rack').replaceChildren();$('slots').replaceChildren();
+ $('rack').setAttribute('aria-label',chunks?'Слоги':'Буквы');
+ $('undo').title=chunks?'Убрать слог':'Убрать букву';
+ $('undo').setAttribute('aria-label',chunks?'Убрать последний слог':'Убрать последнюю букву');
  order.forEach((value,k)=>{
-  let n=document.createElement('button');n.type='button';n.className='key';n.textContent=w[value];cssColor(n,k);
-  n.setAttribute('aria-label',w[value]);n.dataset.k=k;
+  const n=document.createElement('button');n.type='button';n.className='key';
+  n.textContent=tiles[value];cssColor(n,k);n.dataset.len=n.textContent.length;
+  n.setAttribute('aria-label',tiles[value]);n.dataset.k=k;
   n.onpointerdown=e=>beginDrag(e,k);
   n.onclick=()=>choose(k);
-  $('rack').append(n);
-  let slot=document.createElement('div');slot.className='box';slot.onclick=()=>{if(k>=picked.length)hint();else if(k===picked.length-1)undo()};
-  $('slots').append(slot)
+  $('rack').append(n)
  });
- update();save();arrive()
+ for(let k=0;k<size;k++){
+  const slot=document.createElement('div');slot.className='box';
+  slot.onclick=()=>{if(slots[picked.length-1]===k)undo();else if(!done())hint()};
+  if(chunks)slot.dataset.len=targets[k].length;
+  $('slots').append(slot)
+ }
+ pictureChoices();update();save();arrive();
+ if(ask)playInstruction()
 }
-function done(){return picked.length===w.length}
+function done(){return !!targets.length&&!picturePending&&picked.length===targets.length}
 function say(){
- let text=done()?(team?'Ура! Вы собрали слово!':'Ура! Рома, получилось!'):team?(picked.length%2?'Ход папы':'Ход Ромы'):picked.length?'Выбери следующую букву':'Собери слово по буквам';
+ let text='Собери слово по буквам';
+ if(done())text=team?'Ура! Вы собрали слово!':'Ура! Рома, получилось!';
+ else if(picturePending)text='Где '+w+'?';
+ else if(task==='parts')text=picked.length?'Выбери следующий слог':'Собери слово по слогам';
+ else if(task==='gaps')text=targets.length===1?'Вставь букву':'Верни пропущенные буквы';
+ else if(task==='first'&&!picked.length)text='Найди букву '+w[0];
+ else if(task==='word'&&!picked.length)text=cueOK(ask)&&!example?'Собери слово на слух':'Собери слово по картинке';
+ else if(task==='swap'&&!picked.length)text=pairFrom+'  →  '+w;
+ else if(picked.length)text='Выбери следующую букву';
+ if(clue&&!done())text=picturePending?'Вот '+w:task==='parts'?'Нужен слог '+targets[picked.length]:'Нужна буква '+targets[picked.length];
+ if(team&&!done()){
+  const who=picked.length%2?'Ход папы':'Ход Ромы';
+  text=task==='plain'&&!clue?who:who+' · '+text
+ }
  if(done()&&seen.size===100&&!custom)text='Ура! Собраны все 100 слов!';
- if(clue&&!done())text=(team?text+'  ·  ':'')+'Нужна буква '+w[picked.length];
  $('message').textContent=text
+}
+function swapTo(next){
+ const at=words.indexOf(next),before=w;
+ if(mode==='short'&&next.length>3)mode='all';
+ fx.clear();fx.play('page','turn');
+ start(at<0?index:at,at<0?next:'','swap',before);
+ const k=Array.from(next).findIndex((c,j)=>c!==before[j]);
+ const slot=$('slots').children[k];
+ slot.classList.add('flipped');
+ if(!quietUI){
+  const r=slot.getBoundingClientRect();
+  const tile=document.createElement('span');
+  tile.className='swapTile';tile.setAttribute('aria-hidden','true');
+  Object.assign(tile.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',fontSize:getComputedStyle(slot).fontSize});
+  const oldFace=document.createElement('span'),newFace=document.createElement('span');
+  oldFace.textContent=before[k];newFace.textContent=next[k];tile.append(oldFace,newFace);$('effects').append(tile);
+  effect(tile,[{transform:'perspective(360px) rotateY(0)'},{transform:'perspective(360px) scale(1.13) rotateY(180deg)',offset:.58},{transform:'perspective(360px) rotateY(180deg)',offset:.85,opacity:1},{transform:'perspective(360px) rotateY(180deg)',opacity:0}],610,0,()=>tile.remove())
+ }
+}
+function winChoices(){
+ const row=$('reward'),extra=$('another');extra.replaceChildren();
+ const asLetters=['gaps','parts'].includes(task);
+ $('again').lastChild.textContent=asLetters?'По буквам':'Ещё раз';
+ const suggestions=twins.filter(a=>a.includes(w)).map(a=>a.find(v=>v!==w));
+ function offer(text,label,action){
+  const n=document.createElement('button');n.type='button';n.textContent=text;
+  n.setAttribute('aria-label',label);n.title=label;n.onclick=action;extra.append(n)
+ }
+ for(const v of suggestions){
+  const k=Array.from(w).findIndex((c,j)=>c!==v[j]);
+  offer(w[k]+' → '+v[k],w+' → '+v,()=>swapTo(v))
+ }
+ if(!suggestions.length&&parts[w]&&task!=='parts'){
+  offer('По слогам','Собрать по слогам',()=>start(index,custom,'parts'))
+ }else if(!suggestions.length&&!asLetters&&w.length>=3){
+  offer('Пропуски','Вставить пропущенные буквы',()=>start(index,custom,'gaps'))
+ }
+ extra.hidden=!extra.childNodes.length;
+ row.classList.toggle('varied',!extra.hidden);
+ row.classList.toggle('twoSwaps',suggestions.length>1)
 }
 function update(){
  const count=picked.length,finished=done();
  Array.from($('slots').children).forEach((el,k)=>{
-  el.className='box'+(k<count?' in':k===count?' active':'');
-  if(k<count)cssColor(el,picked[k]);
-  el.textContent=k<count||outline||clue&&k===count?w[k]:''
+  const pos=slots.indexOf(k),given=fixed[k],placed=pos>=0&&pos<count;
+  el.className='box'+(given?' fixed':placed?' in':pos===count?' active':'');
+  if(placed)cssColor(el,picked[pos]);
+  el.textContent=given?w[k]:placed||example||clue&&pos===count?targets[pos]:''
  });
  Array.from($('rack').children).forEach((el,k)=>{
   el.classList.toggle('used',picked.includes(k));el.disabled=picked.includes(k);
-  el.classList.toggle('lit',clue&&!el.disabled&&el.textContent===w[count])
+  el.classList.toggle('lit',clue&&!el.disabled&&el.textContent===targets[count])
  });
  $('app').classList.toggle('won',finished);
  $('board').classList.toggle('done',finished);$('rack').hidden=finished;$('reward').hidden=!finished;
  $('hint').disabled=finished;$('undo').disabled=!count;
  $('tally').textContent=seen.size+' из 100';
- say()
+ if(finished)winChoices();
+ showTask();say()
 }
-function clearClue(){clearTimeout(hintTimer);clue=false}
+function clearClue(){
+ clearTimeout(hintTimer);clue=false;
+ for(const el of $('quiz').children)el.classList.remove('lit')
+}
 function hint(retry=false){
  if(done())return;
  if(retry!==true||!mom.retry('hint'))fx.play('hint','hint');
- clearClue();clue=true;update();guide();hintTimer=setTimeout(()=>{clue=false;update()},4100)
+ clearClue();clue=true;update();
+ if(picturePending){
+  const n=$('quiz').querySelector('[data-id="'+index+'"]');
+  n.classList.add('lit');pop(n)
+ }else guide();
+ hintTimer=setTimeout(()=>{clearClue();update()},4100)
 }
 function undo(){
  if(!picked.length)return;
  fx.clear();fx.play('return','undo');
  cancelDrag();clearClue();endParty();stopReaction();clearFeedback();
- const k=picked.pop(),rect=$('slots').children[picked.length].getBoundingClientRect();update();
+ const k=picked.pop(),rect=$('slots').children[slots[picked.length]].getBoundingClientRect();update();
  revertTile($('rack').children[k],rect)
 }
 function choose(k,origin=null){
- if(done()||picked.includes(k))return;
+ if(done()||picturePending||picked.includes(k))return;
  let n=$('rack').children[k];
- if(!n||n.textContent!==w[picked.length]){hint(true);if(origin&&n)revertTile(n,origin);return}
+ if(!n||n.textContent!==targets[picked.length]){hint(true);if(origin&&n)revertTile(n,origin);return}
  let originRect=origin||n.getBoundingClientRect();
- const slot=$('slots').children[picked.length];
+ const slot=$('slots').children[slots[picked.length]];
  clearClue();picked.push(k);
+ if(task==='first'&&picked.length===1){ask='';stopPrompt()}
  fx.stop('hint');fx.stop('aim');
  const pitch=[1,1.122,1.26,1.335,1.498,1.682,1.888,2][picked.length-1];
  const clip=done()?mom.reward():null;
@@ -1492,38 +1760,64 @@ window.addEventListener('pointerup',e=>{
 window.addEventListener('pointercancel',cancelDrag);
 window.addEventListener('blur',cancelDrag);
 $('hint').onclick=()=>hint();$('undo').onclick=undo;$('again').onclick=()=>{fx.clear();start(index,custom);if(!mom.retry('shuffle',true))fx.play('shuffle','turn')};
-$('prev').onclick=()=>move(-1);$('next').onclick=$('forward').onclick=()=>move(1);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('forward').onclick=()=>move(1,true);
 GROUPS.forEach((g,i)=>$('category').add(new Option(g,i)));
-let filtering=false;
+let filtering=false,letter='';
+const bank=[...words,...Object.keys(bonusArt)];
 function candidates(){
- let group=Number($('category').value);
+ if(letter){
+  const indices=bank.map((_,i)=>i);
+  return indices.filter(i=>bank[i][0]===letter).concat(indices.filter(i=>bank[i][0]!==letter&&bank[i].includes(letter)))
+ }
+ const group=Number($('category').value);
  return all.filter(i=>filtering?words[i].length<=3:group===-1||Math.floor(i/10)===group)
 }
 function jump(i){
- $('library').close();mode=filtering?'short':'all';start(i);fx.play('page','turn')
+ const viaABC=!!letter;
+ $('library').close();mode=filtering?'short':'all';
+ const bonus=i>=words.length;
+ fx.play('page','turn');
+ start(bonus?index:i,bonus?bank[i]:'',viaABC?'wordCard':'plain')
 }
 function gallery(){
- toggle('short',filtering);$('cards').replaceChildren();
- for(let i of candidates()){
-  let card=document.createElement('button');card.className='card';card.dataset.id=i;
-  card.innerHTML=draw(words[i])+'<span>'+words[i]+'</span>'+(seen.has(words[i])?'<span class="check">'+icon('check')+'</span>':'');
-  if(seen.has(words[i]))card.setAttribute('aria-label',words[i]+', собрано');
-  if(!custom&&index===i)card.setAttribute('aria-current','true');
+ toggle('short',filtering);toggle('showABC',!!letter);
+ $('abc').hidden=!letter;$('cards').replaceChildren();
+ $('category').hidden=!!letter;
+ $('galleryTitle').textContent=letter?'Буква '+letter:'Все слова';
+ for(const key of $('abc').children)key.setAttribute('aria-pressed',String(key.textContent===letter));
+ for(const i of candidates()){
+  const word=bank[i];
+  const card=document.createElement('button');card.className='card';card.dataset.id=i;
+  const title=letter?word.replaceAll(letter,'<mark>'+letter+'</mark>'):word;
+  card.innerHTML=BASE+(ART[word]||bonusArt[word])+'</svg><span>'+title+'</span>'+(seen.has(word)?'<span class="check">'+icon('check')+'</span>':'');
+  card.setAttribute('aria-label',word+(seen.has(word)?', собрано':''));
+  if(w===word)card.setAttribute('aria-current','true');
   card.onclick=()=>jump(i);$('cards').append(card)
  }
  $('cards').scrollTop=0;switchView($('cards'))
 }
 function showLibrary(group=-1){
- cancelDrag();filtering=mode==='short';$('category').value=filtering?-1:group;
+ cancelDrag();stopReaction();letter='';filtering=mode==='short';$('category').value=filtering?-1:group;
  $('library').showModal();gallery();
  $('cards').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})
 }
+function pickLetter(ch){
+ letter=ch;filtering=false;$('category').value='-1';gallery();
+ if(letter)playInstruction('abc/'+letter);else stopPrompt()
+}
+for(const [i,ch] of Array.from(abc).entries()){
+ const b=document.createElement('button');b.type='button';b.textContent=ch;
+ cssColor(b,i);b.onclick=()=>pickLetter(ch);$('abc').append(b)
+}
+$('showABC').onclick=()=>pickLetter(letter?'':w[0]||'А');
 $('browse').onclick=()=>showLibrary();
 $('topic').onclick=()=>showLibrary(custom?-1:Math.floor(index/10));
 $('category').onchange=()=>{filtering=false;gallery()};
-$('short').onclick=()=>{filtering=!filtering;$('category').value=-1;gallery()};
+$('short').onclick=()=>{stopPrompt();letter='';filtering=!filtering;$('category').value='-1';gallery()};
+$('library').addEventListener('close',()=>{if(promptPlayer.dataset.abc==='true')stopPrompt()});
 $('surprise').onclick=()=>{
- let opts=candidates().filter(i=>i!==index),fresh=opts.filter(i=>!seen.has(words[i]));
+ let opts=candidates().filter(i=>bank[i]!==w),fresh=opts.filter(i=>!seen.has(bank[i]));
+ if(!opts.length)opts=candidates();
  if(fresh.length)opts=fresh;jump(opts[rnd(opts.length)])
 };
 $('own').onclick=()=>{
@@ -1550,12 +1844,19 @@ window.addEventListener('keydown',e=>{
  else if(e.key==='Backspace')undo();
  else if(e.key==='Enter'||e.key===' '){
   if(e.target.closest('button'))return;
-  if(done())move(1);else hint()
+  if(done())move(1,true);else hint()
  }else{
   let c=e.key.toUpperCase();
   if(!/^[А-ЯЁ]$/.test(c))c=alphabet[codes.indexOf(e.code)];
   if(!c||done())return;
-  let k=order.findIndex((a,k)=>w[a]===c&&!picked.includes(k));if(k===-1)hint(true);else choose(k)
+  if(picturePending){
+   const b=[...$('quiz').children].find(b=>words[+b.dataset.id][0]===c);
+   if(b)b.click();else hint(true)
+  }else{
+   const next=targets[picked.length];
+   const k=order.findIndex((a,k)=>tiles[a][0]===c&&tiles[a]===next&&!picked.includes(k));
+   if(k===-1)hint(true);else choose(k)
+  }
  }
  e.preventDefault()
 });
