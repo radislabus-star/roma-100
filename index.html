@@ -275,6 +275,33 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 @media(max-height:360px) and (max-width:469px){
  #sign{padding-top:0}#helloWhale{display:none}#welcomeBoard{padding:14px 8px 8px}#toWater.link{margin:6px auto 0}
 }
+/* A tap on the heart plays one of three recordings. */
+#sign{--whale:min(44.1vw,264.6px,34vh)}
+#helloWhale.hasHeart .gleams use:nth-of-type(2){display:none}
+#hearMama{
+ position:absolute;z-index:3;left:calc(50% + var(--whale)*.676);top:calc(var(--whale)*.381);
+ translate:-50% -50%;width:max(46px,calc(var(--whale)*.365));min-width:0;min-height:0;
+ background:none;border:0;padding:0;overflow:visible;transform:rotate(11deg);
+ filter:drop-shadow(0 5px 3px #3127574f)
+}
+#hearMama .love{width:100%;display:block}
+#hearMama i{opacity:0;position:absolute;pointer-events:none;color:#ff93b9;font:900 clamp(19px,4vmin,30px)/1 Arial,sans-serif}
+#hearMama i:nth-of-type(even){color:#ffe28e}
+#momOptions{display:flex;align-items:center;border-top:1px solid var(--line);gap:10px}
+#mix #momToggle,#mix #momListen{border:0;min-height:44px;padding:4px 0}
+#mix #momToggle{flex:1;gap:6px;min-width:0}
+#mix #momListen{color:#ffaecb;gap:6px;min-width:69px;justify-content:center}
+#momListen:disabled{opacity:.42}
+#momListen svg{fill:currentColor;width:1.55em;height:1.55em}
+#momNumber{font-size:.89em;min-width:3.4em;font-variant-numeric:tabular-nums}
+@media(max-height:540px){#sign{--whale:min(43.12vw,232.75px,27vh)}}
+@media(max-height:430px) and (min-width:470px){
+ #hearMama{left:32%;top:19%;width:clamp(46px,9vw,66px)}
+}
+@media(max-width:350px){#momOptions{gap:4px}#mix #momToggle{font-size:.91em}}
+@media(max-height:360px) and (max-width:469px){#hearMama{top:12%;left:89%;width:40px}}
+#hearMama i{bottom:61%;z-index:-1}
+@media(max-height:760px){#settings[open]{gap:7px}#mix{gap:3px;padding-block:5px}}
 </style>
 <link rel="stylesheet" href="./director.css"></head>
 <body class="welcoming">
@@ -352,6 +379,18 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
 <section id="intro" aria-labelledby="helloTitle">
  <div id="sign">
   <button id="helloWhale" aria-label="Поздороваться с китом"></button>
+  <button id="hearMama" type="button" aria-label="Мама тебя любит" title="Мама тебя любит" hidden>
+   <svg class="love" aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+     <linearGradient id="warmPink" x2=".15" y2="1"><stop stop-color="#ffacbe"/><stop offset=".45" stop-color="#ff6c91"/><stop offset="1" stop-color="#dc3566"/></linearGradient>
+    </defs>
+    <path d="M50 92C31 79 4 58 4 34C4 8 34 3 50 23C66 3 96 8 96 34C96 58 69 79 50 92Z" stroke="#fff5ec" stroke-width="4" fill="url(#warmPink)"/>
+    <path d="M15 34Q17 20 30 21" stroke="#fff2ed" stroke-width="6"/>
+    <path d="M29 46Q34 37 39 46M61 46Q66 37 71 46M43 54Q50 64 57 54" stroke="#6b2248" stroke-width="4.3"/>
+    <path d="M25 54h7M68 54h7" stroke="#ffbcc2" stroke-width="5"/>
+   </svg>
+   <i aria-hidden="true">♥</i><i aria-hidden="true">♥</i><i aria-hidden="true">♥</i><i aria-hidden="true">♥</i>
+  </button>
   <div id="welcomeBoard">
    <h2 id="helloTitle">Привет, <span>Рома!</span></h2>
    <div id="helloTiles" role="group" aria-label="Музыкальные буквы"><button>Р</button><button>О</button><button>М</button><button>А</button></div>
@@ -395,6 +434,13 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
   <label for="voiceLevel">Голос<input id="voiceLevel" type="range" min="0" max="100" step="5"><output for="voiceLevel" id="voiceValue"></output></label>
   <label for="fxLevel">Звуки<input id="fxLevel" type="range" min="0" max="100" step="5"><output for="fxLevel" id="fxValue"></output></label>
    <button id="testSounds" type="button"><i data-icon="star"></i><span>Проверить звуки</span></button>
+  <div id="momOptions" hidden>
+   <button id="momToggle" class="option" type="button"><span>Голос мамы</span><span class="switch"></span></button>
+   <button id="momListen" type="button" aria-label="Послушать следующую запись мамы" title="Послушать следующую запись мамы">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C6 22 1 17 1 11C1 3 11 1 16 7C21 1 31 3 31 11C31 17 26 22 16 29Z"/><path d="M13 10L22 15.5 13 21Z" fill="#502746"/></svg>
+    <span id="momNumber">Слушать</span>
+   </button>
+  </div>
   <button class="option" id="crowd"><span>Аплодисменты и «Ура!»</span><span class="switch"></span></button>
  </div>
  <button class="option" id="pairing"><span><i data-icon="team"></i>Вдвоём с папой</span><span class="switch"></span></button>
@@ -412,6 +458,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
  <p id="warning" role="status" hidden></p>
 </dialog>
 <script src="./voice-ru.js"></script>
+<script src="./mama.js"></script>
 <script src="./sounds.js"></script>
 <script>
 'use strict';
@@ -453,7 +500,84 @@ let team=!!saved.team,night=!!saved.night,outline=saved.outline!==false;
 let custom='',w='',order=[],picked=[],drag=null,mode='all',clue=false;
 const volumeOf=(value,fallback)=>Number.isFinite(value)?Math.min(100,Math.max(0,value)):fallback;
 let voiceLevel=volumeOf(saved.voiceLevel,90),fxLevel=volumeOf(saved.fxLevel,75),crowd=saved.crowd!==false;
+// Rotate the three recordings for each cue independently. A completed
+// word changes the kind of praise as well, even after reopening the game.
+const mom=(()=>{
+ const key='roma.replies.1',wins=[0,1,4,3];
+ const available=typeof MAMA_TAKES!=='undefined'&&MAMA_TAKES.length===15;
+ let savedReplies={};
+ try{savedReplies=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ const valid=(n,limit)=>Number.isInteger(n)&&n>=0&&n<limit?n:0;
+
+ const cycle=Array.from({length:5},(_,i)=>valid(savedReplies.cycle?.[i],3));
+ let cursor=valid(savedReplies.cursor,wins.length),enabled=savedReplies.enabled!==false;
+ let retryAfter=0,sample=0;
+ const active=()=>available&&enabled&&voiceLevel>0&&!document.hidden;
+ function persist(){
+  try{localStorage.setItem(key,JSON.stringify({enabled,cursor,cycle}))}catch{}
+ }
+ function take(group){
+  const clip=MAMA_TAKES[3*group+cycle[group]];
+  cycle[group]=(cycle[group]+1)%3;persist();return clip
+ }
+ function reward(){
+  if(!active())return null;
+  let group=wins[cursor];
+  if(w==='МАМА'){
+   if(group===3)cursor=0;
+   group=3
+  }else cursor=(cursor+1)%wins.length;
+  return take(group)
+ }
+ function speak(clip,chime){
+  if(fx.reply){fx.reply(voicePlayer,clip,voiceLevel,chime);return}
+  if(chime)fx.play(chime,'replySound',0,1,.7);
+  voicePlayer.volume=voiceLevel/100;
+  voicePlayer.muted=false;
+  voicePlayer.src='data:audio/mpeg;base64,'+clip;
+  voicePlayer.play().catch(()=>{})
+ }
+ function retry(chime,explicit=false){
+  if(!active())return false;
+  const now=performance.now();
+  if(!explicit&&now<retryAfter)return false;
+  retryAfter=now+1650;
+  stopReaction();speak(take(2),chime);return true
+ }
+ function updateMix(){
+  $('momOptions').hidden=!available;
+  toggle('momToggle',enabled);
+  $('momListen').disabled=!enabled||!voiceLevel;
+  $('hearMama').hidden=!enabled||!available;
+  $('helloWhale').classList.toggle('hasHeart',available&&enabled)
+ }
+ $('momToggle').onclick=()=>{
+  stopReaction();enabled=!enabled;persist();updateMix()
+ };
+ $('momListen').onclick=()=>{
+  if(!active())return;
+  stopReaction();fx.clear();speak(MAMA_TAKES[sample]);
+  sample=(sample+1)%MAMA_TAKES.length;
+  $('momNumber').textContent=(sample||MAMA_TAKES.length)+' / '+MAMA_TAKES.length
+ };
+ $('hearMama').onclick=()=>{
+  if(!enabled||!available||document.hidden)return;
+  stopReaction();fx.clear();
+  if(active())speak(take(3));
+  const heart=$('hearMama').querySelector('.love');
+  if(!heart.animate||quietUI)return;
+  replay(heart,[{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(.98)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],1350);
+  $('hearMama').querySelectorAll('i').forEach((el,k)=>{
+   const dx=[-53,-29,18,47][k],dy=[-57,-92,-83,-63][k];
+   replay(el,[{opacity:0,transform:'scale(.3)'},{opacity:1,offset:.21},
+    {opacity:.94,offset:.66},{opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(1.1) rotate('+dx*.45+'deg)'}],1160,87*k)
+  })
+ };
+ $('settings').addEventListener('close',()=>{if(!voicePlayer.paused)stopReaction()});
+ return {reward,speak,retry,updateMix}
+})();
 function applyMix(){
+ mom.updateMix();
  $('voiceLevel').value=voiceLevel;$('voiceValue').textContent=voiceLevel+'%';
  $('fxLevel').value=fxLevel;$('fxValue').textContent=fxLevel+'%';
  $('testSounds').disabled=!fxLevel;
@@ -464,7 +588,7 @@ function applyMix(){
  voicePlayer.muted=voiceLevel===0;
  if(!crowd)fx.stop('crowd')
 }
-$('voiceLevel').oninput=e=>{voiceLevel=e.target.valueAsNumber;applyMix();save()};
+$('voiceLevel').oninput=e=>{stopReaction();voiceLevel=e.target.valueAsNumber;applyMix();save()};
 $('fxLevel').oninput=e=>{fxLevel=e.target.valueAsNumber;applyMix();save()};
 $('testSounds').onclick=()=>{
  fx.play('stars','test');
@@ -1025,7 +1149,7 @@ function playVoice(word=w){
  voicePlayer.play().catch(()=>{}); // A blocked audio device must not interrupt the game.
 }
 function stopReaction(){
- fx.stop('picture');
+ fx.stop('picture');fx.stop('replySound');
  if(voicePlayer.hasAttribute('src')){
   voicePlayer.pause();
   voicePlayer.removeAttribute('src');
@@ -1086,11 +1210,12 @@ function endParty(){
  fx.stop('crowd');fx.stop('fanfare');
  resetMotion(party);$('party').replaceChildren()
 }
-function celebration(){
+function celebration(clip){
  endParty();stopReaction();
  if(!fx.landing){
-  fx.play('fanfare','fanfare',.25);
-  if(crowd)fx.play('crowd','crowd',.25)
+  fx.play('fanfare','fanfare',.25,1,clip ? .57 : 1);
+  if(crowd)fx.play('crowd','crowd',.25,1,clip ? .41 : 1);
+  if(clip)mom.speak(clip)
  }
  if(quietUI||!document.body.animate)return;
  const stage=$('party'),r=stage.getBoundingClientRect();
@@ -1222,9 +1347,9 @@ function update(){
  say()
 }
 function clearClue(){clearTimeout(hintTimer);clue=false}
-function hint(){
+function hint(retry=false){
  if(done())return;
- fx.play('hint','hint');
+ if(retry!==true||!mom.retry('hint'))fx.play('hint','hint');
  clearClue();clue=true;update();guide();hintTimer=setTimeout(()=>{clue=false;update()},4100)
 }
 function undo(){
@@ -1237,7 +1362,7 @@ function undo(){
 function choose(k,origin=null){
  if(done()||picked.includes(k))return;
  let n=$('rack').children[k];
- if(!n||n.textContent!==w[picked.length]){hint();if(origin&&n)revertTile(n,origin);return}
+ if(!n||n.textContent!==w[picked.length]){hint(true);if(origin&&n)revertTile(n,origin);return}
  let originRect=origin||n.getBoundingClientRect();
  const slot=$('slots').children[picked.length];
  clearClue();picked.push(k);
@@ -1258,8 +1383,9 @@ function choose(k,origin=null){
     {transform:'translateY(-4px) scale(1.06)',offset:.78},
     {transform:'none'}],305,0,()=>{slot.style.pointerEvents=''})
  }
- if(done())celebration();
- fx.landing?.(pitch,quietUI,done(),crowd)
+ const clip=done()?mom.reward():null;
+ if(done())celebration(clip);
+ fx.landing?.(pitch,quietUI,done(),crowd,voicePlayer,clip,voiceLevel)
 }
 function beginDrag(e,k){
  if(!e.isPrimary||e.button!==0||drag||done())return;
@@ -1316,7 +1442,7 @@ window.addEventListener('pointerup',e=>{
 });
 window.addEventListener('pointercancel',cancelDrag);
 window.addEventListener('blur',cancelDrag);
-$('hint').onclick=hint;$('undo').onclick=undo;$('again').onclick=()=>{fx.clear();start(index,custom);fx.play('shuffle','turn')};
+$('hint').onclick=()=>hint();$('undo').onclick=undo;$('again').onclick=()=>{fx.clear();start(index,custom);if(!mom.retry('shuffle',true))fx.play('shuffle','turn')};
 $('prev').onclick=()=>move(-1);$('next').onclick=$('forward').onclick=()=>move(1);
 GROUPS.forEach((g,i)=>$('category').add(new Option(g,i)));
 let filtering=false;
@@ -1380,7 +1506,7 @@ window.addEventListener('keydown',e=>{
   let c=e.key.toUpperCase();
   if(!/^[А-ЯЁ]$/.test(c))c=alphabet[codes.indexOf(e.code)];
   if(!c||done())return;
-  let k=order.findIndex((a,k)=>w[a]===c&&!picked.includes(k));if(k===-1)hint();else choose(k)
+  let k=order.findIndex((a,k)=>w[a]===c&&!picked.includes(k));if(k===-1)hint(true);else choose(k)
  }
  e.preventDefault()
 });

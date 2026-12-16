@@ -1,10 +1,11 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'3775db9a55a03b';
+const current=prefix+'09da3b70171169';
 const root=new URL(self.registration.scope);
-const files=["index.html", "director.js", "director.css", "director.html", "director-audio.js", "sounds.js", "voice-ru.js", "Roma-Sea.html", "manifest.webmanifest", "whale-192.png", "whale-512.png"];
+const files=["index.html", "mama.js", "director.js", "director.css", "director.html", "director-audio.js", "sounds.js", "voice-ru.js", "Roma-Sea.html", "manifest.webmanifest", "whale-192.png", "whale-512.png"];
 const local=new Map(files.map(name=>[new URL(name,root).pathname,name]));
 local.set(root.pathname,'index.html');
+local.set(new URL('mama.html',root).pathname,'index.html');
 local.set(new URL('world.html',root).pathname,'index.html');
 local.set(new URL('sound.html',root).pathname,'index.html');
 local.set(new URL('welcome.html',root).pathname,'index.html');

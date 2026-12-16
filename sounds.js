@@ -99,6 +99,10 @@ function mediaEffects(){
  for(const [name,data] of Object.entries(SOUNDS)){
   if(/^[a-z]/.test(name)){core.add(data);warm(data)}
  }
+ // Keep the short encouragements ready for the first tap on an iPhone.
+ if(typeof MAMA_TAKES!=='undefined'){
+  for(const clip of MAMA_TAKES){core.add(clip);warm(clip)}
+ }
  function prepare(word,speech){warm(SOUNDS[word]);warm(speech)}
  // Bake timings, pitches and volume into the waveform. The iPhone's media
  // volume property can be read-only. No timer is needed after a tap.
@@ -173,15 +177,26 @@ function mediaEffects(){
   warm(data);
   send(player,channel,[[data,delay,pitch,level*strength]],data,level*strength)
  }
- function landing(pitch,fast,won,cheers){
-  if(!level)return;
+ function reply(el,clip,voice,chime){
+  const tracks=[[clip,0,1,voice/100]];
+  if(chime&&level)tracks.push([SOUNDS[chime],0,1,level*.7]);
+  send(el,'picture',tracks,clip,voice/100)
+ }
+ function landing(pitch,fast,won,cheers,el,clip,voice){
+  const speech=won&&clip&&voice;
+  if(!level&&!speech)return;
   const tracks=[[SOUNDS.place,fast ? .01 : .178,pitch,level],
    [SOUNDS.stars,fast ? .06 : .233,Math.min(1.25,pitch),level*(won ? .61 : .86)]];
   if(won){
-   tracks.push([SOUNDS.fanfare,.25,1,level]);
-   if(cheers)tracks.push([SOUNDS.crowd,.25,1,level])
+   tracks.push([SOUNDS.fanfare,.25,1,level*(speech ? .57 : 1)]);
+   if(cheers)tracks.push([SOUNDS.crowd,.25,1,level*(speech ? .41 : 1)])
   }
-  send(player,won?'fanfare':'place',tracks,won?(cheers?SOUNDS.crowd:SOUNDS.fanfare):SOUNDS.place,level)
+  if(speech){
+   tracks.push([clip,0,1,voice/100]);
+   send(el,'picture',tracks,clip,voice/100)
+  }else{
+   send(player,won?'fanfare':'place',tracks,won?(cheers?SOUNDS.crowd:SOUNDS.fanfare):SOUNDS.place,level)
+  }
  }
  function scene(el,speech,voice,sound,delay,strength){
   const data=SOUNDS[sound];
@@ -198,7 +213,7 @@ function mediaEffects(){
  for(const event of ['touchend','pointerup','click'])window.addEventListener(event,release,{capture:true,passive:true});
  window.addEventListener('pagehide',clear);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
- return {play,stop,clear,volume,landing,scene,prepare}
+ return {play,stop,clear,volume,landing,scene,prepare,reply}
 }
 const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||
  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
