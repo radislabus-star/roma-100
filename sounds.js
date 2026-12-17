@@ -148,6 +148,9 @@ function mediaEffects(){
   if(document.hidden)return;
   // iOS may dispatch pointerdown before it grants permission to play. If
   // needed, retry the same, still-current sound once on this tap's release.
+  if(el===player&&el.dataset.take!==undefined){
+   delete el.dataset.take;el.onerror=el.onplaying=el.onended=null
+  }
   const item={channel,at:performance.now()};
   active.set(el,item);
   const direct='data:audio/mpeg;base64,'+fallback;
@@ -178,7 +181,9 @@ function mediaEffects(){
   const data=SOUNDS[name];
   if(!data||!level)return;
   warm(data);
-  send(player,channel,[[data,delay,pitch,level*strength]],data,level*strength,cutoff)
+  const track=[[data,delay,pitch,level*strength]];
+  if(channel==='replySound'&&cutoff)return wave(track,Math.min(.36,cutoff));
+  send(player,channel,track,data,level*strength,cutoff)
  }
  function landing(pitch,fast,won,cheers,cutoff){
   if(!level)return;
@@ -190,6 +195,8 @@ function mediaEffects(){
    tracks.push([SOUNDS.fanfare,at,1,level*(cutoff ? .53 : 1)]);
    if(cheers)tracks.push([SOUNDS[cheers],at,1,level*(cutoff ? .48 : 1)])
   }
+  // One play call for the win sound and the reply, even after a drag.
+  if(won&&cutoff)return wave(tracks,Math.min(.48,cutoff));
   send(player,won?'fanfare':'place',tracks,won?SOUNDS[cheers||'fanfare']:SOUNDS.place,level,cutoff)
  }
  function scene(el,speech,voice,sound,delay,strength){
@@ -207,7 +214,11 @@ function mediaEffects(){
  for(const event of ['touchend','pointerup','click'])window.addEventListener(event,release,{capture:true,passive:true});
  window.addEventListener('pagehide',clear);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
- return {play,stop,clear,volume,landing,scene,prepare}
+ function claimSpeaker(){
+  active.delete(player);
+  player.onended=player.onerror=player.onplaying=null
+ }
+ return {play,stop,clear,volume,landing,scene,prepare,speaker:player,claimSpeaker}
 }
 const appleTouch=/iPad|iPhone|iPod/.test(navigator.userAgent)||
  (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);

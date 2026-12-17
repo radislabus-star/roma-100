@@ -1,24 +1,38 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'1e5685925555f3';
+const current=prefix+'16503c92ccbc25';
 const root=new URL(self.registration.scope);
 // SHA-256 of each offline file. Reuse an existing response only when its bytes match.
 const digests={
-  "index.html": "d700e4c1d36924c9eb0211dc7bcd9ad79925572983a4c6b67de493931f3248b8",
+  "index.html": "3970b8f516813901f9de22ec1fe3bfec5ecc8c11db8b241412d1f31d193f5fd0",
   "mama.js": "e473debf1366316d16eed69db93b05a2b364cb9e6343e68793963448d6d3b102",
-  "mama-pcm.js": "24336bda0012e66f03b027521b24fa1dcafe3af70e31f3ff2b20a3a739f3c13b",
   "tasks-ru.js": "553ff5d06b40f7d31c0c022364fb21aa84fbc133ee68a1d96680d2bb948fe6e7",
   "director.js": "b6ce0ab2ad32c78581010c95ee9c1eeff36a74ae8db2c4d7ed2c4c0e4314a3ae",
   "director.css": "4c89bfcc7e622c6b3c01cc6332fe7b6e7531dbaaf182c81520523292f5519d41",
   "director.html": "64595f2d63c51c43c30b57dd617e4233b08c4aa11c429c740872593d541b54cc",
   "director-audio.js": "7edc861252d7eb8115920210b4d8e74fd6045b3bddeec45c9529ae6439bc8f9c",
-  "sounds.js": "758183bca681a94995b2d350a9afc33c42cf9276afc90babafced005157ed00a",
+  "sounds.js": "8fc2304c3e1c9c0bc4fed574d8201d2004c3af6e2a941202cb0fd418a31ccb73",
   "voice-ru.js": "f5ad752e165d42e4606448b307c65097a652018edc0fbdcd2c92f8bac98563fc",
   "Roma-Sea.html": "7f8541ae5460c737520aa274e1a9bf9e1cf9b1a1d12a3ac8b1e52f3030e27b18",
   "manifest.webmanifest": "fe7e21b78fffbcd1c9991660f889c9f2f89cf4003f4e523163ff9ba82a3cc7d7",
   "whale-192.png": "e2156f7e4e99919e17eb7409718f133ad760cf3c2e0072d6193eef00f35e4c2c",
   "whale-512.png": "3274edb638e00e83a68732d0154253d7593d143425a7b49547c1473c35e67dfc",
-  "questions-ru.js": "196707ccd5cdc55899d9e2c84ee4098a47c0986dd7c04ad67ab8b15933bc3c12"
+  "questions-ru.js": "196707ccd5cdc55899d9e2c84ee4098a47c0986dd7c04ad67ab8b15933bc3c12",
+  "audio/01.mp3": "b543dbd2652b50d20aaeb536d549271d39a7ffc34245216762be13371a010c7d",
+  "audio/02.mp3": "58b22460ef33774a302fb73f22dc6b2b79ce593327e187ad4124775140a92825",
+  "audio/03.mp3": "bdaa806d4ad66fd2d2bacdb39309d5c92a2d6d31d4128a0a4e5c526d920ed8d2",
+  "audio/04.mp3": "f9cec26dacd75272ad6e00abb817b8e56f1f4621924fb1a347e9f0e801a32438",
+  "audio/05.mp3": "96af193c4939aa9a3f3fcf8799ade8d854a4a2da4a1d3c6e8228b396fcc11ef6",
+  "audio/06.mp3": "aaacaf2b1e225ad07f4fc499396733add779c5b7b3afd0a3118c2e0d7e2808ac",
+  "audio/07.mp3": "a6c8b47b0bb4062c1b8731008110290525b800d92e5dfc78c3882f8332c05407",
+  "audio/08.mp3": "d95cb355f7cf39d5ed576d276b3752151fafef68383c377e6501be8e292bee63",
+  "audio/09.mp3": "972c33c89d4fa80d0e893f01da3d83f376cd29bfca5d085b23bdb0724b95cbde",
+  "audio/10.mp3": "f07d4a176c48bcf0e0da20d4c1296fcfdba4963922d7867ee4beb097c85dd186",
+  "audio/11.mp3": "e232b1065e8676fe542a04be680d02e9661f089d0ac706aa46f1d7fa2e1385c2",
+  "audio/12.mp3": "fa3bbe5ac6397f6a2df054a0b35d549d2401e16a31e3a727b2776735539188f1",
+  "audio/13.mp3": "92d5c64f34dc2b37e80a07e2ce22b1768332feb191f70007eee3f9a4b840371c",
+  "audio/14.mp3": "4b753f656fadc1accb1f7d1f85e433b95c688ff00660a8f829e23035c4c0c491",
+  "audio/15.mp3": "b130fbb9262344455973a1897b7c73e4d620734610e0555dc3036caf45f780b4"
 };
 const files=Object.keys(digests);
 async function matches(response,name){
@@ -26,21 +40,26 @@ async function matches(response,name){
   const bytes=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
   return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')===digests[name];
 }
+// Safari may first ask for only two bytes. A cached full file is always a 200
+// response, so construct a partial response without replacing the stored copy.
+async function audioPart(full,range){
+ if(!range)return full;
+ const part=/^bytes=(\d*)-(\d*)$/i.exec(range.trim());
+ if(!part||(!part[1]&&!part[2]))return full;
+ const data=await full.arrayBuffer(),size=data.byteLength;
+ const first=part[1]?Number(part[1]):Math.max(0,size-Number(part[2]));
+ const last=part[1]&&part[2]?Math.min(size-1,Number(part[2])):size-1;
+ if(first>last||first>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+ return new Response(data.slice(first,last+1),{status:206,headers:{
+  'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':String(last-first+1),
+  'Content-Range':'bytes '+first+'-'+last+'/'+size
+ }})
+}
 async function installFile(cache,previous,name){
   const url=new URL(name,root);
   let response=await previous?.match(url);
-  if(previous&&(name==='mama.js'||name==='mama-pcm.js')&&!await matches(response,name)){
-    // Older games stored both arrays together. Read that copy even on a slow connection.
-    const combined=await previous.match(new URL('mama.js',root));
-    const text=combined?await combined.text():'';
-    const split=text.indexOf('// For browsers without');
-    if(split>0){
-      response=new Response(name==='mama.js'?text.slice(0,split):text.slice(split),
-        {headers:{'Content-Type':'text/javascript; charset=utf-8'}})
-    }
-  }
   if(!await matches(response,name)){
-    response=await fetch(url);
+    response=await fetch(url,{cache:'force-cache'});
     if(!await matches(response,name)){
       response=await fetch(url,{cache:'reload'});
       if(!await matches(response,name))throw new Error('Incomplete game update: '+name);
@@ -79,9 +98,9 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(current);
     const cached=await cache.match(new URL(name,root));
-    if(cached)return cached;
+    if(cached)return name.startsWith('audio/')?audioPart(cached,event.request.headers.get('Range')):cached;
     const reply=await fetch(event.request);
-    if(reply.ok)await cache.put(new URL(name,root),reply.clone());
+    if(reply.status===200)await cache.put(new URL(name,root),reply.clone());
     return reply;
   })());
 });
