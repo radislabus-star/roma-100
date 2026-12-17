@@ -185,21 +185,21 @@ function mediaEffects(){
   if(channel==='replySound'&&cutoff)return wave(track,Math.min(.36,cutoff));
   send(player,channel,track,data,level*strength,cutoff)
  }
- function landing(pitch,fast,won,cheers,cutoff){
+ function landing(pitch,fast,won,cheers,reply){
   if(!level)return;
-  const quick=fast||cutoff;
-  const tracks=[[SOUNDS.place,quick ? .01 : .178,pitch,level],
-   [SOUNDS.stars,quick ? .06 : .233,Math.min(1.25,pitch),level*(won ? .61 : .86)]];
+  const tracks=[[SOUNDS.place,fast ? .01 : .178,pitch,level],
+   [SOUNDS.stars,fast ? .06 : .233,Math.min(1.25,pitch),level*(won ? .61 : .86)]];
   if(won){
-   const at=cutoff ? .04 : .25;
-   tracks.push([SOUNDS.fanfare,at,1,level*(cutoff ? .53 : 1)]);
-   if(cheers)tracks.push([SOUNDS[cheers],at,1,level*(cutoff ? .48 : 1)])
+   tracks.push([SOUNDS.fanfare,.25,1,level*.8]);
+   if(cheers)tracks.push([SOUNDS.crowd,.25,1,level])
   }
-  // One play call for the win sound and the reply, even after a drag.
-  if(won&&cutoff)return wave(tracks,Math.min(.48,cutoff));
-  send(player,won?'fanfare':'place',tracks,won?SOUNDS[cheers||'fanfare']:SOUNDS.place,level,cutoff)
+  const direct=won?(cheers?SOUNDS.crowd:SOUNDS.fanfare):SOUNDS.place;
+  // Play the entire celebration and the reply in one gesture. If the
+  // decoder is still warming up, the native player can play the cheer first.
+  if(won&&reply)return wave(tracks)||'data:audio/mpeg;base64,'+direct;
+  send(player,won?'fanfare':'place',tracks,direct,level)
  }
- function scene(el,speech,voice,sound,delay,strength){
+ function scene(el,speech,voice,sound,delay,strength,cheer=false){
   const data=SOUNDS[sound];
   if(!level){
    if(!voice||!speech||!samples.has(speech))return false;
@@ -207,8 +207,10 @@ function mediaEffects(){
    return true
   }
   if(!data||(voice&&speech&&(!samples.has(data)||!samples.has(speech))))return false;
-  send(el,'picture',[[data,delay,1,level*strength],[speech,0,1,voice/100]],
-   voice&&speech?speech:data,voice&&speech?voice/100:level);
+  const parts=[[data,delay,1,level*strength],[speech,0,1,voice/100]];
+  if(cheer)parts.push([SOUNDS.crowd,0,1,level]);
+  const talk=voice&&speech;
+  send(el,'picture',parts,talk?speech:cheer?SOUNDS.crowd:data,talk?voice/100:level);
   return true
  }
  for(const event of ['touchend','pointerup','click'])window.addEventListener(event,release,{capture:true,passive:true});

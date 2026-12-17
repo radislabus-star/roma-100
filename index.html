@@ -594,7 +594,7 @@ dialog.small[open]{display:flex;flex-direction:column;gap:15px}
   </div>
   <button class="option" id="taskVoice" type="button"><span class="switchLabel">Голос заданий<small>Диктор читает задания и буквы</small></span><span class="switch"></span></button>
   <button class="option" id="narrator" type="button"><span class="switchLabel">Голос диктора<small>Картинки и мультики</small></span><span class="switch"></span></button>
-  <button class="option" id="crowd"><span>Аплодисменты</span><span class="switch"></span></button>
+  <button class="option" id="crowd"><span>Аплодисменты и «Ура!»</span><span class="switch"></span></button>
  </div>
  <button class="option" id="pairing"><span><i data-icon="team"></i>Вдвоём с папой</span><span class="switch"></span></button>
  <button class="option" id="dark"><span><i data-icon="moon"></i>Ночное море</span><span class="switch"></span></button>
@@ -743,8 +743,6 @@ const mom=(()=>{
  // Take 5 ends mid-sentence. Keep the whole message in the preview only.
  const groups=[[0,1,2],[3,4],[6,7,8],[9,10,11],[14,12,13]];
  const preview=[14,0,1,2,3,4,6,7,8,9,10,11,12,13,5];
- // These times limit the effects, never the recordings.
- const cueLength=[.47,.81,1.08,.34,1,.48,1.2,.88,1.24,1.43,.79,1.18,1.12,1.35,.4];
  let savedReplies={};
  try{savedReplies=JSON.parse(localStorage.getItem(key))||{}}catch{}
  const valid=(n,limit)=>Number.isInteger(n)&&n>=0&&n<limit?n:0;
@@ -779,15 +777,23 @@ const mom=(()=>{
   setTimeout(()=>{if(active())preview.forEach(prepare);else primed=false},180)
  }
  const owns=()=>momPlayer.dataset.take!==undefined;
- let retryTimer=0,stalled=0;
+ let retryTimer=0,stalled=0,praiseTimer=0;
  function stop(){
-  generation++;pending=null;clearTimeout(retryTimer);clearTimeout(stalled);
+  generation++;pending=null;clearTimeout(retryTimer);clearTimeout(stalled);clearTimeout(praiseTimer);
   if(!owns())return;
   delete momPlayer.dataset.take;
   momPlayer.onerror=momPlayer.onplaying=momPlayer.onended=null;
   momPlayer.pause();momPlayer.removeAttribute('src');momPlayer.load()
  }
- function speak(n,chime){
+ // Web Audio plays the crowd independently. Leave room for its full
+ // 1.71 s cheer after the 0.25 s landing. A new action cancels the reply.
+ function praise(n,chime,delay=2000){
+  if(n==null||!active())return;
+  if(fx.speaker||!fxLevel){speak(n,chime,true);return}
+  stop();
+  praiseTimer=setTimeout(()=>speak(n),delay)
+ }
+ function speak(n,chime,win=false){
   if(n==null||!active())return;
   stop();fx.claimSpeaker?.();
   const tick=generation;
@@ -797,10 +803,11 @@ const mom=(()=>{
   const ogg=()=>'data:audio/ogg;base64,'+MAMA_TAKES[n];
   const mp3=()=>clips.get(n);
   const direct=()=>portable?null:webFile(n);
-  const mix=()=>withChime(n,chime);
+  const mix=()=>chime?.startsWith('data:audio/wav;')?withChime(n,chime):null;
+  const first=()=>win?chime:null;
   if(useMp3||portable)prepare(n);
   // Start play inside this tap, even if the request or decoding is still pending.
-  const routes=useMp3?[mix,mp3,direct,ogg]:[ogg,mp3,direct];
+  const routes=useMp3?[mix,first,mp3,direct,ogg]:[ogg,mp3,direct];
   function attempt(place){
    if(!current())return;
    const source=routes[place]?.();
@@ -814,12 +821,18 @@ const mom=(()=>{
     if(!valid())return;
     clearTimeout(stalled);pending=null;attempt(place+1)
    };
-   momPlayer.onended=()=>{clearTimeout(stalled)};
+   const introOnly=source===chime;
+   momPlayer.onended=()=>{
+    if(!valid())return;
+    clearTimeout(stalled);
+    if(introOnly)attempt(place+1)
+   };
    momPlayer.onplaying=()=>{if(valid()){clearTimeout(stalled);pending=null}};
    momPlayer.onerror=()=>{if(momPlayer.error)failed()};
    momPlayer.src=source;
    momPlayer.defaultPlaybackRate=1;momPlayer.playbackRate=1;
-   momPlayer.muted=false;momPlayer.volume=source.startsWith('data:audio/wav;')?1:voiceLevel/100;
+   momPlayer.muted=false;
+   momPlayer.volume=source.startsWith('data:audio/wav;')?1:(introOnly?fxLevel:voiceLevel)/100;
    function play(retry){
     if(!valid())return;
     // A real iPhone can require the end of the touch that placed the letter.
@@ -891,7 +904,8 @@ const mom=(()=>{
   })
  };
  $('settings').addEventListener('close',()=>{if(owns()||!voicePlayer.paused)stopReaction()});
- return {active,reward,speak,retry,love,stop,updateMix,acknowledge:()=>speak(take(0)),lead:n=>n==null?0:cueLength[n]}
+ return {active,reward,praise,retry,love,stop,updateMix,acknowledge:()=>speak(take(0)),
+  confirm:cheer=>praise(take(0),cheer,1750)}
 })();
 function applyMix(){
  mom.updateMix();
@@ -901,7 +915,6 @@ function applyMix(){
  $('testSounds').querySelector('span').textContent=fxLevel?'Проверить звуки':'Звуки выключены';
  toggle('narrator',narrator);toggle('taskVoice',promptsOn);
  toggle('crowd',crowd);
- $('crowd').firstElementChild.textContent=narrator?'Аплодисменты и «Ура!»':'Аплодисменты';
  fx.volume(fxLevel);
  voicePlayer.volume=voiceLevel/100;
  voicePlayer.muted=voiceLevel===0;
@@ -1461,7 +1474,9 @@ voicePlayer.disableRemotePlayback=true;
 function spoken(word){
  return !narrator||typeof VOICES==='undefined'?null:(VOICES[word]||VOICES['♥'])
 }
-function pictureAudio(word,sound,delay=0,strength=1){
+function pictureAudio(word,sound,delay=0,strength=1,cheer=false){
+ if(cheer&&!fx.speaker)fx.play('crowd','crowd');
+ if(cheer&&fx.speaker&&!narrator&&fx.scene(fx.speaker,null,0,sound,delay,strength,true))return;
  if(!narrator||bonusArt[word]){
   const family=word==='МАМА'||word==='РОМА';
   if(family&&fx.speaker&&mom.active()){
@@ -1472,7 +1487,7 @@ function pictureAudio(word,sound,delay=0,strength=1){
   return
  }
  const speech=spoken(word);
- if(fx.scene?.(voicePlayer,speech,voiceLevel,sound,delay,strength))return;
+ if(fx.scene?.(voicePlayer,speech,voiceLevel,sound,delay,strength,cheer))return;
  fx.play(sound,'picture',delay,1,strength);
  playVoice(word)
 }
@@ -1512,7 +1527,7 @@ function leavePicture(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)leavePicture()});
 window.addEventListener('pagehide',leavePicture);
 
-function react(confirmListen=false){
+function react(confirmListen=false,cheer=false){
  if(document.hidden||document.querySelector('dialog[open]'))return;
  stopReaction();
  const svg=$('hero').querySelector('svg');
@@ -1530,8 +1545,8 @@ function react(confirmListen=false){
  storyTimer=setTimeout(()=>{
   stopReaction();
   if(confirmListen===true&&!picked.length&&mom.active())mom.acknowledge()
- },message?4250:animal?FILM_MS:ITEM_MS);
- pictureAudio(w,animal?w:'stars',animal?0:.19)
+ },message?4250:animal?FILM_MS:cheer?1800:ITEM_MS);
+ pictureAudio(w,animal?w:'stars',animal?0:.19,1,cheer)
 }
 function animateItem(svg,subject=w){
  const wheel=['МЯЧ','ЮЛА','РУЛЬ','ПИЦЦА','ЧАСЫ'].includes(subject);
@@ -1549,12 +1564,11 @@ function endParty(){
  fx.stop('crowd');fx.stop('fanfare');
  resetMotion(party);$('party').replaceChildren()
 }
-function celebration(cheers,cutoff){
+function celebration(){
  endParty();stopReaction();
  if(!fx.landing){
-  const at=cutoff ? .04 : .25;
-  fx.play('fanfare','fanfare',at,1,cutoff ? .53 : 1,cutoff);
-  if(cheers)fx.play(cheers,'crowd',at,1,cutoff ? .48 : 1,cutoff)
+  fx.play('fanfare','fanfare',.25,1,.8);
+  if(crowd)fx.play('crowd','crowd',.25)
  }
  if(quietUI||!document.body.animate)return;
  const stage=$('party'),r=stage.getBoundingClientRect();
@@ -1919,8 +1933,16 @@ function finishMatch(){
  stopReaction();clearClue();picturePending=false;ask='word/'+w;
  update();arrive();
  if(document.hidden||document.querySelector('dialog[open]')||!$('seaLayer').hidden||!$('cinema').hidden)return;
- if(task!=='duo'&&!quietUI)react(task==='listen');
- else{
+ if(task!=='duo'&&!quietUI)react(task==='listen',crowd);
+ else if(crowd&&fxLevel){
+  if(task==='listen'&&mom.active()){
+   if(!fx.speaker)fx.play('crowd','crowd');
+   mom.confirm(fx.speaker?'data:audio/mpeg;base64,'+SOUNDS.crowd:null)
+  }else if(!fx.scene?.(fx.speaker,null,0,'stars',0,.65,true)){
+   fx.play('stars','answer',0,1,.65);
+   fx.play('crowd','crowd')
+  }
+ }else{
   fx.play('stars','answer',0,1,.65);
   if(task==='listen'&&mom.active())mom.acknowledge()
  }
@@ -2102,12 +2124,9 @@ function choose(k,origin=null){
  fx.stop('hint');fx.stop('aim');
  const pitch=[1,1.122,1.26,1.335,1.498,1.682,1.888,2][picked.length-1];
  const clip=done()?mom.reward():null;
- const cutoff=mom.lead(clip);
- const cheers=crowd?(narrator?'crowd':'applause'):null;
  if(!fx.landing){
-  const quick=quietUI||cutoff;
-  fx.play('place','place',quick ? .01 : .178,pitch,1,cutoff);
-  fx.play('stars','stars',quick ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86,cutoff)
+  fx.play('place','place',quietUI ? .01 : .178,pitch);
+  fx.play('stars','stars',quietUI ? .06 : .233,Math.min(1.25,pitch),done() ? .61 : .86)
  }
  if(done()&&!custom){seen.add(w);save()}
  update();
@@ -2120,9 +2139,9 @@ function choose(k,origin=null){
     {transform:'translateY(-4px) scale(1.06)',offset:.78},
     {transform:'none'}],305,0,()=>{slot.style.pointerEvents=''})
  }
- if(done())celebration(cheers,cutoff);
- const chime=fx.landing?.(pitch,quietUI,done(),cheers,cutoff);
- if(clip!=null)mom.speak(clip,chime)
+ if(done())celebration();
+ const chime=fx.landing?.(pitch,quietUI,done(),crowd,clip!=null);
+ if(clip!=null)mom.praise(clip,chime)
 }
 function beginDrag(e,k){
  if(!e.isPrimary||e.button!==0||drag||done())return;
