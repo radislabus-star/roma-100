@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#104a69">
+<title>Ромины слова · Острова</title>
+<link rel="icon" href="./whale-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#1b96a9,#0d4568 49%,#061b3a);color:#fff7e2;text-align:center;display:grid;place-items:center;font:600 18px/1.45 system-ui,sans-serif}
+main{width:min(100%,26rem);padding:24px}
+img{border-radius:29%;box-shadow:0 12px 36px #07163855}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.2;margin:.75em 0 .4em}
+p{margin:.5em 0 1.2em;color:#d4fcff;font-size:17px}
+button,a{font:inherit;background:#85ffe0;border:0;border-radius:32px;padding:12px 24px;color:#0c3655;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){img{animation:swim 2.2s ease-in-out infinite alternate}@keyframes swim{to{transform:translateY(-8px) rotate(4deg)}}}
+</style>
+</head>
+<body>
+<main>
+<img src="./whale-192.png" alt="" width="110" height="110">
+<div role="status"><h1 id="heading">Открываем острова…</h1>
+<p id="detail">15 островов и 90 заданий</p></div>
+<button id="retry" hidden>Попробовать ещё раз</button>
+<noscript>Для игры нужно включить JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+// This standalone URL is unknown to older workers. Never clear site data:
+// the game, its offline content and the child's progress share this origin.
+const workers=navigator.serviceWorker;
+const retry=document.getElementById('retry');
+const heading=document.getElementById('heading'),detail=document.getElementById('detail');
+let leaving=false;
+function openGame(url){
+  if(leaving)return;
+  leaving=true;
+  location.replace(url)
+}
+function showRetry(){
+  if(leaving)return;
+  heading.textContent='Обновление ещё не готово';
+  detail.textContent='Проверьте интернет и попробуйте снова. Прогресс сохранён в этом браузере.';
+  retry.hidden=false
+}
+retry.onclick=()=>location.reload();
+window.addEventListener('online',()=>{if(!retry.hidden)location.reload()});
+function confirmRelease(){
+  const target=workers.controller;
+  if(!target||leaving)return;
+  const channel=new MessageChannel();
+  channel.port1.onmessage=event=>{
+    channel.port1.close();
+    if(target===workers.controller&&event.data?.type==='roma:islands-ready'&&event.data.build){
+      openGame('./#islands')
+    }
+  };
+  target.postMessage('roma:check-islands',[channel.port2])
+}
+async function start(){
+  if(!workers||!workers.controller){
+    openGame('./?islands=90#islands');
+    return
+  }
+  workers.addEventListener('controllerchange',confirmRelease);
+  const registration=await workers.getRegistration();
+  if(!registration||registration.scope!==new URL('./',location.href).href){
+    openGame('./?islands=90#islands');
+    return
+  }
+  try{
+    if(!registration.installing&&!registration.waiting)await registration.update()
+  }catch{
+    // An already updated phone can still launch if the network drops.
+    confirmRelease();showRetry();return
+  }
+  const next=registration.installing||registration.waiting;
+  if(!next){confirmRelease();return}
+  function changed(){
+    if(next.state==='activated')confirmRelease();
+    if(next.state==='redundant'){confirmRelease();showRetry()}
+  }
+  next.addEventListener('statechange',changed);
+  changed()
+}
+// A timeout only offers a retry. It must never redirect into the stale app.
+setTimeout(showRetry,30000);
+start().catch(showRetry)
+</script>
+</body>
+</html>

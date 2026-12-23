@@ -1,10 +1,10 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'12b58efe970007';
+const current=prefix+'65dfc5e448f187';
 const root=new URL(self.registration.scope);
 // SHA-256 of each offline file. Reuse an existing response only when its bytes match.
 const digests={
-  "index.html": "ede30634cd837a6a332dd928c5ab49327434a5df2ef03eb5e622a776fd069b09",
+  "index.html": "6386f72753faca192f4e2b3d0b0918c5ae0cf7ff64e431a1a5b453acd95eca12",
   "mama.js": "e473debf1366316d16eed69db93b05a2b364cb9e6343e68793963448d6d3b102",
   "tasks-ru.js": "553ff5d06b40f7d31c0c022364fb21aa84fbc133ee68a1d96680d2bb948fe6e7",
   "director.js": "b6ce0ab2ad32c78581010c95ee9c1eeff36a74ae8db2c4d7ed2c4c0e4314a3ae",
@@ -73,7 +73,11 @@ async function installFile(cache,previous,name){
   if(!await matches(response,name)){
     response=await fetch(url,{cache:'force-cache'});
     if(!await matches(response,name)){
-      response=await fetch(url,{cache:'reload'});
+      // Some mobile HTTP caches and CDN edges may still return the old
+      // response. Fetch the exact revision and store under the normal URL.
+      const fresh=new URL(url);
+      fresh.searchParams.set('rev',digests[name].slice(0,16));
+      response=await fetch(fresh,{cache:'no-store'});
       if(!await matches(response,name))throw new Error('Incomplete game update: '+name);
     }
   }
@@ -92,7 +96,11 @@ self.addEventListener('install',event=>{
     const cache=await caches.open(current);
     const old=(await caches.keys()).reverse().find(k=>k.startsWith(prefix)&&k!==current);
     const previous=old?await caches.open(old):null;
-    await Promise.all(files.map(name=>installFile(cache,previous,name)));
+    // Bound the number of large audio files decoded and hashed at once.
+    const pending=files.slice();
+    await Promise.all(Array.from({length:4},async()=>{
+      while(pending.length)await installFile(cache,previous,pending.shift());
+    }));
     await self.skipWaiting();
   })());
 });
@@ -103,6 +111,13 @@ self.addEventListener('activate',event=>{
       if(k.startsWith(prefix)&&k!==current)await caches.delete(k);
     }
   })());
+});
+// update.html is intentionally outside the offline routing table. An old
+// controller can serve the old index for *any* query string on the home URL.
+self.addEventListener('message',event=>{
+  if(event.data==='roma:check-islands'&&event.ports[0]){
+    event.ports[0].postMessage({type:'roma:islands-ready',build:digests['index.html']})
+  }
 });
 self.addEventListener('fetch',event=>{
   const u=new URL(event.request.url),name=local.get(u.pathname);

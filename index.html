@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
 <meta charset="UTF-8">
+<script>
+// A browser without an offline worker gets a fresh document from update.html.
+if(location.search==='?islands=90')history.replaceState(null,'',location.pathname+location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#104a69">
 <link rel="preload" href="./mama.js" as="script">
@@ -2408,11 +2412,39 @@ if(location.hash==='#words'){
 </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  function prepareOffline(){
-    navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}).catch(() => {});
+  const workers=navigator.serviceWorker;
+  let controller=workers.controller, pending=false, reloading=false, checked=0;
+  // Apply an installed release on the home screen or island map. Let an
+  // active round, drawing or family recording finish in its own time.
+  function applyUpdate(){
+    if(!pending||reloading||document.hidden||document.querySelector('dialog[open]'))return;
+    if(intro.hidden&&($('islands').hidden||$('islandMap').hidden))return;
+    reloading=true;location.reload()
   }
-  if(navigator.serviceWorker.controller)prepareOffline();
-  else window.addEventListener('load',prepareOffline,{once:true});
+  workers.addEventListener('controllerchange',()=>{
+    const previous=controller;
+    controller=workers.controller;
+    if(!previous||!controller||previous===controller||pending)return;
+    pending=true;
+    const watch=new MutationObserver(applyUpdate);
+    for(const node of [intro,$('islands'),$('islandMap'),...document.querySelectorAll('dialog')]){
+      watch.observe(node,{attributes:true,attributeFilter:['hidden','open']})
+    }
+    applyUpdate()
+  });
+  async function checkRelease(){
+    if(document.hidden||!navigator.onLine||Date.now()-checked<60000)return;
+    checked=Date.now();
+    try{
+      const registration=await workers.register('./sw.js',{scope:'./',updateViaCache:'none'});
+      if(controller&&registration.active&&!registration.installing)await registration.update()
+    }catch{checked=0}
+  }
+  if(controller)checkRelease();
+  else window.addEventListener('load',checkRelease,{once:true});
+  window.addEventListener('online',()=>{checked=0;checkRelease()});
+  window.addEventListener('pageshow',event=>{if(event.persisted){applyUpdate();checkRelease()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyUpdate();checkRelease()}});
 }
 </script>
 <script async src="./tasks-ru.js" onload="showTask();say()"></script>
@@ -2420,11 +2452,11 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
 <script async fetchpriority="low" src="./voice-ru.js"></script>
 <script defer fetchpriority="low" id="cartoonAudio" src="./director-audio.js"></script>
 <script src="./director.js"></script>
-<script src="./islands-voice.js" defer></script>
+<script src="./islands-voice.js?v=90" defer></script>
 <script src="./adventure-voice.js" defer></script>
 <script src="./journey.js" defer></script>
 <script src="./adventures.js" defer></script>
 <script src="./aquarium.js" defer></script>
 <script src="./discover.js" defer></script>
-<script src="./islands.js" defer></script>
+<script src="./islands.js?v=90" defer></script>
 </body></html>
