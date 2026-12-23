@@ -1,6 +1,6 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'b38c126e371530';
+const current=prefix+'62e11fef891f60';
 const root=new URL(self.registration.scope);
 // SHA-256 of each offline file. Reuse an existing response only when its bytes match.
 const digests={
@@ -35,7 +35,7 @@ const digests={
   "audio/15.mp3": "b130fbb9262344455973a1897b7c73e4d620734610e0555dc3036caf45f780b4",
   "islands.js": "d0e32a07374540c67eb4b0368d7f523bafea223b3e107d94d67ec86c75b70082",
   "islands.css": "fef9c8a9f84a39f8a82ec5fc09beed6648fa8b033f9339b052da2963a0f4c338",
-  "islands-voice.js": "0cd42850db2e05c74f8da09fdf09d8546c1bce3bc905954e32892d8d21d0b629"
+  "islands-voice.js": "c2ce6c82195436893a1df6ed860a49a06221f64094e1018f63e500b01b86106f"
 };
 const files=Object.keys(digests);
 async function matches(response,name){
