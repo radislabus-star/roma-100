@@ -1,10 +1,10 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'69cbf7f6eb0fa4';
+const current=prefix+'b38c126e371530';
 const root=new URL(self.registration.scope);
 // SHA-256 of each offline file. Reuse an existing response only when its bytes match.
 const digests={
-  "index.html": "aaa74fcc9d9e0a3e1d3c7680eec599deccbe6ae7a15b076995f579db2776c2be",
+  "index.html": "364baf97f733aea9e710ca9560f6c6889ed795e87df31f54df69330d9bb8d15d",
   "mama.js": "e473debf1366316d16eed69db93b05a2b364cb9e6343e68793963448d6d3b102",
   "tasks-ru.js": "553ff5d06b40f7d31c0c022364fb21aa84fbc133ee68a1d96680d2bb948fe6e7",
   "director.js": "b6ce0ab2ad32c78581010c95ee9c1eeff36a74ae8db2c4d7ed2c4c0e4314a3ae",
@@ -14,7 +14,7 @@ const digests={
   "sounds.js": "d0ac235c42e8050bc46453cbf5af55be4ad7b1ec4b40ec5987c828519d0ead82",
   "voice-ru.js": "f5ad752e165d42e4606448b307c65097a652018edc0fbdcd2c92f8bac98563fc",
   "Roma-Sea.html": "7f8541ae5460c737520aa274e1a9bf9e1cf9b1a1d12a3ac8b1e52f3030e27b18",
-  "manifest.webmanifest": "fe7e21b78fffbcd1c9991660f889c9f2f89cf4003f4e523163ff9ba82a3cc7d7",
+  "manifest.webmanifest": "f3522aefa1f8a1ac63ce268ff405a338a1c2f603051ee3ff6ea541cd34831600",
   "whale-192.png": "e2156f7e4e99919e17eb7409718f133ad760cf3c2e0072d6193eef00f35e4c2c",
   "whale-512.png": "3274edb638e00e83a68732d0154253d7593d143425a7b49547c1473c35e67dfc",
   "questions-ru.js": "196707ccd5cdc55899d9e2c84ee4098a47c0986dd7c04ad67ab8b15933bc3c12",
@@ -32,7 +32,10 @@ const digests={
   "audio/12.mp3": "fa3bbe5ac6397f6a2df054a0b35d549d2401e16a31e3a727b2776735539188f1",
   "audio/13.mp3": "92d5c64f34dc2b37e80a07e2ce22b1768332feb191f70007eee3f9a4b840371c",
   "audio/14.mp3": "4b753f656fadc1accb1f7d1f85e433b95c688ff00660a8f829e23035c4c0c491",
-  "audio/15.mp3": "b130fbb9262344455973a1897b7c73e4d620734610e0555dc3036caf45f780b4"
+  "audio/15.mp3": "b130fbb9262344455973a1897b7c73e4d620734610e0555dc3036caf45f780b4",
+  "islands.js": "d0e32a07374540c67eb4b0368d7f523bafea223b3e107d94d67ec86c75b70082",
+  "islands.css": "fef9c8a9f84a39f8a82ec5fc09beed6648fa8b033f9339b052da2963a0f4c338",
+  "islands-voice.js": "0cd42850db2e05c74f8da09fdf09d8546c1bce3bc905954e32892d8d21d0b629"
 };
 const files=Object.keys(digests);
 async function matches(response,name){
