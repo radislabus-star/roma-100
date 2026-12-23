@@ -1,10 +1,10 @@
 'use strict';
 const prefix='rominy-slova-'+self.registration.scope+'-';
-const current=prefix+'62e11fef891f60';
+const current=prefix+'12b58efe970007';
 const root=new URL(self.registration.scope);
 // SHA-256 of each offline file. Reuse an existing response only when its bytes match.
 const digests={
-  "index.html": "364baf97f733aea9e710ca9560f6c6889ed795e87df31f54df69330d9bb8d15d",
+  "index.html": "ede30634cd837a6a332dd928c5ab49327434a5df2ef03eb5e622a776fd069b09",
   "mama.js": "e473debf1366316d16eed69db93b05a2b364cb9e6343e68793963448d6d3b102",
   "tasks-ru.js": "553ff5d06b40f7d31c0c022364fb21aa84fbc133ee68a1d96680d2bb948fe6e7",
   "director.js": "b6ce0ab2ad32c78581010c95ee9c1eeff36a74ae8db2c4d7ed2c4c0e4314a3ae",
@@ -14,7 +14,7 @@ const digests={
   "sounds.js": "d0ac235c42e8050bc46453cbf5af55be4ad7b1ec4b40ec5987c828519d0ead82",
   "voice-ru.js": "f5ad752e165d42e4606448b307c65097a652018edc0fbdcd2c92f8bac98563fc",
   "Roma-Sea.html": "7f8541ae5460c737520aa274e1a9bf9e1cf9b1a1d12a3ac8b1e52f3030e27b18",
-  "manifest.webmanifest": "f3522aefa1f8a1ac63ce268ff405a338a1c2f603051ee3ff6ea541cd34831600",
+  "manifest.webmanifest": "7fa8bd58c0cc4043bdc916078916cca1c82a97e62e0b959aa3725f26d6791643",
   "whale-192.png": "e2156f7e4e99919e17eb7409718f133ad760cf3c2e0072d6193eef00f35e4c2c",
   "whale-512.png": "3274edb638e00e83a68732d0154253d7593d143425a7b49547c1473c35e67dfc",
   "questions-ru.js": "196707ccd5cdc55899d9e2c84ee4098a47c0986dd7c04ad67ab8b15933bc3c12",
@@ -33,9 +33,18 @@ const digests={
   "audio/13.mp3": "92d5c64f34dc2b37e80a07e2ce22b1768332feb191f70007eee3f9a4b840371c",
   "audio/14.mp3": "4b753f656fadc1accb1f7d1f85e433b95c688ff00660a8f829e23035c4c0c491",
   "audio/15.mp3": "b130fbb9262344455973a1897b7c73e4d620734610e0555dc3036caf45f780b4",
-  "islands.js": "d0e32a07374540c67eb4b0368d7f523bafea223b3e107d94d67ec86c75b70082",
+  "islands.js": "84bedc0bf8f4607f864656025d6992db56a0ccc82644926159eed858a6016b57",
   "islands.css": "fef9c8a9f84a39f8a82ec5fc09beed6648fa8b033f9339b052da2963a0f4c338",
-  "islands-voice.js": "c2ce6c82195436893a1df6ed860a49a06221f64094e1018f63e500b01b86106f"
+  "islands-voice.js": "c2ce6c82195436893a1df6ed860a49a06221f64094e1018f63e500b01b86106f",
+  "adventures.js": "4cac668e5bae3f297ec6b35a33cd00c657d217b9f21e6a5a4304639db95eebac",
+  "adventures.css": "127af0d8d4858af4e5cc291956514e69d957c77d000814aabc5137b304e0550c",
+  "aquarium.js": "a3c3fd06ba5925d8b506cfa1eead242e8ee79e1cb0d40d13b486ba9cc7b8d2e8",
+  "aquarium.css": "c67e6678cbbe648362c6b3708356b7d588ebedf5644f07dc049c3831822ff42b",
+  "journey.js": "4286791307aa8d7018b655c45d229db6f563065a182a24f92273bb43865ad8de",
+  "journey.css": "74ac0bda073610e63abca99fdebabaabda017772f4e539b496ad53b6b95c7e75",
+  "adventure-voice.js": "967707c9ecd09114f0134ad6164b0e90aa0208e9fc1b8fb5a1970b39d69e6bb1",
+  "discover.js": "0f95069bd12f968e9aa1d0c3456f8ab401b12c061e60d621b666c29555277354",
+  "discover.css": "7117d07befd8db0c63f050e77bf12775795d35f450390661e96c4b4c348818dd"
 };
 const files=Object.keys(digests);
 async function matches(response,name){

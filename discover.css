@@ -1,0 +1,76 @@
+#islandBoard .guide{outline:4px solid #ffdb66;outline-offset:2px;box-shadow:0 0 18px #ffdc7f87}
+.detPanel{display:grid;gap:clamp(12px,4cqh,32px);width:min(96cqw,calc(39cqh * var(--n)),960px)}
+.detRow{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:min(2cqw,20px)}
+.detRow>span,#islandBoard .detRow button{display:grid;place-items:center;aspect-ratio:1;border:2px solid #86e9ea88;border-radius:22%;background:#06375f75}
+#islandBoard .detRow button{background:linear-gradient(#2c8aab,#11507c);box-shadow:0 4px #062d53}
+#islandBoard .detRow .detFound{background:#75e8d0}
+.puzzleWrap{display:flex;flex-direction:column;align-items:center;gap:4cqh;width:100%;height:100%;justify-content:center}
+.puzzleFrame,.puzzleParts{display:grid;grid-template-columns:repeat(var(--xCount),1fr);grid-template-rows:repeat(var(--yCount),1fr);aspect-ratio:1.2}
+.puzzleFrame{width:min(65cqw,60cqh);border:3px solid #a6faea;background:#064160;border-radius:9%;box-shadow:0 6px #002d4d;overflow:hidden}
+.puzzleParts{gap:clamp(6px,1.8cqh,18px);width:min(78cqw,48cqh)}
+.puzzleSlot,#islandBoard .puzzleParts button{min-width:0;min-height:0;position:relative;overflow:hidden;border:1px solid #b2fff34f;border-radius:0}
+#islandBoard .puzzleParts button{background:linear-gradient(#e1fcff,#aee6f3);border:2px solid #e8ffff;box-shadow:0 5px #3575a7;border-radius:16%}
+#islandBoard .puzzleParts button:disabled{opacity:.13}
+.puzzleSlot:not(.placed) .puzzleSlice{opacity:.22}
+.puzzleSlot.waiting{background:#ffe9a8}
+.puzzleSlot.waiting .puzzleSlice{opacity:.62}
+.puzzleSlot.placed{background:#dffaff;border-color:transparent}
+.puzzleSlice{position:absolute;width:calc(var(--xCount)*100%);height:calc(var(--yCount)*100%);left:calc(-100%*var(--x));top:calc(-100%*var(--y));display:grid;place-items:center;pointer-events:none}
+@container(min-aspect-ratio: 6/5){
+ .puzzleWrap{flex-direction:row;gap:5cqw}
+ .puzzleFrame{width:min(48cqw,101cqh)}
+ .puzzleParts{width:min(42cqw,94cqh)}
+}
+@container(min-aspect-ratio: 3/1){
+ .puzzleFrame{width:103cqh}
+ .puzzleParts{width:101cqh}
+}
+.paintGoal,.paintMix,.paintJars{display:flex;align-items:center;justify-content:center;gap:min(3cqw,30px)}
+.paintFish{width:min(42cqw,56cqh);height:min(38cqw,46cqh);filter:drop-shadow(0 7px 4px #04234361)}
+.paintMix{font-size:clamp(20px,min(6cqw,12cqh),64px);gap:10px}
+.paintMix b{border-radius:50%;border:2px dashed #fff8cc;width:1.6em;aspect-ratio:1;display:grid;place-items:center}
+.paintMix b.hasInk,.paintMix b.mixed{color:#0a3753;border:2px solid #fffae1}
+#islandBoard .paintJars button{width:min(20cqw,29cqh,144px);aspect-ratio:1;border:3px solid #fffcf1;background:linear-gradient(#fff4,transparent 42%),var(--inkColor);color:#123957;box-shadow:0 6px #104364,0 0 0 5px #fff3;border-radius:50%;font-size:min(10cqw,12cqh,66px)}
+#islandBoard .paintJars button.guide{outline-offset:6px}
+.bridge{--gapWidth:min(72cqw,125cqh);--unit:calc(var(--gapWidth)/var(--lengthGoal));width:100%;display:grid;justify-items:center;gap:min(10cqh,45px);padding-top:2cqh}
+.bridgeTop,.bridgeStock,.bridgeWood,.bridgeGap,.built{display:flex;align-items:center;justify-content:center}
+.bridgeTop{width:100%}
+#islandBoard .bridgeTop .isPhoto{width:min(13cqw,25cqh);height:min(13cqw,25cqh);background:linear-gradient(transparent 84%,#aeef86 85%,#21806d 94%);border-radius:22%}
+#islandBoard .bridgeTop .isPhoto:first-child{position:relative;z-index:1;transition:transform .5s ease;transform:translate(calc(var(--across)*var(--gapWidth)),calc(-7cqh * var(--across)))}
+.bridgeGap{position:relative;width:var(--gapWidth);height:min(12cqh,65px);background:#12375d91;border-radius:12px}
+.bridgeGap>i,.bridgeWood>i{flex:1;height:100%;border:1.5px dashed #d9ffefab;border-radius:7px}
+.built{position:absolute;inset:0;justify-content:flex-start}
+.bridgeWood{width:calc(var(--length)*var(--unit));height:100%;background:#ffbb69;border-radius:7px;box-shadow:0 5px #8f4e3c}
+.bridgeWood>i{background:linear-gradient(#ffffff33,#cc6d2830);border:2px solid #ffe2a0}
+.bridgeStock{gap:min(2.4cqw,18px)}
+#islandBoard .bridgeStock button{width:calc(var(--unit)*var(--length));height:min(17cqh,78px);border:0;background:#082a4788;border-radius:10px;padding:4px}
+.bridgeStock .bridgeWood{--unit:min(10cqw,12cqh,75px)}
+#islandBoard .bridgeUndo{display:flex;padding:2px 17px}
+#islandBoard .bridgeUndo:disabled{opacity:.5}
+#islandBoard[data-game=time] h4{margin:0;color:#ffdc84;font-size:clamp(16px,min(5cqw,8cqh),32px)}
+.timePath,.timeCards{display:flex;align-items:center;gap:min(2cqw,22px)}
+.timePath>span,#islandBoard .timeCards button{display:grid;place-items:center;width:min(22cqw,41cqh,204px);aspect-ratio:1.16;border-radius:18%;font-size:clamp(20px,7cqh,48px)}
+.timePath>span{border:2px dashed #a3edff94;color:#bfefff63}
+#islandBoard .timeCards button,.timePath .complete{border:2px solid #d5faff;background:linear-gradient(#9ce5ff,#caffef);box-shadow:0 5px #257586}
+.timeCards button:disabled{opacity:.16}
+.timePath svg,.timeCards svg{width:100%;height:100%}
+.kindHero{position:relative;height:min(46cqh,47cqw);aspect-ratio:1.2;display:grid;place-items:center}
+.kindNeed{position:absolute;display:grid;place-items:center;top:3%;right:-17%;background:#edfcff;color:#123e65;border-radius:50%;width:40%;aspect-ratio:1;box-shadow:0 4px #569ab1;font-size:clamp(17px,5cqh,38px)}
+#islandBoard .soundWave{width:min(62cqw,62cqh,330px);height:min(34cqh,200px);padding:3px;background:linear-gradient(#90ffdc,#5cdddf);border:2px solid #e3fff6;border-radius:30px;color:#0b3960;gap:0;box-shadow:0 6px #106778;font-size:clamp(15px,4cqh,24px)}
+.soundWave span{display:flex;gap:6px;align-items:center;height:90%}
+.soundWave i{border-radius:6px;display:block;width:6px;height:30%;background:#184668}
+.soundWave i:nth-child(even){height:66%}
+.soundWave i:nth-child(4){height:100%}
+@container(max-aspect-ratio: 4/5){
+ .paintGoal{flex-direction:column}
+ .paintFish{width:62cqw;height:34cqh}
+ .paintMix{font-size:9cqw}
+ .bridge{--gapWidth:70cqw}
+}
+@media(max-height:440px){
+ .bridge{gap:5cqh;padding-top:0}
+ #islandBoard .bridgeUndo{position:absolute;left:1%;bottom:0;padding:0;width:44px;font-size:0}
+ #islandBoard .bridgeUndo svg{width:22px;height:22px}
+ #islandBoard[data-game=build]{justify-content:center}
+}
+#islandBoard[data-game=build]{position:relative}

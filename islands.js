@@ -6,6 +6,7 @@ const back=$('islandBack'), title=$('islandTitle'), note=$('islandNote'), cue=$(
 const next=$('islandNext'), help=$('islandHint'), family=$('islandFamily');
 const rounds=6, storageKey='romas.islands.1';
 const modes={
+ ...VOYAGE.modes,
  count:['Счёт','РЫБА','Коснись каждого друга и посчитай.','Посчитай, сколько пальцев у тебя на одной руке.'],
  shadow:['Тени','КРАБ','Посмотри на форму. Сравни хвостики и лапки.','Покажи руками тень зайчика на стене.'],
  memory:['Пары','ОСЬМИНОГ','Запомни, где спрятались друзья.','Попроси взрослого спрятать одну из трёх игрушек. Что пропало?'],
@@ -14,6 +15,7 @@ const modes={
 };
 const sea=['РЫБА','КРАБ','ОСЬМИНОГ','КИТ','МЕДУЗА','ДЕЛЬФИН','СКАТ','МОРЖ','ТЮЛЕНЬ','АКУЛА'];
 const prompts={
+ ...VOYAGE.prompts,
  count:'Сколько здесь друзей? Выбери число.', more:'Где больше друзей?', less:'Где меньше друзей?',
  shadow:'Кто здесь спрятался? Найди по тени.', pattern:'Кто следующий? Продолжи ряд.',
  memory:'Открой две одинаковые картинки.'
@@ -24,7 +26,35 @@ try{
  for(const k in modes)if(Number.isInteger(raw?.[k])&&raw[k]>=0&&raw[k]<=rounds)progress[k]=raw[k]
 }catch{}
 let mode='',level=0,won=false,request='map',muted=false,assist=null,attempts=0;
-let timer=0, hintTimer=0;
+let timer=0, hintTimer=0, dispose=[], replay=null, source='', aided=false,asked=false;
+let group=VOYAGE.read('group',0);
+if(![0,1,2].includes(group))group=0;
+const visited=()=>Object.keys(modes).filter(k=>countDone(k)>0).length;
+const friends=()=>['КИТ','РЫБА','СКАТ','МЕДУЗА','КРАБ','АКУЛА','ОСЬМИНОГ','ДЕЛЬФИН','МОРЖ','ТЮЛЕНЬ'].slice(0,visited()+1);
+let context;
+const playing=new Set();
+function tone(frequency,seconds=.28){
+ if(!fxLevel||document.hidden)return;
+ try{
+  context??=new (window.AudioContext||window.webkitAudioContext)();
+  if(context.state!=='running')context.resume().catch(()=>{});
+  const t=context.currentTime,amp=fxLevel*.0017;
+  const g=context.createGain(),o=context.createOscillator();
+  o.frequency.value=frequency;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.014);
+  g.gain.exponentialRampToValueAtTime(.0001,t+seconds);
+  o.connect(g);g.connect(context.destination);playing.add(o);
+  o.onended=()=>{playing.delete(o);o.disconnect();g.disconnect()};
+  o.start(t);o.stop(t+seconds+.01)
+ }catch{}
+}
+function silence(){for(const o of playing)o.stop();playing.clear()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()});
+function common(){
+ return {board,level,win,wrong,say:sayIsland,picture,svg,icon,tone,note,popUp:pop,
+  assist:fn=>assist=fn,dispose:fn=>dispose.push(fn),listen:fn=>replay=fn,
+  soft:VOYAGE.stats(mode).support&&source!=='practice'}
+}
 const star=icon('star');
 const picture=name=>'<span class="isPhoto">'+draw(name)+'</span>';
 const chooseAnimals=(n,pool=sea)=>mix([...pool]).slice(0,n);
@@ -60,11 +90,11 @@ function audioState(){
  btn.setAttribute('aria-label',off?'Включить голос':'Выключить голос');
  btn.title=btn.getAttribute('aria-label');
  btn.disabled=typeof ISLAND_VOICE==='undefined';
- $('islandSpeak').disabled=off;
+ $('islandSpeak').disabled=off||mode==='parents';
 }
 function sayIsland(id){
  stopPrompt();
- if(muted||!promptsOn||!voiceLevel||document.hidden||typeof ISLAND_VOICE==='undefined'||!ISLAND_VOICE[id])return;
+ if(!id||muted||!promptsOn||!voiceLevel||document.hidden||typeof ISLAND_VOICE==='undefined'||!ISLAND_VOICE[id])return;
  promptPlayer.src='data:audio/mpeg;base64,'+ISLAND_VOICE[id];
  promptPlayer.volume=voiceLevel/100;
  promptPlayer.play().catch(()=>{})
@@ -76,31 +106,62 @@ $('islandMute').onclick=()=>{
  }else muted=!muted;
  audioState();sayIsland(request)
 };
-$('islandSpeak').onclick=()=>sayIsland(request);
+$('islandSpeak').onclick=()=>{if(replay&&!won)replay();else sayIsland(request)};
 function clear(){
- clearTimeout(timer);clearTimeout(hintTimer);assist=null;
+ clearTimeout(timer);clearTimeout(hintTimer);assist=null;replay=null;
+ for(const cleanup of dispose)cleanup();
+ dispose=[];silence();won=false;room.scrollTop=0;
+ $('islandQuestion').hidden=$('islandTools').hidden=false;
+ board.removeAttribute('data-game');
+ $('islandSpeak').hidden=$('islandMute').hidden=false;
  stopPrompt();fx.clear();clearFeedback();
  board.replaceChildren();note.textContent=''
 }
-function showMap(){
- clear();mode='';game.hidden=true;map.hidden=false;
+function showMap(announce='map'){
+ clear();source=mode='';game.hidden=true;map.hidden=false;audioState();
  title.textContent='Выбери остров';back.querySelector('span').textContent='Меню';
  const total=Object.keys(modes).reduce((sum,k)=>sum+countDone(k),0);
- map.innerHTML=`<div class="isScore">${star} ${total} из ${rounds*Object.keys(modes).length}</div>
+ map.innerHTML=`<div class="voyTabs">
+ ${VOYAGE.groups.map(([label],i)=>`<button data-group="${i}" aria-pressed="${i===group}">${label}</button>`).join('')}
+ <span class="isScore">${star} ${total} из ${rounds*Object.keys(modes).length}</span></div>
  <div class="isChart">
  ${svg('<path d="M172 145Q500 14 828 145T668 410Q500 483 332 410T172 145" stroke="#dbffef" opacity=".65" stroke-width="4" stroke-dasharray="6 14"/>','0 0 1000 550')}
  <svg class="isNarrow" aria-hidden="true" viewBox="0 0 360 660" preserveAspectRatio="none" fill="none">
   <path d="M92 101Q180 42 268 101T268 325Q180 265 92 325T180 555Q316 545 268 325" stroke="#dcfff8" stroke-opacity=".52" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 10"/>
  </svg>
- ${Object.keys(modes).map(k=>`<button data-mode="${k}">${atoll(k)}<span class="isName">${modes[k][0]}<small>${star}${countDone(k)}/${rounds}</small></span></button>`).join('')}
+ ${VOYAGE.groups[group][1].map(k=>`<button data-mode="${k}">${atoll(k)}<span class="isName">${modes[k][0]}<small>${star}${countDone(k)}/${rounds}</small></span></button>`).join('')}
+ </div>
+ <div class="voyDock">
+ <button id="toAquarium">${picture('РЫБА')}Аквариум</button>
+ <button id="toLighthouse">${VOYAGE.lamp}Маяк</button>
+ <button id="toTeach">${icon('team')}Научи папу</button>
+ <button id="toParents" aria-label="Родителям" title="Родителям">${svg('<path d="M4 20V12m8 8V4m8 16V9" stroke="currentColor" stroke-width="4"/>','0 0 24 24')}</button>
  </div>`;
- for(const node of map.querySelectorAll('button')){
-  node.onclick=()=>{
-   const k=node.dataset.mode;
-   mode=k;level=countDone(k)%rounds;startRound()
-  }
- }
- request='map';sayIsland(request);title.focus({preventScroll:true})
+ for(const node of map.querySelectorAll('[data-mode]'))node.onclick=()=>begin(node.dataset.mode);
+ for(const btn of map.querySelectorAll('[data-group]'))btn.onclick=()=>{
+  group=Number(btn.dataset.group);VOYAGE.save('group',group);showMap(['themeA','themeB','themeC'][group])
+ };
+ $('toAquarium').onclick=()=>special('aquarium');
+ $('toLighthouse').onclick=()=>special('lighthouse');
+ $('toTeach').onclick=()=>special('teach');
+ $('toParents').onclick=()=>special('parents');
+ request=announce;sayIsland(request);title.focus({preventScroll:true})
+}
+function begin(k,origin='',number=countDone(k)%rounds){
+ source=origin;mode=k;level=number;startRound()
+}
+function special(id){
+ clear();map.hidden=true;game.hidden=false;mode=id;source='';
+ $('islandQuestion').hidden=$('islandTools').hidden=true;
+ $('islandMute').hidden=$('islandSpeak').hidden=id==='parents';
+ title.textContent={aquarium:'Мой аквариум',lighthouse:'Маяк',teach:'Научи папу',parents:'Родителям'}[id];
+ back.querySelector('span').textContent='Карта';board.dataset.game=id;
+ request=id;audioState();
+ const ctx={...common(),earned:friends(),progress,names:modes,map:()=>showMap(),
+  refresh:()=>special(id),go:k=>begin(k,'lighthouse'),practice:(k,n)=>begin(k,'practice',n)};
+ if(id==='aquarium'){showAquarium(ctx);sayIsland(id)}
+ else VOYAGE[id](ctx);
+ title.focus({preventScroll:true})
 }
 function open(){
  if(!room.hidden)return;
@@ -119,6 +180,7 @@ $('toIslands').onclick=()=>{
  open()
 };
 back.onclick=()=>{
+ if(source){special(source==='practice'?'parents':source);return}
  if(mode){showMap();return}
  close();
  if(location.hash==='#islands'){
@@ -139,17 +201,23 @@ function trail(){
  $('islandTrail').setAttribute('aria-label',`Задание ${level+1} из ${rounds}`)
 }
 function startRound(){
- clear();won=false;attempts=0;map.hidden=true;game.hidden=false;
- back.querySelector('span').textContent='Карта';title.textContent=modes[mode][0];
+ clear();aided=false;asked=false;attempts=0;map.hidden=true;game.hidden=false;audioState();
+ back.querySelector('span').textContent=source==='lighthouse'?'Маяк':source==='practice'?'Отчёт':'Карта';
+ title.textContent=({music:'Музыкальный риф',cafe:'Подводное кафе',captain:'Капитан Рома'})[mode]||modes[mode][0];
  board.dataset.game=mode;help.hidden=false;next.hidden=family.hidden=true;
  trail();request=mode;
- ({count,shadow,pattern,compare,memory})[mode]();
- cue.textContent=prompts[request];sayIsland(request);
+ const ctx=common();
+ if(mode==='feelings'||mode==='time')request=mode+level;
+ aided=ctx.soft||(mode==='listenSea'&&!fxLevel);
+ const lesson=ADVENTURES[mode]||DISCOVER[mode]||({count,shadow,pattern,compare,memory})[mode];
+ lesson(ctx);
+ if(ctx.soft&&['pattern','count','shadow','compare'].includes(mode))assist?.();
+ cue.textContent=prompts[request]||prompts[mode];sayIsland(request);
  title.focus({preventScroll:true});switchView(board)
 }
 function hint(){
  if(won)return;
- note.textContent=modes[mode][2];sayIsland(mode+'Hint');assist?.()
+ asked=aided=true;note.textContent=modes[mode][2];sayIsland(mode+'Hint');assist?.()
 }
 help.onclick=hint;
 function wrong(button){
@@ -159,22 +227,27 @@ function wrong(button){
  note.textContent='Попробуй ещё раз!';sayIsland('again')
 }
 function win(el){
+ if(won)return;
  won=true;
+ VOYAGE.record(mode,level,aided,attempts,asked);
+ const gift=!countDone(mode)&&visited()<9;
+ if(source==='lighthouse')VOYAGE.setRoute(VOYAGE.story.route,VOYAGE.story.step+1);
  progress[mode]=Math.max(countDone(mode),level+1);
  try{localStorage.setItem(storageKey,JSON.stringify(progress))}catch{}
  for(const n of board.querySelectorAll('button'))n.disabled=true;
  el.classList.add('isRight');pop(el);mark(el);trail();
  const final=level===rounds-1;
  cue.textContent=final?'Ура! Остров пройден!':'Верно!';
- request=final?'finish':level%2?'next':'right';
+ request=gift?'earned':final?'finish':level%2?'next':'right';
  help.hidden=true;next.hidden=false;family.hidden=!final;
- note.textContent='';
- next.innerHTML=final?'К островам '+icon('grid'):'Дальше '+icon('right');
+ note.textContent=gift?'Новый друг в аквариуме!':'';
+ next.innerHTML=source==='lighthouse'?'К маяку '+icon('right'):source==='practice'?'К отчёту':final?'К островам '+icon('grid'):'Дальше '+icon('right');
  next.focus({preventScroll:true});
  fx.play('stars','islands',0,1,.46);sayIsland(request)
 }
 next.onclick=()=>{
  if(!won)return;
+ if(source){special(source==='practice'?'parents':source);return}
  if(level===rounds-1)showMap();
  else{level++;startRound()}
 };
@@ -263,7 +336,7 @@ function pattern(){
  };
  choices(mix(names),correct,picture,()=>row.lastElementChild.innerHTML=picture(correct))
 }
-function memory(){
+function memory({soft}){
  const n=[2,3,3,4,5,6][level], names=chooseAnimals(n,level===2?words.slice(10,30):sea);
  const deck=mix([...names,...names]);
  const grid=document.createElement('div');grid.className='isDeck';
@@ -280,7 +353,12 @@ function memory(){
   btn.onclick=()=>{
    if(won||busy||btn===first||btn.disabled)return;
    note.textContent='';stopPrompt();reveal(btn,true);pop(btn);
-   if(!first){first=btn;return}
+   if(!first){
+    first=btn;
+    if(soft)deckButtons.find(other=>other!==btn&&other.dataset.animal===animal).classList.add('guide');
+    return
+   }
+   for(const other of deckButtons)other.classList.remove('guide');
    if(first.dataset.animal===animal){
     for(const card of [first,btn]){card.classList.add('matched');card.disabled=true}
     first=null;pairs++;
